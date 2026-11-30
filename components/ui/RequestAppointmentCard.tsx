@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { usePathname } from "next/navigation";
 import { FaChevronDown, FaCheckCircle } from "react-icons/fa";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 
 type RequestAppointmentCardProps = {
   /** Optional explicit default clinic; when omitted, inferred from the current route. */
@@ -38,11 +39,22 @@ export default function RequestAppointmentCard({
     notes: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.phone) return;
-    setSubmitted(true);
+    if (sending) return;
+    setError("");
+    setSending(true);
+    try {
+      await submitEnquiry(formData, pathname);
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not send your enquiry.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -60,8 +72,7 @@ export default function RequestAppointmentCard({
             Request Received!
           </h4>
           <p className="mt-1 text-sm text-slate-600">
-            Our team will call you shortly at {formData.phone} to confirm your
-            slot at {formData.clinic} clinic.
+            Our team will contact you shortly at {formData.phone} to confirm your appointment with Dr Mona Dahiya.
           </p>
           <button
             type="button"
@@ -103,6 +114,8 @@ export default function RequestAppointmentCard({
                 <input
                   type="tel"
                   required
+                  inputMode="numeric"
+                  autoComplete="tel"
                   placeholder="Enter Phone"
                   value={formData.phone}
                   onChange={(e) =>
@@ -151,11 +164,13 @@ export default function RequestAppointmentCard({
             />
           </div>
 
+          {error ? <p className="text-[13px] font-semibold text-rose">{error}</p> : null}
           <button
             type="submit"
-            className="mt-2 w-full cursor-pointer rounded-[18px] bg-rose py-3.5 text-[14.5px] font-semibold text-white shadow-md transition-all duration-200 hover:bg-rose-dark active:scale-[0.99]"
+            disabled={sending}
+            className="mt-2 w-full cursor-pointer rounded-[18px] bg-rose py-3.5 text-[14.5px] font-semibold text-white shadow-md transition-all duration-200 hover:bg-rose-dark active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
           >
-            Request an appointment
+            {sending ? "Sending..." : "Request an appointment"}
           </button>
         </form>
       )}

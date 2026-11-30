@@ -53,8 +53,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         >
           <div className="flex h-full w-60 flex-col">
             <div className="shrink-0 border-b border-white/10 px-5 py-5">
-              <p className="text-xs font-semibold tracking-wide text-white/70">Little Angel IVF</p>
-              <p className="mt-1 text-lg font-semibold">Content CMS</p>
+              <p className="text-lg font-semibold">Content CMS</p>
             </div>
             <nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto p-3">
               {links.map((link) => {

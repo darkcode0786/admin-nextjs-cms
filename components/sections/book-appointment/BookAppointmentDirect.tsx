@@ -5,6 +5,7 @@ import Link from "next/link";
 import siteData from "@/data/site.json";
 import { Reveal } from "@/components/ui/Reveal";
 import { FaPhoneAlt, FaEnvelope, FaCheckCircle, FaMapMarkerAlt } from "react-icons/fa";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 
 export default function BookAppointmentDirect() {
   const { directBooking } = siteData.bookAppointmentPage;
@@ -16,13 +17,24 @@ export default function BookAppointmentDirect() {
     notes: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
   if (!directBooking) return null;
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.phone) return;
-    setSubmitted(true);
+    if (sending) return;
+    setError("");
+    setSending(true);
+    try {
+      await submitEnquiry(formData, "/book-appointment");
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not send your enquiry.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -132,8 +144,7 @@ export default function BookAppointmentDirect() {
                     Request Submitted!
                   </h4>
                   <p className="mt-1.5 text-[13px] text-ink/75">
-                    Thank you, {formData.name}. Our clinic desk will contact you at{" "}
-                    <strong>{formData.phone}</strong> shortly.
+                    Our team will contact you shortly at {formData.phone} to confirm your appointment with Dr Mona Dahiya.
                   </p>
                 </div>
               ) : (
@@ -163,6 +174,8 @@ export default function BookAppointmentDirect() {
                       <input
                         type="tel"
                         required
+                        inputMode="numeric"
+                        autoComplete="tel"
                         placeholder="Enter Phone"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -201,11 +214,13 @@ export default function BookAppointmentDirect() {
                     />
                   </div>
 
+                  {error ? <p className="text-[13px] font-semibold text-rose">{error}</p> : null}
                   <button
                     type="submit"
-                    className="w-full rounded-full bg-rose py-3 text-[13.5px] font-semibold text-white shadow-[0_4px_16px_rgba(232,62,116,0.35)] transition-all hover:bg-rose-dark active:scale-[0.99]"
+                    disabled={sending}
+                    className="w-full rounded-full bg-rose py-3 text-[13.5px] font-semibold text-white shadow-[0_4px_16px_rgba(232,62,116,0.35)] transition-all hover:bg-rose-dark active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
                   >
-                    {directBooking.form.submitLabel}
+                    {sending ? "Sending..." : directBooking.form.submitLabel}
                   </button>
                 </form>
               )}

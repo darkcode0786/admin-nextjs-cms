@@ -9,7 +9,9 @@ export function requestIsSecure(request: Request) {
   return new URL(request.url).protocol === "https:";
 }
 
-type PendingOtp = { email: string; hash: string; expires: number; attempts: number };
+type PendingOtp = { email: string; hashes: string[]; expires: number; attempts: number };
+
+const pendingByEmail = new Map<string, PendingOtp>();
 
 function adminEmail() {
   return (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
@@ -63,12 +65,18 @@ export async function sendAdminOtp(email: string) {
   }
 
   const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
-  const ticket = packOtp({
+  const hash = createHmac("sha256", secret()).update(code).digest("hex");
+  const current = pendingByEmail.get(to);
+  const hashes = [hash];
+  if (current && current.email === to && current.expires > Date.now()) hashes.push(current.hashes[0]);
+  const record: PendingOtp = {
     email: to,
-    hash: createHmac("sha256", secret()).update(code).digest("hex"),
+    hashes: hashes.slice(0, 2),
     expires: Date.now() + 10 * 60 * 1000,
     attempts: 0,
-  });
+  };
+  pendingByEmail.set(to, record);
+  const ticket = packOtp(record);
 
   const transport = nodemailer.createTransport({
     host: "smtp.gmail.com",
@@ -84,13 +92,16 @@ export async function sendAdminOtp(email: string) {
     subject: `${siteName} admin login code`,
     text: `${siteName}\n\nYour admin login code is ${code}. It expires in 10 minutes.\n\nIf you did not request this code, you can ignore this email.`,
     html: `
-      <div style="margin:0;padding:32px 16px;background:#fff5f7;font-family:Tahoma,sans-serif;">
-        <div style="max-width:460px;margin:0 auto;background:#ffffff;border:1px solid #e83e74;border-radius:16px;padding:28px;">
-          <p style="margin:0;font-size:13px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#e83e74;">${siteName}</p>
-          <h1 style="margin:10px 0 0;font-size:22px;font-weight:700;color:#0f2438;">Admin login code</h1>
-          <p style="margin:12px 0 0;font-size:14px;line-height:1.5;color:#0f2438;">Use this code to sign in to the ${siteName} admin. It expires in 10 minutes.</p>
-          <p style="margin:22px 0;padding:14px 0;text-align:center;font-size:32px;font-weight:700;letter-spacing:0.28em;color:#0f2438;background:#fff5f7;border-radius:12px;">${code}</p>
-          <p style="margin:0;font-size:13px;line-height:1.5;color:#0f2438;">If you did not request this code, you can ignore this email.</p>
+      <div style="margin:0;padding:24px 16px;background:#ffffff;font-family:Tahoma,sans-serif;color:#0f2438;">
+        <div style="max-width:560px;margin:0 auto;border-top:3px solid #061532;padding-top:18px;">
+          <p style="margin:0;font-size:15px;font-weight:700;color:#061532;">${siteName}</p>
+          <p style="margin:2px 0 0;font-size:12px;color:#0047ca;">Admin sign in</p>
+          <h1 style="margin:22px 0 0;font-size:18px;font-weight:700;color:#0f2438;">Admin login code</h1>
+          <p style="margin:8px 0 0;font-size:14px;line-height:1.5;color:#0f2438;">Use this code to sign in. It expires in 10 minutes.</p>
+          <table style="width:100%;margin-top:18px;border-collapse:collapse;font-size:14px;line-height:1.45;">
+            <tr><td style="width:120px;padding:8px 0;border-top:1px solid #fff5f7;color:#061532;font-weight:700;">Code</td><td style="padding:8px 0;border-top:1px solid #fff5f7;font-size:20px;font-weight:700;letter-spacing:0.12em;">${code}</td></tr>
+          </table>
+          <p style="margin:22px 0 0;font-size:12px;line-height:1.5;color:#0f2438;">If you did not request this code, you can ignore this email.</p>
         </div>
       </div>
     `,
@@ -98,17 +109,33 @@ export async function sendAdminOtp(email: string) {
   return ticket;
 }
 
+function hashesMatch(hashes: string[], hash: string) {
+  return hashes.some(
+    (saved) => saved.length === hash.length && timingSafeEqual(Buffer.from(saved), Buffer.from(hash)),
+  );
+}
+
 export function otpMatches(ticket: string | undefined, email: string, code: string) {
-  const record = readOtp(ticket);
   const key = email.trim().toLowerCase();
   const digits = code.replace(/\D/g, "");
-  if (!record || record.email !== key || record.expires < Date.now() || record.attempts >= 5) {
+  const fromCookie = readOtp(ticket);
+  const stored = pendingByEmail.get(key);
+  const record =
+    stored && stored.expires > Date.now()
+      ? stored
+      : fromCookie && fromCookie.email === key
+        ? fromCookie
+        : null;
+  if (!record || record.expires < Date.now() || record.attempts >= 5 || !digits) {
     return { ok: false as const, ticket: "" };
   }
   const hash = createHmac("sha256", secret()).update(digits).digest("hex");
-  const match =
-    hash.length === record.hash.length &&
-    timingSafeEqual(Buffer.from(hash), Buffer.from(record.hash));
-  if (match) return { ok: true as const, ticket: "" };
-  return { ok: false as const, ticket: packOtp({ ...record, attempts: record.attempts + 1 }) };
+  const hashes = Array.isArray(record.hashes) ? record.hashes : [];
+  if (hashesMatch(hashes, hash)) {
+    pendingByEmail.delete(key);
+    return { ok: true as const, ticket: "" };
+  }
+  const next = { ...record, attempts: record.attempts + 1 };
+  if (stored) pendingByEmail.set(key, next);
+  return { ok: false as const, ticket: packOtp(next) };
 }

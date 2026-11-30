@@ -9,7 +9,13 @@ export async function POST(request: Request) {
   const body = (await request.json().catch(() => null)) as { email?: string; code?: string } | null;
   const email = body?.email?.trim() || "";
   const code = body?.code?.trim() || "";
-  const ticket = (await cookies()).get(OTP_COOKIE)?.value;
+  const header = request.headers.get("cookie") || "";
+  const fromHeader = header
+    .split(";")
+    .map((part) => part.trim())
+    .find((part) => part.startsWith(`${OTP_COOKIE}=`))
+    ?.slice(OTP_COOKIE.length + 1);
+  const ticket = fromHeader ? decodeURIComponent(fromHeader) : (await cookies()).get(OTP_COOKIE)?.value;
   const result = otpMatches(ticket, email, code);
   const secure = requestIsSecure(request);
   if (!isAdminEmail(email) || !result.ok) {

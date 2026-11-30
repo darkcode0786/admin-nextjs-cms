@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { FaPhoneAlt, FaWhatsapp, FaEnvelope, FaCheckCircle, FaChevronDown } from "react-icons/fa";
 import { Reveal } from "@/components/ui/Reveal";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 
 export default function BookAppointmentForm() {
   const [formData, setFormData] = useState({
@@ -12,11 +13,22 @@ export default function BookAppointmentForm() {
     notes: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.phone) return;
-    setSubmitted(true);
+    if (sending) return;
+    setError("");
+    setSending(true);
+    try {
+      await submitEnquiry(formData, "/book-appointment");
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not send your enquiry.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -91,8 +103,7 @@ export default function BookAppointmentForm() {
                     Appointment Request Received!
                   </h4>
                   <p className="mt-2 text-[13.5px] text-ink/75">
-                    Thank you, {formData.name}. Our clinic desk will contact you at{" "}
-                    <strong>{formData.phone}</strong> within 2 hours to confirm your consultation.
+                    Our team will contact you shortly at {formData.phone} to confirm your appointment with Dr Mona Dahiya.
                   </p>
                 </div>
               ) : (
@@ -125,6 +136,8 @@ export default function BookAppointmentForm() {
                         <input
                           type="tel"
                           required
+                          inputMode="numeric"
+                          autoComplete="tel"
                           placeholder="Enter Phone"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -165,11 +178,13 @@ export default function BookAppointmentForm() {
                     />
                   </div>
 
+                  {error ? <p className="text-[13px] font-semibold text-rose">{error}</p> : null}
                   <button
                     type="submit"
-                    className="mt-2 w-full rounded-[18px] bg-rose py-3.5 text-[14.5px] font-semibold text-white shadow-md transition-all duration-200 hover:bg-rose-dark active:scale-[0.99] cursor-pointer"
+                    disabled={sending}
+                    className="mt-2 w-full rounded-[18px] bg-rose py-3.5 text-[14.5px] font-semibold text-white shadow-md transition-all duration-200 hover:bg-rose-dark active:scale-[0.99] cursor-pointer disabled:cursor-wait disabled:opacity-70"
                   >
-                    Request an appointment
+                    {sending ? "Sending..." : "Request an appointment"}
                   </button>
                 </form>
               )}

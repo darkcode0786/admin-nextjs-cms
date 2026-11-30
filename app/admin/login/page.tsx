@@ -42,7 +42,8 @@ export default function AdminLoginPage() {
     });
     setBusy(false);
     if (!response.ok) {
-      setError("That code is not correct.");
+      const body = (await response.json().catch(() => null)) as { error?: string } | null;
+      setError(body?.error || "That code is not correct.");
       return;
     }
     router.replace("/admin");

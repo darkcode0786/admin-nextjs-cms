@@ -7,6 +7,7 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 import HeroCounterBar from "@/components/ui/HeroCounterBar";
 import siteData from "@/data/site.json";
 import { Reveal } from "@/components/ui/Reveal";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 
 export default function BookAppointmentHero() {
   const data = siteData.bookAppointmentPage;
@@ -18,11 +19,22 @@ export default function BookAppointmentHero() {
     notes: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.phone) return;
-    setSubmitted(true);
+    if (sending) return;
+    setError("");
+    setSending(true);
+    try {
+      await submitEnquiry(formData, "/book-appointment");
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not send your enquiry.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -126,8 +138,7 @@ export default function BookAppointmentHero() {
                       Request Received!
                     </h3>
                     <p className="mt-1 text-sm text-slate-600">
-                      Our team will call you shortly at {formData.phone} to
-                      confirm your slot at {formData.clinic} clinic.
+                      Our team will contact you shortly at {formData.phone} to confirm your appointment with Dr Mona Dahiya.
                     </p>
                     <button
                       type="button"
@@ -169,6 +180,8 @@ export default function BookAppointmentHero() {
                           <input
                             type="tel"
                             required
+                            inputMode="numeric"
+                            autoComplete="tel"
                             placeholder="Enter Phone"
                             value={formData.phone}
                             onChange={(e) =>
@@ -227,11 +240,13 @@ export default function BookAppointmentHero() {
                       />
                     </div>
 
+                    {error ? <p className="text-[13px] font-semibold text-rose">{error}</p> : null}
                     <button
                       type="submit"
-                      className="mt-1 w-full cursor-pointer rounded-[16px] bg-rose py-2.5 text-[14px] font-semibold text-white shadow-md transition-all duration-200 hover:bg-rose-dark active:scale-[0.99]"
+                      disabled={sending}
+                      className="mt-1 w-full cursor-pointer rounded-[16px] bg-rose py-2.5 text-[14px] font-semibold text-white shadow-md transition-all duration-200 hover:bg-rose-dark active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
                     >
-                      Request an appointment
+                      {sending ? "Sending..." : "Request an appointment"}
                     </button>
                   </form>
                 )}
