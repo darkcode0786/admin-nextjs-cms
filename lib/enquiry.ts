@@ -1,4 +1,4 @@
-import nodemailer from "nodemailer";
+import { createMailTransport, mailFromAddress } from "@/lib/mailTransport";
 
 export type EnquiryInput = {
   name: string;
@@ -44,17 +44,12 @@ export function parseEnquiry(body: unknown): EnquiryInput {
 
 export async function sendEnquiryEmails(input: EnquiryInput) {
   const toAdmin = adminEmail();
-  const appPassword = (process.env.APP_PASSWORD || "").replace(/\s+/g, "");
-  if (!toAdmin || !appPassword) {
+  if (!toAdmin) {
     throw Object.assign(new Error("Enquiry email is not configured."), { status: 500 });
   }
 
-  const transport = nodemailer.createTransport({
-    host: "smtp.gmail.com",
-    port: 465,
-    secure: true,
-    auth: { user: toAdmin, pass: appPassword },
-  });
+  const transport = createMailTransport();
+  const from = mailFromAddress();
 
   const siteName = "Dr. Mona Dahiya";
   const safe = {
@@ -65,7 +60,7 @@ export async function sendEnquiryEmails(input: EnquiryInput) {
   };
 
   await transport.sendMail({
-    from: `"${siteName}" <${toAdmin}>`,
+    from: `"${siteName}" <${from}>`,
     to: toAdmin,
     subject: `New appointment enquiry — ${input.name}`,
     text: [

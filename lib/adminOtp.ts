@@ -1,5 +1,5 @@
 import { createHmac, randomInt, timingSafeEqual } from "crypto";
-import nodemailer from "nodemailer";
+import { createMailTransport, mailFromAddress } from "@/lib/mailTransport";
 
 export const OTP_COOKIE = "cms_otp";
 
@@ -57,8 +57,7 @@ export async function sendAdminOtp(email: string) {
     (error as Error & { status?: number }).status = 403;
     throw error;
   }
-  const appPassword = (process.env.APP_PASSWORD || "").replace(/\s+/g, "");
-  if (!appPassword || !secret()) {
+  if (!secret()) {
     const error = new Error("Email login is not configured.");
     (error as Error & { status?: number }).status = 500;
     throw error;
@@ -78,16 +77,12 @@ export async function sendAdminOtp(email: string) {
   pendingByEmail.set(to, record);
   const ticket = packOtp(record);
 
-  const transport = nodemailer.createTransport({
-    host: "smtp.gmail.com",
-    port: 465,
-    secure: true,
-    auth: { user: adminEmail(), pass: appPassword },
-  });
+  const transport = createMailTransport();
+  const from = mailFromAddress();
 
   const siteName = "Dr. Mona Dahiya";
   await transport.sendMail({
-    from: `"${siteName}" <${adminEmail()}>`,
+    from: `"${siteName}" <${from}>`,
     to,
     subject: `${siteName} admin login code`,
     text: `${siteName}\n\nYour admin login code is ${code}. It expires in 10 minutes.\n\nIf you did not request this code, you can ignore this email.`,
