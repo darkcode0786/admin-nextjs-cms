@@ -44,8 +44,8 @@ export type ArticleBlock =
     }
   | {
       type: "table";
-      headers: string[];
-      rows: string[][];
+      headers: Array<string | InlineTextSegment[]>;
+      rows: Array<Array<string | InlineTextSegment[]>>;
     }
   | {
       type: "image";

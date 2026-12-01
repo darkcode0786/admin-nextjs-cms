@@ -1,7 +1,7 @@
 import type { BlogPostData } from "@/data/blogTypes";
 import type { LocationPageData } from "@/data/locations";
 import { BLOG_POSTS } from "@/data/blogs";
-import { BLOG_LISTING_ARTICLES } from "@/data/blogListing";
+import { BLOG_LISTING_ARTICLES, resolveBlogCategory } from "@/data/blogListing";
 import { LOCATION_PAGES } from "@/data/locations";
 import { connection } from "next/server";
 import { connectDb } from "@/lib/db/mongoose";
@@ -139,7 +139,7 @@ export async function getPublicBlogCards() {
         const href = `/blog/${doc.slug}`;
         const listed = BLOG_LISTING_ARTICLES.find((article) => article.href === href);
         return {
-          topic: listed?.topic || content.meta?.tags?.[0] || "Fertility",
+          topic: resolveBlogCategory(doc.slug as string, content.meta?.tags),
           title: listed?.title || content.hero?.title || content.metadata?.title || doc.slug,
           date: listed?.date || content.meta?.date || "",
           href,

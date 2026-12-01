@@ -16,7 +16,7 @@ function isLocalUpload(src: string) {
 }
 
 const linkClass =
-  "font-semibold text-blue underline decoration-blue/45 underline-offset-2 transition-colors hover:text-rose hover:decoration-rose";
+  "font-semibold text-blue underline decoration-blue underline-offset-2 transition-colors hover:text-rose hover:decoration-rose";
 
 const headingLinkClass =
   "text-ink underline decoration-rose/45 underline-offset-4 transition-colors hover:text-rose";
@@ -217,7 +217,7 @@ function renderArticleBlock(block: ArticleBlock, idx: number): ReactNode {
                     key={hIdx}
                     className="px-4 py-3 font-bold text-rose"
                   >
-                    {header}
+                    {typeof header === "string" ? header : renderInlineSegments(header)}
                   </th>
                 ))}
               </tr>
@@ -232,7 +232,7 @@ function renderArticleBlock(block: ArticleBlock, idx: number): ReactNode {
                         cIdx === 0 ? "font-semibold text-ink" : "text-ink/85"
                       }`}
                     >
-                      {cell}
+                      {typeof cell === "string" ? cell : renderInlineSegments(cell)}
                     </td>
                   ))}
                 </tr>

@@ -107,8 +107,8 @@ function blockToHtml(block: ArticleBlock) {
       .map((item) => `<h3>${segmentsToHtml(item.question)}</h3><p>${segmentsToHtml(item.answer)}</p>`)
       .join("");
   }
-  const head = block.headers.map((cell) => `<th>${escapeHtml(cell)}</th>`).join("");
-  const rows = block.rows.map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("");
+  const head = block.headers.map((cell) => `<th>${cellHtml(cell)}</th>`).join("");
+  const rows = block.rows.map((row) => `<tr>${row.map((cell) => `<td>${cellHtml(cell)}</td>`).join("")}</tr>`).join("");
   return `<table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
 }
 
@@ -125,7 +125,7 @@ export function sectionsToHtml(sections: BlogSectionData[]) {
 
 function inlineFrom(element: Element, variant?: "heading" | "subheading"): InlineTextSegment[] {
   const segments: InlineTextSegment[] = [];
-  element.childNodes.forEach((node) => {
+  const walk = (node: Node) => {
     if (node.nodeType === Node.TEXT_NODE) {
       const text = node.textContent ?? "";
       if (text) segments.push(text);
@@ -148,10 +148,14 @@ function inlineFrom(element: Element, variant?: "heading" | "subheading"): Inlin
       }
       return;
     }
-    const text = node.textContent ?? "";
-    if (text) segments.push(text);
-  });
+    node.childNodes.forEach(walk);
+  };
+  element.childNodes.forEach(walk);
   return segments.length ? segments : [""];
+}
+
+function cellHtml(cell: string | InlineTextSegment[]) {
+  return typeof cell === "string" ? escapeHtml(cell) : segmentsToHtml(cell);
 }
 
 export function htmlToSections(html: string): BlogSectionData[] {
@@ -217,10 +221,11 @@ export function htmlToSections(html: string): BlogSectionData[] {
       return;
     }
     if (tag === "TABLE") {
-      const headers = [...node.querySelectorAll("th")].map((cell) => cell.textContent?.trim() || "");
-      const rows = [...node.querySelectorAll("tbody tr")].map((row) =>
-        [...row.querySelectorAll("td")].map((cell) => cell.textContent?.trim() || ""),
-      );
+      const headerRow = node.querySelector("thead tr") || node.querySelector("tr");
+      const headers = headerRow ? [...headerRow.querySelectorAll("th")].map((cell) => inlineFrom(cell)) : [];
+      const rows = [...node.querySelectorAll("tbody tr")]
+        .filter((row) => row.querySelector("td"))
+        .map((row) => [...row.querySelectorAll("td")].map((cell) => inlineFrom(cell)));
       current.blocks.push({
         type: "table",
         headers: headers.length ? headers : ["", ""],

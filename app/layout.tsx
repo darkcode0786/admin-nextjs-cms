@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import SiteFrame from "@/components/layout/SiteFrame";
 import JsonLd from "@/components/seo/JsonLd";
 import RouteSchema from "@/components/seo/RouteSchema";
@@ -54,14 +55,10 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${openSans.variable} antialiased`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}`,
-          }}
-        />
-      </head>
       <body suppressHydrationWarning className="flex min-h-screen flex-col font-sans">
+        <Script id="scroll-restoration" strategy="beforeInteractive">
+          {`try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}`}
+        </Script>
         <JsonLd data={getGlobalSchema()} />
         <RouteSchema />
         <SiteFrame>{children}</SiteFrame>

@@ -16,7 +16,7 @@ type ManagedLocation = {
 };
 
 type Props = {
-  query: string;
+  query?: string;
   publishedSlugs?: string[] | null;
   extraLocations?: ManagedLocation[];
 };
@@ -70,7 +70,7 @@ function renderAreaLabel(area: string) {
   );
 }
 
-export default function LocationsDirectory({ query, extraLocations = [] }: Props) {
+export default function LocationsDirectory({ query = "", extraLocations = [] }: Props) {
   const knownHrefs = new Set(Object.values(areaDetailHrefMap));
   const { cities, phone, supportText, supportBookLabel, supportBookHref } =
     siteData.locationsPage;

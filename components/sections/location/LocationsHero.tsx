@@ -1,17 +1,53 @@
 "use client";
 
+import Link from "next/link";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import { FaSearch } from "react-icons/fa";
 import { Reveal } from "@/components/ui/Reveal";
+import { AREA_DETAIL_HREF_MAP } from "@/data/locationAreaMap";
 import siteData from "@/data/site.json";
+import type { ManagedLocation } from "@/components/sections/location/LocationsShell";
 
 type Props = {
   query: string;
   onQueryChange: (value: string) => void;
+  extraLocations?: ManagedLocation[];
 };
 
-export default function LocationsHero({ query, onQueryChange }: Props) {
-  const { title, subtitle, searchPlaceholder } = siteData.locationsPage;
+function compact(value: string) {
+  return value.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+export default function LocationsHero({ query, onQueryChange, extraLocations = [] }: Props) {
+  const { title, subtitle, searchPlaceholder, cities } = siteData.locationsPage;
+  const q = query.trim();
+  const needle = compact(q);
+  const matches = needle
+    ? [
+        ...cities.flatMap((city) =>
+          city.groups.flatMap((group) =>
+            group.areas
+              .filter((area) => compact(area).includes(needle))
+              .map((area) => ({
+                key: `${city.id}-${area}`,
+                label: area.replace(/\s*\([^)]+\)$/, "").trim(),
+                city: city.name,
+                href: AREA_DETAIL_HREF_MAP[area] || city.clinicHref,
+              })),
+          ),
+        ),
+        ...extraLocations
+          .filter((location) =>
+            compact(`${location.title} ${location.city} ${location.region} ${location.slug}`).includes(needle),
+          )
+          .map((location) => ({
+            key: location.slug,
+            label: location.title,
+            city: location.city || location.region,
+            href: location.href,
+          })),
+      ].slice(0, 8)
+    : [];
 
   return (
     <section
@@ -49,19 +85,42 @@ export default function LocationsHero({ query, onQueryChange }: Props) {
           </p>
         </Reveal>
 
-        <Reveal delay={0.1} className="mt-5 sm:mt-6">
-          <label className="relative block w-full max-w-lg">
-            <span className="sr-only">Search areas</span>
-            <FaSearch className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-slate-400 sm:left-5" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => onQueryChange(e.target.value)}
-              placeholder={searchPlaceholder}
-              className="w-full rounded-full border border-rose/25 bg-white py-3 pr-5 pl-11 text-[14px] text-ink shadow-[0_8px_24px_rgba(232,62,116,0.08)] outline-none placeholder:text-slate-400 focus:border-rose/50 focus:ring-2 focus:ring-rose/30 sm:py-3.5 sm:pr-6 sm:pl-12 sm:text-[14.5px]"
-            />
-          </label>
-        </Reveal>
+        <div className="mt-5 sm:mt-6">
+          <div className="w-full max-w-lg">
+            <label className="relative block">
+              <span className="sr-only">Search areas</span>
+              <FaSearch className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-ink/40 sm:left-5" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => onQueryChange(e.target.value)}
+                placeholder={searchPlaceholder}
+                className="w-full rounded-full border border-rose/25 bg-white py-3 pr-5 pl-11 text-[14px] text-ink shadow-[0_8px_24px_rgba(232,62,116,0.08)] outline-none placeholder:text-ink/40 focus:border-rose/50 focus:ring-2 focus:ring-rose/30 sm:py-3.5 sm:pr-6 sm:pl-12 sm:text-[14.5px]"
+              />
+            </label>
+            {q ? (
+              <div className="mt-3 overflow-hidden rounded-2xl border border-rose/20 bg-white shadow-[0_12px_32px_rgba(6,21,50,0.08)]">
+                {matches.length === 0 ? (
+                  <p className="px-4 py-4 text-sm text-ink/70">No location matched “{q}”.</p>
+                ) : (
+                  <ul>
+                    {matches.map((match) => (
+                      <li key={match.key} className="border-t border-rose/10 first:border-t-0">
+                        <Link
+                          href={match.href}
+                          className="flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-pink"
+                        >
+                          <span className="text-sm font-semibold text-ink">{match.label}</span>
+                          <span className="shrink-0 text-xs font-semibold text-rose">{match.city}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ) : null}
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -129,6 +129,7 @@ export const SITEMAP_GROUPS: SitemapGroup[] = [
       { href: "/privacy-policy", label: "Privacy Policy", priority: 0.4, changeFrequency: "yearly" },
       { href: "/refund-and-cancellation-policy", label: "Refund & Cancellation Policy", priority: 0.4, changeFrequency: "yearly" },
       { href: "/terms-of-service", label: "Terms of Service", priority: 0.4, changeFrequency: "yearly" },
+      { href: "/editorial-policy", label: "Editorial Policy", priority: 0.4, changeFrequency: "yearly" },
     ],
   },
 ];

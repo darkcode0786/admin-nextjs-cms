@@ -26,14 +26,10 @@ export default function LocationsShell({
 
   return (
     <>
-      <LocationsHero query={query} onQueryChange={setQuery} />
+      <LocationsHero query={query} onQueryChange={setQuery} extraLocations={extraLocations} />
       <LocationsRegistration />
       <LocationsCityCards />
-      <LocationsDirectory
-        query={query}
-        publishedSlugs={publishedSlugs}
-        extraLocations={extraLocations}
-      />
+      <LocationsDirectory publishedSlugs={publishedSlugs} extraLocations={extraLocations} />
     </>
   );
 }

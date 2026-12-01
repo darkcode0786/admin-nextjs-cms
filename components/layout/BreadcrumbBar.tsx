@@ -259,6 +259,7 @@ const ROUTE_BREADCRUMBS: Record<string, BreadcrumbItem[]> = {
     { label: "Surgical Sperm Retrieval (TESA/PESA/Micro-TESE)" },
   ],
   "/terms-of-service": [{ label: "Legal" }, { label: "Terms of Service" }],
+  "/editorial-policy": [{ label: "Legal" }, { label: "Editorial Policy" }],
 };
 
 function formatSlugFallback(pathname: string): BreadcrumbItem[] {

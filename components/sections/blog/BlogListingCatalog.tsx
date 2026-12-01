@@ -48,9 +48,7 @@ export default function BlogListingCatalog({
     });
   }, [articles, selectedTopic, searchQuery]);
 
-  const topics = articles
-    ? BLOG_TOPICS.filter((topic) => articles.some((article) => article.topic === topic.title))
-    : BLOG_TOPICS;
+  const topics = BLOG_TOPICS;
 
   const activePillarGuide = useMemo(() => {
     if (articles) return null;
@@ -161,7 +159,7 @@ export default function BlogListingCatalog({
         {filteredArticles.length === 0 ? (
           <div className="rounded-2xl border border-rose/20 bg-white p-8 text-center">
             <p className="text-sm font-medium text-ink">
-              No articles matched your filter. Try clearing the search or
+              No Blogs matched your filter. Try clearing the search or
               selecting &ldquo;All topics&rdquo;.
             </p>
             <button

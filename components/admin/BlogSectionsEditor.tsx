@@ -162,7 +162,7 @@ function BlockFields({
           <input
             key={index}
             className={input}
-            value={header}
+            value={typeof header === "string" ? header : header.map((part) => (typeof part === "string" ? part : "bold" in part ? part.bold : part.text)).join("")}
             placeholder="Column"
             onChange={(e) =>
               onChange({
@@ -179,7 +179,7 @@ function BlockFields({
             <input
               key={cellIndex}
               className={input}
-              value={cell}
+              value={typeof cell === "string" ? cell : cell.map((part) => (typeof part === "string" ? part : "bold" in part ? part.bold : part.text)).join("")}
               onChange={(e) =>
                 onChange({
                   ...block,

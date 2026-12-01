@@ -767,6 +767,18 @@ main:not(.home-main)>section:nth-child(odd):not(:first-child) {
   border-bottom: none !important;
 }
 
+main:not(.home-main)>section.editorial-cta:nth-child(n) {
+  background-color: var(--navy) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+main:not(.home-main)>section.editorial-cta:nth-child(n) h2 {
+  color: #ffffff !important;
+}
+
 /* Shared CTA Section: Parenthood CTA Banner */
 main .parenthood-cta,
 main div:has(.parenthood-cta),
@@ -1006,6 +1018,17 @@ main a.underline:hover {
   margin: 0.85rem 0;
 }
 
+.cms-article .ProseMirror td a,
+.cms-article .ProseMirror th a,
+main table td a,
+main table th a {
+  color: var(--blue) !important;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-underline-offset: 2px;
+}
+
 .cms-article .ProseMirror a,
 .cms-article-preview a {
   color: var(--blue);
@@ -1150,4 +1173,8 @@ main a.underline:hover {
   background: var(--pink);
   color: var(--rose);
   font-weight: 700;
+}
+
+.cms-article .ProseMirror .selectedCell {
+  background: color-mix(in srgb, var(--rose) 12%, white);
 }

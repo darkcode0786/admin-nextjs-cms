@@ -13,15 +13,18 @@ import {
   LuList,
   LuListChecks,
   LuListOrdered,
+  LuTable,
   LuRedo2,
   LuUndo2,
 } from "react-icons/lu";
+import { getSiteUrl } from "@/data/sitemapData";
 import { Extension } from "@tiptap/core";
 import Heading from "@tiptap/extension-heading";
 import { TaskItem, TaskList } from "@tiptap/extension-list";
 import Image from "@tiptap/extension-image";
 import Link from "@tiptap/extension-link";
 import { EditorContent, useEditor, type Editor } from "@tiptap/react";
+import { Table, TableCell, TableHeader, TableRow } from "@tiptap/extension-table";
 import StarterKit from "@tiptap/starter-kit";
 import { TextSelection } from "@tiptap/pm/state";
 
@@ -43,15 +46,14 @@ const PlainLineAfter = Extension.create({
 
         const headingDepth = editor.isActive("heading") ? blockDepth(editor, ["heading"]) : null;
         const itemDepth = blockDepth(editor, ["taskItem", "listItem"]);
-        const depth = headingDepth || itemDepth;
-        if (!depth) return false;
-
-        if (itemDepth && !$from.parent.textContent) {
+        if (itemDepth) {
+          if ($from.parent.textContent) return false;
           const name = $from.node(itemDepth).type.name as "taskItem" | "listItem";
           return editor.commands.liftListItem(name);
         }
+        if (!headingDepth) return false;
 
-        const after = $from.after(depth);
+        const after = $from.after(headingDepth);
         return editor
           .chain()
           .command(({ tr, state }) => {
@@ -167,6 +169,8 @@ export default function ArticleEditor({
   onChange: (html: string) => void;
 }) {
   const [tocOpen, setTocOpen] = useState(false);
+  const [linkBox, setLinkBox] = useState<{ from: number; to: number; value: string; custom: boolean } | null>(null);
+  const siteUrl = getSiteUrl();
   const editor = useEditor({
     immediatelyRender: false,
     extensions: [
@@ -177,6 +181,10 @@ export default function ArticleEditor({
       ArticleHeading.configure({ levels: [2, 3] }),
       Link.configure({ openOnClick: false, autolink: true }),
       Image.configure({ inline: false, allowBase64: false }),
+      Table.configure({ resizable: false }),
+      TableRow,
+      TableHeader,
+      TableCell,
     ],
     content: html || "<p></p>",
     editorProps: {
@@ -310,17 +318,35 @@ export default function ArticleEditor({
           </ToolButton>
           <ToolButton active={editor.isActive("orderedList")} label="Numbers" onClick={() => editor.chain().focus().toggleOrderedList().run()}><LuListOrdered /></ToolButton>
           <ToolButton
+            active={editor.isActive("table")}
+            label="Table"
+            onClick={() => {
+              if (editor.isActive("table")) return;
+              editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run();
+            }}
+          >
+            <LuTable />
+          </ToolButton>
+          {editor.isActive("table") ? (
+            <>
+              <ToolButton label="Add row" onClick={() => editor.chain().focus().addRowAfter().run()}>+R</ToolButton>
+              <ToolButton label="Add column" onClick={() => editor.chain().focus().addColumnAfter().run()}>+C</ToolButton>
+              <ToolButton label="Delete table" onClick={() => editor.chain().focus().deleteTable().run()}>×</ToolButton>
+            </>
+          ) : null}
+          <ToolButton
             active={editor.isActive("link")}
             label="Link"
             onClick={() => {
-              const previous = editor.getAttributes("link").href as string | undefined;
-              const href = window.prompt("Link address", previous || "https://");
-              if (href === null) return;
-              if (!href) {
-                editor.chain().focus().unsetLink().run();
-                return;
-              }
-              editor.chain().focus().extendMarkRange("link").setLink({ href }).run();
+              const { from, to } = editor.state.selection;
+              const previous = (editor.getAttributes("link").href as string | undefined) || "";
+              const onSite = previous.startsWith(siteUrl);
+              setLinkBox({
+                from,
+                to,
+                custom: Boolean(previous) && !onSite,
+                value: !previous ? "/" : onSite ? previous.slice(siteUrl.length) || "/" : previous,
+              });
             }}
           >
             <LuLink />
@@ -350,6 +376,68 @@ export default function ArticleEditor({
           <EditorContent editor={editor} />
         </div>
       </div>
+      {linkBox ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/40 px-4">
+          <form
+            className="w-full max-w-md rounded-2xl border border-rose/20 bg-white p-5 shadow-lg"
+            onSubmit={(event) => {
+              event.preventDefault();
+              const raw = linkBox.value.trim();
+              const href = !raw
+                ? ""
+                : linkBox.custom || /^https?:\/\//i.test(raw)
+                  ? raw
+                  : `${siteUrl}${raw.startsWith("/") ? raw : `/${raw}`}`;
+              const chain = editor.chain().focus().setTextSelection({ from: linkBox.from, to: linkBox.to });
+              if (!href) chain.unsetLink().run();
+              else chain.extendMarkRange("link").setLink({ href }).run();
+              setLinkBox(null);
+            }}
+          >
+            <h2 className="text-lg font-semibold text-ink">Link address</h2>
+            <p className="mt-1 text-sm text-ink/70">
+              {linkBox.custom
+                ? "Enter the full address, including https://."
+                : "Add the page path. The website address is already included."}
+            </p>
+            {linkBox.custom ? (
+              <input
+                autoFocus
+                value={linkBox.value}
+                onChange={(event) => setLinkBox({ ...linkBox, value: event.target.value })}
+                placeholder="https://"
+                className="mt-4 w-full rounded-xl border border-rose/25 px-3 py-2 text-sm text-ink outline-none focus:border-rose"
+              />
+            ) : (
+              <div className="mt-4 flex overflow-hidden rounded-xl border border-rose/25 focus-within:border-rose">
+                <span className="shrink-0 bg-pink px-3 py-2 text-sm text-ink/70">{siteUrl}</span>
+                <input
+                  autoFocus
+                  value={linkBox.value}
+                  onChange={(event) => setLinkBox({ ...linkBox, value: event.target.value })}
+                  placeholder="/blog/article"
+                  className="w-full px-3 py-2 text-sm text-ink outline-none"
+                />
+              </div>
+            )}
+            <button
+              type="button"
+              className="mt-3 text-sm font-semibold text-rose"
+              onClick={() => setLinkBox({ ...linkBox, custom: !linkBox.custom, value: linkBox.custom ? "/" : "" })}
+            >
+              {linkBox.custom ? "Use a page on this website" : "Use a custom link"}
+            </button>
+            <div className="mt-5 flex justify-end gap-2">
+              <button type="button" className="rounded-full border border-rose/30 px-4 py-2 text-sm font-semibold text-ink" onClick={() => setLinkBox(null)}>Cancel</button>
+              <button type="button" className="rounded-full px-4 py-2 text-sm font-semibold text-rose" onClick={() => {
+                editor.chain().focus().setTextSelection({ from: linkBox.from, to: linkBox.to }).unsetLink().run();
+                setLinkBox(null);
+              }}>Remove</button>
+              <button type="submit" className="rounded-full bg-rose px-4 py-2 text-sm font-semibold text-white hover:bg-rose-dark">Add link</button>
+            </div>
+          </form>
+        </div>
+      ) : null}
 
       <div className="overflow-hidden rounded-2xl border border-rose/20 bg-white">
         <button

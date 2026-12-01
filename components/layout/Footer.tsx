@@ -300,6 +300,12 @@ export default function Footer() {
         </Stagger>
 
         <div className="relative mt-10 space-y-4 border-t border-white/15 pt-5">
+          <p className="text-[13px] leading-relaxed text-white/90">
+            Medically reviewed by Dr. Mona Dahiya.{" "}
+            <Link href="/editorial-policy" className="font-semibold text-rose hover:text-white">
+              How we review our content →
+            </Link>
+          </p>
           <p className="text-[11.5px] leading-relaxed text-white/60">
             {data.disclaimer.startsWith("Medical disclaimer:") ? (
               <>

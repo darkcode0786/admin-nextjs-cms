@@ -7,6 +7,7 @@ import { seoIsComplete } from "@/lib/cms/types";
 import { assertSlug, assertStatus, normalizeSeo, readPage, withCanonical, withShareImage } from "@/lib/cms/validate";
 import { connectDb } from "@/lib/db/mongoose";
 import { BLOG_POSTS } from "@/data/blogs";
+import { BLOG_TOPICS, resolveBlogCategory } from "@/data/blogListing";
 import { BlogModel } from "@/lib/models/Blog";
 
 function summary(doc: {
@@ -25,7 +26,7 @@ function summary(doc: {
     status: doc.status,
     author: doc.author || "Dr. Mona Dahiya",
     title: doc.content?.hero?.title || doc.slug,
-    category: doc.content?.meta?.tags?.[0] || "",
+    category: resolveBlogCategory(doc.slug, doc.content?.meta?.tags),
     image: doc.content?.meta?.image?.src || "",
     seoStatus: seoIsComplete(doc.seo) ? "complete" : "missing",
     createdAt: doc.createdAt,
@@ -43,28 +44,24 @@ export async function GET(request: Request) {
     const category = searchParams.get("category")?.trim();
     const filter: Record<string, unknown> = {};
     if (status === "draft" || status === "published") filter.status = status;
-    if (category) filter["content.meta.tags"] = category;
     if (q) {
       filter.$or = [
         { slug: { $regex: q, $options: "i" } },
         { "content.hero.title": { $regex: q, $options: "i" } },
       ];
     }
-    const [total, docs, categories] = await Promise.all([
-      BlogModel.countDocuments(filter),
-      BlogModel.find(filter)
-        .sort({ updatedAt: -1 })
-        .skip((page - 1) * pageSize)
-        .limit(pageSize)
-        .lean(),
-      BlogModel.distinct("content.meta.tags.0"),
-    ]);
+    const docs = await BlogModel.find(filter).sort({ updatedAt: -1 }).lean();
+    const matched = docs.filter((doc) => {
+      if (!category) return true;
+      return resolveBlogCategory(doc.slug, (doc.content as BlogPostData)?.meta?.tags) === category;
+    });
+    const start = (page - 1) * pageSize;
     return NextResponse.json({
-      items: docs.map((doc) => summary(doc as never)),
-      total,
+      items: matched.slice(start, start + pageSize).map((doc) => summary(doc as never)),
+      total: matched.length,
       page,
       pageSize,
-      categories: (categories as string[]).filter(Boolean).sort(),
+      categories: BLOG_TOPICS.map((topic) => topic.title),
     });
   } catch (error) {
     return jsonError(error);

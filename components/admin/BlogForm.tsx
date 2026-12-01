@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { BLOG_LISTING_ARTICLES, BLOG_TOPICS } from "@/data/blogListing";
 import type { BlogPostData } from "@/data/blogTypes";
 import type { SeoFields } from "@/lib/cms/types";
 import { emptySeo } from "@/lib/cms/types";
@@ -19,7 +20,8 @@ export default function BlogForm({ id }: { id?: string }) {
   const router = useRouter();
   const [slug, setSlug] = useState("");
   const [slugLocked, setSlugLocked] = useState(false);
-  const [tagsText, setTagsText] = useState("");
+  const [category, setCategory] = useState(BLOG_TOPICS[0].title);
+  const [tags, setTags] = useState("");
   const [status, setStatus] = useState<"draft" | "published">("draft");
   const [author, setAuthor] = useState("Dr. Mona Dahiya");
   const [content, setContent] = useState<BlogPostData>(blankBlog());
@@ -49,7 +51,12 @@ export default function BlogForm({ id }: { id?: string }) {
         if (!response.ok) throw new Error(data.error || "Could not load blog");
         setSlug(data.slug);
         setSlugLocked(true);
-        setTagsText((data.content?.meta?.tags || []).join(", "));
+        const storedTags: string[] = data.content?.meta?.tags || [];
+        const listed = BLOG_LISTING_ARTICLES.find((article) => article.href === `/blog/${data.slug}`);
+        const stored = storedTags[0] || "";
+        const categoryIsTopic = BLOG_TOPICS.some((topic) => topic.title === stored);
+        setCategory(categoryIsTopic ? stored : listed?.topic || BLOG_TOPICS[0].title);
+        setTags((categoryIsTopic ? storedTags.slice(1) : storedTags).join(", "));
         setStatus(data.status);
         setAuthor(data.author || "Dr. Mona Dahiya");
         setContent(data.content);
@@ -79,7 +86,13 @@ export default function BlogForm({ id }: { id?: string }) {
         ...content,
         meta: {
           ...content.meta,
-          tags: tagsText.split(",").map((tag) => tag.trim()).filter(Boolean),
+          tags: [
+            category,
+            ...tags
+              .split(",")
+              .map((tag) => tag.trim())
+              .filter((tag) => tag && tag !== category),
+          ],
         },
       },
       seo,
@@ -184,13 +197,27 @@ export default function BlogForm({ id }: { id?: string }) {
               onChange={(date) => patch({ ...content, meta: { ...content.meta, date } })}
             />
           </div>
-          <label className="text-sm font-semibold">Tags (comma separated)
+          <label className="text-sm font-semibold">Category
+            <select
+              className={`${input} mt-1`}
+              value={category}
+              onChange={(e) => {
+                setCategory(e.target.value);
+                setDirty(true);
+              }}
+            >
+              {BLOG_TOPICS.map((topic) => (
+                <option key={topic.id} value={topic.title}>{topic.title}</option>
+              ))}
+            </select>
+          </label>
+          <label className="text-sm font-semibold md:col-span-2">Tags
             <input
               className={`${input} mt-1`}
-              placeholder="IVF, fertility, Noida"
-              value={tagsText}
+              placeholder="healthy diet, Health Care"
+              value={tags}
               onChange={(e) => {
-                setTagsText(e.target.value);
+                setTags(e.target.value);
                 setDirty(true);
               }}
             />

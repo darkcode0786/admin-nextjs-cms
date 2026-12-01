@@ -122,6 +122,30 @@ export const BLOG_TOPICS: BlogTopic[] = [
       "Finding the right IVF specialist in Noida, Delhi and Ghaziabad.",
     accent: "rose",
   },
+  {
+    id: "male-infertility-andrology",
+    title: "Male Infertility & Andrology",
+    description: "Sperm health, male factor infertility and andrology care.",
+    accent: "blue",
+  },
+  {
+    id: "fertility-preservation-egg-freezing",
+    title: "Fertility Preservation & Egg Freezing",
+    description: "Egg freezing, embryo freezing and fertility preservation.",
+    accent: "rose",
+  },
+  {
+    id: "ivf-costs-insurance-financial-planning",
+    title: "IVF Costs, Insurance & Financial Planning",
+    description: "Treatment costs, insurance and planning for IVF.",
+    accent: "blue",
+  },
+  {
+    id: "international-patients-fertility-travel",
+    title: "International Patients & Fertility Travel",
+    description: "Care for patients travelling to India for fertility treatment.",
+    accent: "rose",
+  },
 ];
 
 export const BLOG_LISTING_ARTICLES: BlogListingArticle[] = [
@@ -602,4 +626,11 @@ export const BLOG_LISTING_REVIEWS = [
     role: "Google patient review",
   },
 ];
+
+export function resolveBlogCategory(slug: string, tags?: string[]) {
+  const stored = tags?.[0]?.trim() || "";
+  if (BLOG_TOPICS.some((topic) => topic.title === stored)) return stored;
+  const listed = BLOG_LISTING_ARTICLES.find((article) => article.href === `/blog/${slug}`);
+  return listed?.topic || BLOG_TOPICS[0].title;
+}
 
