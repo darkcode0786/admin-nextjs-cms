@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
 import Breadcrumb from "@/components/ui/Breadcrumb";
+import { HeroFullWidthBanner, HeroMobileBanner } from "@/components/ui/HeroFullWidthBanner";
 import { getSiteUrl } from "@/data/sitemapData";
 
 const PATH = "/editorial-policy";
@@ -132,19 +133,27 @@ export default function EditorialPolicyPage() {
     <main className="flex min-h-screen flex-col bg-pink">
       <JsonLd data={jsonLd} />
 
-      <section className="bg-white pt-6 pb-10 sm:pt-8">
-        <div className="page-container">
+      <section
+        className="editorial-hero relative flex flex-col justify-center overflow-hidden pb-6 sm:pb-8 lg:pb-0"
+        style={{ background: "var(--pink)" }}
+      >
+        <HeroFullWidthBanner
+          src="/pageBanner/M0500491.jpg"
+          alt="Dr. Mona Dahiya - Editorial Policy"
+        />
+        <div className="page-container relative z-10 w-full pt-4 sm:pt-5 lg:pt-0">
+          <div>
           <Breadcrumb items={[{ label: "Legal" }, { label: "Editorial Policy" }]} />
           <p className="mt-5 text-[12px] font-bold tracking-[0.12em] text-rose uppercase sm:text-[13px]">
-            About • Editorial Policy
+            Legal • Editorial Policy
           </p>
-          <h1 className="font-serif mt-2.5 max-w-[48rem] text-[1.65rem] leading-[1.18] font-normal tracking-tight text-ink sm:text-[2.1rem] lg:text-[2.35rem] xl:text-[2.55rem]">
+          <h1 className="font-serif mt-2.5 text-[1.65rem] leading-[1.18] font-normal tracking-tight text-ink sm:text-[2.1rem] lg:text-[2.35rem] xl:text-[2.55rem]">
             Medical Editor and review process for all clinical information
           </h1>
-          <p className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-ink/75">
+          <p className="mt-4 text-[15.5px] leading-relaxed text-ink/75">
             A woman wishing to conceive naturally or with fertility treatment will want reliable and trustworthy information to assist her in making the best decisions regarding her treatment. All information provided on drmonadahiya.com has been prepared with this in mind, to be informative, factual and as non-alarming and non-sensationalistic as possible.
           </p>
-          <p className="mt-2.5 max-w-2xl text-[15.5px] leading-relaxed text-ink/75">
+          <p className="mt-2.5 text-[15.5px] leading-relaxed text-ink/75">
             All information relating to tests, investigations, conditions, treatments and procedures, and answers to common questions (FAQs) has been prepared and reviewed as described under this policy.
           </p>
           <p className="mt-5 text-[13px] text-ink/75">
@@ -165,17 +174,19 @@ export default function EditorialPolicyPage() {
               Request Online Consultation
             </Link>
           </div>
-          <div className="mt-5 flex flex-wrap gap-2.5">
+          <div className="relative z-10 mt-5 flex flex-wrap gap-2.5 pb-2">
             {[
               "Medically Reviewed",
               "Products and treatments never paid for or endorsed",
               "In accordance with the provisions of ART Act 2021 and ICMR recommendations",
             ].map((pill) => (
-              <span key={pill} className="rounded-full border border-rose/25 bg-white px-3.5 py-1 text-xs text-ink">
+              <span key={pill} className="rounded-full border border-rose/25 bg-white px-3.5 py-1 text-xs font-medium text-ink">
                 {pill}
               </span>
             ))}
           </div>
+          </div>
+          <HeroMobileBanner src="/pageBanner/M0500491.jpg" alt="Dr. Mona Dahiya - Editorial Policy" />
         </div>
       </section>
 

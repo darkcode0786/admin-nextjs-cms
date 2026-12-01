@@ -348,6 +348,26 @@ main:not(.home-main) article p.leading-relaxed {
   }
 }
 
+@media (min-width: 1024px) {
+  section.editorial-hero:has(.hero-fullwidth-banner) {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding-bottom: 2rem !important;
+  }
+
+  section.editorial-hero:has(.hero-fullwidth-banner) > .page-container,
+  section.editorial-hero:has(.hero-fullwidth-banner) > .page-container > div {
+    height: auto !important;
+    min-height: 0 !important;
+    max-width: min(70%, 58rem) !important;
+  }
+
+  section.editorial-hero:has(.hero-fullwidth-banner) > .page-container {
+    max-width: none !important;
+  }
+}
+
 .hero-overlay {
   background:
     linear-gradient(95deg,
