@@ -360,11 +360,10 @@ main:not(.home-main) article p.leading-relaxed {
   section.editorial-hero:has(.hero-fullwidth-banner) > .page-container > div {
     height: auto !important;
     min-height: 0 !important;
-    max-width: min(70%, 58rem) !important;
   }
 
-  section.editorial-hero:has(.hero-fullwidth-banner) > .page-container {
-    max-width: none !important;
+  section.editorial-hero:has(.hero-fullwidth-banner) > .page-container > div {
+    max-width: 46% !important;
   }
 }
 
