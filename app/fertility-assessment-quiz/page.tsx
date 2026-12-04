@@ -12,12 +12,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/fertility-assessment-quiz", {
   title:
     "Fertility Assessment Quiz: 10-Point Fertility Score in 2 Minutes | Dr. Mona Dahiya",
   description:
     "Take Dr. Mona Dahiya's free 5-question fertility assessment quiz to get your 10-point fertility score and personalised next steps for women and men.",
-};
+  });
+}
 
 export default function FertilityAssessmentQuizPage() {
   return (

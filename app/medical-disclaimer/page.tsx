@@ -10,14 +10,15 @@ import DisclaimerFaqs from "@/components/sections/medical-disclaimer/DisclaimerF
 import DisclaimerBooking from "@/components/sections/medical-disclaimer/DisclaimerBooking";
 import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutParenthoodCta";
 
-export const metadata: Metadata = {
-  title: "Medical & Clinical Information Disclaimer | Dr. Mona Dahiya",
-  description:
-    "Medical and clinical information disclaimer for Dr. Mona Dahiya. Content on this website is for educational purposes only and not a substitute for clinical consultation.",
-  alternates: {
-    canonical: "https://drmonadahiya.com/medical-disclaimer/",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/medical-disclaimer", {
+    title: "Medical & Clinical Information Disclaimer | Dr. Mona Dahiya",
+    description:
+      "Medical and clinical information disclaimer for Dr. Mona Dahiya. Content on this website is for educational purposes only and not a substitute for clinical consultation.",
+  });
+}
 
 export default function MedicalDisclaimerPage() {
   return (

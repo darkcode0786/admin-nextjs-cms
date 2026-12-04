@@ -13,12 +13,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/second-opinion-failed-ivf", {
   title:
     "Expert Second Opinion for Failed IVF Cycles in Delhi, Noida & Ghaziabad | Dr. Mona Dahiya",
   description:
     "Failed IVF cycle audit with Dr. Mona Dahiya — assessment of previous IVF cycles, stimulation sheet, embryo quality, uterus and receptivity across Delhi, Noida and Ghaziabad.",
-};
+  });
+}
 
 export default function SecondOpinionFailedIvfPage() {
   return (

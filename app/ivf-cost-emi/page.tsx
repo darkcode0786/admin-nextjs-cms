@@ -25,20 +25,21 @@ import IvfSuccessClinics from "@/components/sections/ivf-stories/IvfSuccessClini
 import AboutConsultation from "@/components/sections/about-mona-dahiya/AboutConsultation";
 import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutParenthoodCta";
 import { SectionReveal } from "@/components/ui/Reveal";
-import JsonLd from "@/components/seo/JsonLd";
-import { getPricingPageSchema } from "@/data/schemaData";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/ivf-cost-emi", {
   title:
     "IVF Cost and EMI Financing in Delhi, Noida & Ghaziabad | Dr. Mona Dahiya",
   description:
     "Transparent medical costs of IVF treatment at Noida, Delhi and Ghaziabad by Dr Mona Dahiya, with health insurance details and flexible EMI plans from leading banks and NBFCs.",
-};
+  });
+}
 
 export default function IvfCostEmiPage() {
   return (
     <main className="flex min-h-screen flex-col bg-pink">
-      <JsonLd data={getPricingPageSchema()} />
       <IvfCostEmiHero />
 
       <SectionReveal>

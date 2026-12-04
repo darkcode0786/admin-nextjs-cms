@@ -23,12 +23,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/best-laser-assisted-hatching-doctor-in-noida", {
   title:
     "Laser Assisted Hatching in Noida, Delhi & Ghaziabad | Dr. Mona Dahiya",
   description:
     "Laser assisted hatching is a technique where a thin beam of non-contact laser is used to make an opening in, or thin out, the shell (zona) of an embryo under the guidance of Dr. Mona Dahiya in Delhi NCR.",
-};
+  });
+}
 
 export default function LaserAssistedHatchingPage() {
   return (

@@ -23,12 +23,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/semen-sperm-freezing", {
   title:
     "Semen & Sperm Freezing in Delhi, Noida & Ghaziabad | Dr. Mona Dahiya",
   description:
     "A semen sample can be frozen so you have a backup for any medical reason, work requirement or personal requirement under Dr. Mona Dahiya in Delhi, Noida & Ghaziabad.",
-};
+  });
+}
 
 export default function SpermFreezingPage() {
   return (

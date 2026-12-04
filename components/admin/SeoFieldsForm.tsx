@@ -18,9 +18,11 @@ function schemaStatus(value: string) {
 function SchemaField({
   value,
   onChange,
+  onAdd,
 }: {
   value?: string;
   onChange: (value: string) => void;
+  onAdd?: () => void;
 }) {
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [open, setOpen] = useState(Boolean(value?.trim()));
@@ -36,7 +38,10 @@ function SchemaField({
         <button
           type="button"
           className="rounded-full bg-rose px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-dark"
-          onClick={() => setOpen(true)}
+          onClick={() => {
+            onAdd?.();
+            setOpen(true);
+          }}
         >
           Add schema
         </button>
@@ -107,6 +112,7 @@ export default function SeoFieldsForm({
   fallbackDescription,
   fallbackImage = "",
   folder = "general",
+  onSchemaAdd,
 }: {
   seo: SeoFields;
   onChange: (seo: SeoFields) => void;
@@ -114,6 +120,7 @@ export default function SeoFieldsForm({
   fallbackDescription: string;
   fallbackImage?: string;
   folder?: "blogs" | "locations" | "general";
+  onSchemaAdd?: () => void;
 }) {
   const set = (key: keyof SeoFields, value: string | boolean) =>
     onChange({ ...seo, [key]: value });
@@ -174,6 +181,7 @@ export default function SeoFieldsForm({
       <SchemaField
         value={seo.schemaMarkup}
         onChange={(schemaMarkup) => set("schemaMarkup", schemaMarkup)}
+        onAdd={onSchemaAdd}
       />
       <div className="flex flex-wrap gap-4 text-sm font-semibold">
         <label className="flex items-center gap-2"><input type="checkbox" checked={seo.noIndex} onChange={(e) => set("noIndex", e.target.checked)} /> No index</label>

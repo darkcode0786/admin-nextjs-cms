@@ -14,12 +14,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/donor-gametes", {
   title:
     "Ethical & ART Act-Compliant Donor Gamete Programs (Egg & Sperm) | Dr. Mona Dahiya",
   description:
     "Donor egg and donor sperm IVF with Dr. Mona Dahiya — ART Act-compliant screening, licensed ART banks, and success rates above 70-75% across Noida, Delhi and Ghaziabad.",
-};
+  });
+}
 
 export default function DonorGametePage() {
   return (

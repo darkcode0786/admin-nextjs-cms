@@ -786,7 +786,9 @@ main:not(.home-main)>section:nth-child(odd):not(:first-child) {
   border-bottom: none !important;
 }
 
-main:not(.home-main)>section.editorial-cta:nth-child(n) {
+main:not(.home-main)>section.editorial-cta:nth-child(n),
+main:not(.home-main)>section.press-kit-navy:nth-child(n),
+main:not(.home-main)>div:nth-child(n)>section.press-kit-navy {
   background-color: var(--navy) !important;
   background-image: none !important;
   color: #ffffff !important;
@@ -794,7 +796,9 @@ main:not(.home-main)>section.editorial-cta:nth-child(n) {
   border-bottom: none !important;
 }
 
-main:not(.home-main)>section.editorial-cta:nth-child(n) h2 {
+main:not(.home-main)>section.editorial-cta:nth-child(n) h2,
+main:not(.home-main)>section.press-kit-navy:nth-child(n) h2,
+main:not(.home-main)>div:nth-child(n)>section.press-kit-navy h2 {
   color: #ffffff !important;
 }
 

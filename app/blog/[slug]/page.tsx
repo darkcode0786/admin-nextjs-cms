@@ -4,7 +4,6 @@ import BlogPageView from "@/components/sections/blog/BlogPageView";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/cms/metadata";
 import { getPublicBlog } from "@/lib/cms/public";
-import { getBlogPostSchema } from "@/data/schemaData";
 
 export const instant = false;
 
@@ -33,17 +32,17 @@ export default async function BlogSlugPage({
   const { slug } = await params;
   const post = await getPublicBlog(slug);
   if (!post) notFound();
-  let schema = getBlogPostSchema(post.content);
+  let schema: Record<string, unknown> | null = null;
   if (post.seo.schemaMarkup.trim()) {
     try {
       schema = JSON.parse(post.seo.schemaMarkup) as Record<string, unknown>;
     } catch {
-      schema = getBlogPostSchema(post.content);
+      schema = null;
     }
   }
   return (
     <>
-      <JsonLd data={schema} />
+      {schema ? <JsonLd data={schema} /> : null}
       <BlogPageView post={post.content} />
     </>
   );

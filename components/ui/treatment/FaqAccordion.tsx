@@ -77,7 +77,7 @@ export function FaqAccordion({
   items,
   leftItems,
   rightItems,
-  includeSchema = true,
+  includeSchema = false,
 }: {
   items?: FaqItem[];
   leftItems?: FaqItem[];

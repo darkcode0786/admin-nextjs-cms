@@ -9,11 +9,15 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/news-and-media", {
   title: "Dr. Mona Dahiya in the News & Media | Fertility & IVF Specialist",
   description:
     "Dr. Mona Dahiya's interviews, articles and features have appeared in some of India's top publications, covering national news and business media as well as healthcare and fertility-focused publications.",
-};
+  });
+}
 
 export default function NewsMediaPage() {
   return (

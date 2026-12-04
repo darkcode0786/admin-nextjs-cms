@@ -9,12 +9,15 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
-  title:
-    "Clinical Fee, Cancellation & Refund Policy | Dr. Mona Dahiya",
-  description:
-    "Clinical fee, cancellation and refund policy for consultations, diagnostic tests, fertility medicines and ART cycles with Dr. Mona Dahiya in Noida, Ghaziabad and Delhi.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/refund-cancellation-policy", {
+    title: "Refund & Cancellation Policy | Dr. Mona Dahiya",
+    description:
+      "Review Dr. Mona Dahiya’s refund, rescheduling & cancellation policy for online and in-clinic fertility consultations across Delhi NCR.",
+  });
+}
 
 export default function RefundAndCancellationPolicyPage() {
   return (
@@ -74,6 +77,7 @@ export default function RefundAndCancellationPolicyPage() {
           appendContacts={false}
           consultationDuration="30 minutes"
           defaultClinic="Noida"
+          inClinicHref="#request-appointment-form"
           sectionBg="bg-white"
         />
       </SectionReveal>

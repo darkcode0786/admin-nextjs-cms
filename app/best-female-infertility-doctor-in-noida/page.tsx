@@ -14,12 +14,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/best-female-infertility-doctor-in-noida", {
   title:
     "Best Female Infertility Doctor in Noida | Dr. Mona Dahiya",
   description:
     "Female infertility from PCOS, blocked tubes, low ovarian reserve or endometriosis — precise diagnosis and personalised care with Dr. Mona Dahiya at Sector 49, Noida.",
-};
+  });
+}
 
 export default function BestFemaleInfertilityDoctorInNoidaPage() {
   return (

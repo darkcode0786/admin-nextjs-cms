@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CmsAnswer } from "@/components/seo/CmsAnswer";
 import { FaChevronDown } from "react-icons/fa";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -103,7 +104,7 @@ export default function PgtFaq() {
         >
           <div className="overflow-hidden">
             <div className="px-5 pb-5 pt-0 text-[13px] leading-relaxed text-ink/75 sm:px-6 sm:pb-6 sm:text-[13.5px]">
-              {faq.a}
+              <CmsAnswer question={faq.q} fallback={faq.a} />
             </div>
           </div>
         </div>

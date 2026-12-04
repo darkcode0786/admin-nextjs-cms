@@ -20,11 +20,15 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/best-iui-doctor-in-noida", {
   title: "IUI Treatment in Noida | Best IUI Doctor in Noida — Dr. Mona Dahiya",
   description:
     "Dr. Mona Dahiya has over 25 years' experience in performing IUI in Noida. We will help you understand the IUI procedure and decide if it's the right option for you. Dr. Mona Dahiya designs a treatment plan for every IUI cycle for all her patients.",
-};
+  });
+}
 
 export default function BestIuiDoctorInNoidaPage() {
   return (

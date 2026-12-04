@@ -13,12 +13,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/male-infertility-treatment", {
   title:
     "Comprehensive Male Infertility Treatment in Delhi | Noida | Ghaziabad | Dr. Mona Dahiya",
   description:
     "Male infertility diagnosis and targeted treatment: CASA semen analysis, sperm DNA fragmentation, varicocele, ICSI with microfluidics, and surgical sperm retrieval (PESA/TESA) by Dr. Mona Dahiya.",
-};
+  });
+}
 
 export default function MaleInfertilityPage() {
   return (

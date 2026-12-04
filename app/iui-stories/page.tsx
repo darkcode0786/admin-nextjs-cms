@@ -13,11 +13,15 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/iui-stories", {
   title: "Real IUI Success Stories | Dr. Mona Dahiya",
   description:
     "Real ultrasound-timed IUI success stories from couples treated by Dr. Mona Dahiya across Noida, Delhi and Ghaziabad.",
-};
+  });
+}
 
 export default function IuiSuccessStoriesPage() {
   return (

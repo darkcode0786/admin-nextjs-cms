@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { CmsAnswer } from "@/components/seo/CmsAnswer";
 import { FaChevronDown } from "react-icons/fa";
 import { Reveal } from "@/components/ui/Reveal";
 import siteData from "@/data/site.json";
@@ -67,7 +68,7 @@ export default function IvfSuccessFaq() {
         >
           <div className="overflow-hidden">
             <div className="border-t border-slate-100 px-5 pt-3 pb-5 text-[13.5px] leading-relaxed text-slate-600">
-              {item.a}
+              <CmsAnswer question={item.q} fallback={item.a} />
               {item.linkText && item.linkHref && (
                 <Link href={item.linkHref} className={linkClass}>
                   {item.linkText}

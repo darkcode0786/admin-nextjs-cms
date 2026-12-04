@@ -14,12 +14,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/fallopian-tube-blockage-treatment", {
   title:
     "Fallopian Tube Blockage Treatment in Delhi, Noida & Ghaziabad | Dr. Mona Dahiya",
   description:
     "When your fallopian tubes are blocked sperm cannot travel to meet the egg. Dr Mona Dahiya will test your tubes and tell you if you need IVF rather than treating your tubes.",
-};
+  });
+}
 
 export default function FallopianTubeBlockagePage() {
   return (

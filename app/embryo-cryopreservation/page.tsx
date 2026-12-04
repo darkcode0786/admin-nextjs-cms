@@ -23,12 +23,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/embryo-cryopreservation", {
   title:
     "Embryo Freezing (Cryopreservation) in Delhi, Noida & Ghaziabad | Dr. Mona Dahiya",
   description:
     "Store healthy embryos obtained from your IVF cycle using ultra-rapid vitrification and proper storage guidelines under Dr. Mona Dahiya across Delhi, Noida & Ghaziabad.",
-};
+  });
+}
 
 export default function EmbryoFreezingPage() {
   return (

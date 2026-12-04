@@ -7,11 +7,15 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/gallery", {
   title: "Gallery | Dr. Mona Dahiya Fertility & IVF Centres",
   description:
     "Photo gallery of Dr. Mona Dahiya's IVF clinics across Delhi, Noida, Ghaziabad, medical events, and felicitation ceremonies.",
-};
+  });
+}
 
 export default function GalleryPage() {
   return (

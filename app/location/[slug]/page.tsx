@@ -4,7 +4,6 @@ import LocationPageView from "@/components/sections/location-detail/LocationPage
 import JsonLd from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/cms/metadata";
 import { getPublicLocation } from "@/lib/cms/public";
-import { getLocationPageSchema } from "@/data/schemaData";
 
 export const instant = false;
 
@@ -35,17 +34,17 @@ export default async function LocationSlugPage({
   const { slug } = await params;
   const page = await getPublicLocation(slug);
   if (!page) notFound();
-  let schema = getLocationPageSchema(page.content);
+  let schema: Record<string, unknown> | null = null;
   if (page.seo.schemaMarkup.trim()) {
     try {
       schema = JSON.parse(page.seo.schemaMarkup) as Record<string, unknown>;
     } catch {
-      schema = getLocationPageSchema(page.content);
+      schema = null;
     }
   }
   return (
     <>
-      <JsonLd data={schema} />
+      {schema ? <JsonLd data={schema} /> : null}
       <LocationPageView page={page.content} />
     </>
   );

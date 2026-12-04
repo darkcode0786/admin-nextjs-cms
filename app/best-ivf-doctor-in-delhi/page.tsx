@@ -18,11 +18,15 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/best-ivf-doctor-in-delhi", {
   title: "Best IVF Doctor in Delhi | Dr. Mona Dahiya",
   description:
     "IVF specialist in Delhi with 25+ yrs experience. Gold Medalist MBBS & MD. DNB and Fellowship from Singapore General Hospital in IVF. IVF, ICSI, IUI & fertility preservation services available at our Delhi IVF clinic with customized plans. She has IVF success rates of 90%+.",
-};
+  });
+}
 
 export default function BestIvfDoctorInDelhiPage() {
   return (

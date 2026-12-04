@@ -14,12 +14,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/oncofertility-cancer-fertility-preservation", {
   title:
     "Oncofertility: To Preserve Fertility Before Cancer Treatments | Dr. Mona Dahiya",
   description:
     "With oncofertility we help you preserve your fertility if you have to undergo chemotherapy, radiation therapy in the pelvic area or surgery for cancer. At Dr. Mona Dahiya's clinic we can help you get started in 24 to 48 hours.",
-};
+  });
+}
 
 export default function OncofertilityPage() {
   return (

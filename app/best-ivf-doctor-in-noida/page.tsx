@@ -54,11 +54,15 @@ const noidaPageClinics = [
   },
 ];
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/best-ivf-doctor-in-noida", {
   title: "Best IVF Doctor in Noida | Dr. Mona Dahiya",
   description:
     "Best infertility doctor in Noida, Dr Mona Dahiya — MBBS, MD & DNB from Delhi University, fellowship from Singapore General Hospital. IVF, ICSI, donor programs and IUI.",
-};
+  });
+}
 
 export default function BestIvfDoctorInNoidaPage() {
   return (

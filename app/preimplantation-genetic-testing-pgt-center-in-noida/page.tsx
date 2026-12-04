@@ -14,12 +14,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/preimplantation-genetic-testing-pgt-center-in-noida", {
   title:
     "Preimplantation Genetic Testing (PGT) in Noida, Ghaziabad & Delhi | Dr. Mona Dahiya",
   description:
     "Preimplantation Genetic Testing (PGT-A, PGT-M, PGT-SR) with NGS genomic analysis by Dr. Mona Dahiya. Screen blastocysts to maximize IVF success and reduce miscarriage risk.",
-};
+  });
+}
 
 export default function PgtPage() {
   return (

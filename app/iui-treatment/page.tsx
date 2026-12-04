@@ -17,14 +17,15 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
-  title: "IUI Treatment (Intrauterine Insemination) | Dr. Mona Dahiya",
-  description:
-    "Intrauterine Insemination (IUI) treatment by Dr. Mona Dahiya with personalized ovulation tracking, advanced semen preparation, and high success rates in Delhi, Noida & Ghaziabad.",
-  alternates: {
-    canonical: "https://drmonadahiya.com/iui-treatment/",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/iui-treatment", {
+    title: "IUI Treatment (Intrauterine Insemination) | Dr. Mona Dahiya",
+    description:
+      "Intrauterine Insemination (IUI) treatment by Dr. Mona Dahiya with personalized ovulation tracking, advanced semen preparation, and high success rates in Delhi, Noida & Ghaziabad.",
+  });
+}
 
 export default function IuiTreatmentPage() {
   return (

@@ -14,12 +14,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/platelet-rich-plasma-prp-ivf-treatment-in-noida", {
   title:
     "Platelet-Rich Plasma (PRP) Therapy in IVF: Ovarian & Endometrial Rejuvenation | Dr. Mona Dahiya",
   description:
     "Using autologous PRP (Platelet Rich Plasma) to increase thickness of your endometrium if its less than 7 mm & augment dormant follicles in your ovaries. Intra uterine PRP can achieve 45–55% implantation when done by Dr. Mona Dahiya in Noida, Delhi and Ghaziabad.",
-};
+  });
+}
 
 export default function PrpTherapyPage() {
   return (

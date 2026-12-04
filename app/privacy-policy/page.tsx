@@ -11,11 +11,15 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/privacy-policy", {
   title: "Privacy Policy, Patient Data Protection & Legal Disclosures | Dr. Mona Dahiya",
   description:
     "How Dr. Mona Dahiya's clinics protect patient data under the ART Act, Surrogacy Act and DPDP Act, 2023 across Noida, Ghaziabad and Delhi.",
-};
+  });
+}
 
 export default function PrivacyPolicyPage() {
   return (

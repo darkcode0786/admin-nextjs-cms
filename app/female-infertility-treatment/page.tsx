@@ -16,12 +16,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/female-infertility-treatment", {
   title:
     "Female Infertility Treatment in Delhi, Noida & Ghaziabad | Dr. Mona Dahiya",
   description:
     "Common reasons for female infertility are Anovulation/PCOD, low ovarian reserve, Tubal blockage, Endometriosis and Uterine abnormalities. 50-60% of our patients get pregnant without needing IVF.",
-};
+  });
+}
 
 export default function FemaleInfertilityPage() {
   return (

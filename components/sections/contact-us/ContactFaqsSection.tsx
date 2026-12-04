@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { CmsAnswer } from "@/components/seo/CmsAnswer";
 import { FaChevronDown } from "react-icons/fa";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 
@@ -166,7 +167,7 @@ export default function ContactFaqsSection() {
         >
           <div className="overflow-hidden">
             <div className="border-t border-rose/10 px-5 pt-3.5 pb-5 text-xs sm:text-sm leading-relaxed text-ink/75 sm:px-6 sm:pb-6">
-              {faq.a}
+              <CmsAnswer question={faq.q} fallback={faq.a} />
             </div>
           </div>
         </div>

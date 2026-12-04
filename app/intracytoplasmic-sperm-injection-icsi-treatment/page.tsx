@@ -14,12 +14,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/intracytoplasmic-sperm-injection-icsi-treatment", {
   title:
     "Advanced ICSI Treatment in Delhi, Noida & Ghaziabad | Dr. Mona Dahiya",
   description:
     "ICSI treatment with Dr. Mona Dahiya for male-factor infertility. Indications, protocol, cost factors, clinics in Delhi NCR, and fertilisation rates of 90%+.",
-};
+  });
+}
 
 export default function IcsiTreatmentPage() {
   return (

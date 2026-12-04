@@ -8,11 +8,15 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 import { SectionReveal } from "@/components/ui/Reveal";
 import { getPublicBlogCards } from "@/lib/cms/public";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/blog", {
   title: "Fertility & IVF Blog by Dr. Mona Dahiya | Patient Guides & Articles",
   description:
     "Learn more about fertility testing, IVF, IUI, low AMH, PCOS, diet, and choosing the best fertility doctor in Noida, Delhi & Ghaziabad with Dr. Mona Dahiya.",
-};
+  });
+}
 
 export const instant = false;
 

@@ -1,31 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import JsonLd from "@/components/seo/JsonLd";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import { HeroFullWidthBanner, HeroMobileBanner } from "@/components/ui/HeroFullWidthBanner";
-import { getSiteUrl } from "@/data/sitemapData";
 
 const PATH = "/editorial-policy";
-const url = `${getSiteUrl()}${PATH}`;
 
-export const metadata: Metadata = {
-  title: "Medical Editorial Policy & Content Review Process | Dr. Mona Dahiya",
-  description:
-    "Learn how clinical guides, fertility protocols, and patient resources on drmonadahiya.com are researched, reviewed, and medically verified by Dr. Mona Dahiya.",
-  alternates: { canonical: url },
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": ["WebPage", "AboutPage"],
-  "@id": `${url}#webpage`,
-  url,
-  name: "Medical Editorial Policy & Content Review Process",
-  inLanguage: "en-IN",
-  dateModified: "2026-12-01",
-  reviewedBy: { "@type": "Physician", name: "Dr. Mona Dahiya" },
-  isPartOf: { "@type": "WebSite", url: `${getSiteUrl()}/` },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata(PATH, {
+    title: "Medical Editorial Policy & Content Review Process | Dr. Mona Dahiya",
+    description:
+      "Learn how clinical guides, fertility protocols, and patient resources on drmonadahiya.com are researched, reviewed, and medically verified by Dr. Mona Dahiya.",
+  });
+}
 
 const steps: [string, string][] = [
   [
@@ -131,7 +119,6 @@ function Section({
 export default function EditorialPolicyPage() {
   return (
     <main className="flex min-h-screen flex-col bg-pink">
-      <JsonLd data={jsonLd} />
 
       <section
         className="editorial-hero relative flex flex-col justify-center overflow-hidden pb-6 sm:pb-8 lg:pb-0"

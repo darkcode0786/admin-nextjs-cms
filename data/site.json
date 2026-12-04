@@ -276,6 +276,10 @@
             "href": "/news-and-media"
           },
           {
+            "label": "Press & Media Kit",
+            "href": "/press-and-media-kit"
+          },
+          {
             "label": "ART Ethics & Compliance",
             "href": "/art-compliance-ethics"
           }
@@ -1892,11 +1896,6 @@
       "title": "High-Intent Guides",
       "items": [
         {
-          "label": "IVF Cost Breakdown & Packages",
-          "href": "/ivf-cost-emi",
-          "isNew": true
-        },
-        {
           "label": "What to Do After Failed IVF",
           "href": "/second-opinion-failed-ivf",
           "isNew": true
@@ -1908,10 +1907,6 @@
         {
           "label": "Egg Freezing: Ideal Age & Costs",
           "href": "/best-egg-freezing-center-in-noida"
-        },
-        {
-          "label": "Comprehensive IVF FAQs",
-          "href": "/comprehensive-ivf-faqs"
         }
       ]
     },
@@ -1931,6 +1926,10 @@
         {
           "label": "Doctor Registration & Medical Council",
           "href": "#"
+        },
+        {
+          "label": "Refund & Cancellation Policy",
+          "href": "/refund-cancellation-policy"
         }
       ]
     },

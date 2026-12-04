@@ -23,12 +23,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/blastocyst-transfer", {
   title:
     "Advanced Day-5 Blastocyst Transfer in Delhi, Noida & Ghaziabad | Dr. Mona Dahiya",
   description:
     "When we grow the embryo in the incubator till Day 5/6 in the lab, this is called blastocyst transfer. Under the supervision of Dr. Mona Dahiya in Delhi NCR, extended embryo culture helps select the best embryo and achieve a high single embryo pregnancy rate.",
-};
+  });
+}
 
 export default function BlastocystTransferPage() {
   return (

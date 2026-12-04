@@ -14,11 +14,15 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/best-male-infertility-doctor-in-noida", {
   title: "Best Male Infertility Doctor in Noida | Dr. Mona Dahiya",
   description:
     "Male infertility care in Noida — low count, DNA fragmentation, azoospermia, microfluidics and surgical sperm retrieval with Dr. Mona Dahiya at Sector 49.",
-};
+  });
+}
 
 export default function BestMaleInfertilityDoctorInNoidaPage() {
   return (

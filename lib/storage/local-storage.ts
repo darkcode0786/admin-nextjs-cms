@@ -1,5 +1,5 @@
 import { randomBytes } from "crypto";
-import { mkdir, unlink, writeFile } from "fs/promises";
+import { mkdir, readdir, stat, unlink, writeFile } from "fs/promises";
 import path from "path";
 import type { StorageAdapter, UploadInput } from "./types";
 
@@ -20,6 +20,36 @@ function uploadRoot() {
 function publicBase() {
   const base = process.env.UPLOAD_PUBLIC_BASE || "/uploads";
   return base.endsWith("/") ? base.slice(0, -1) : base;
+}
+
+const SKIP_DIRS = new Set(["gallery", "galleryimages", "shared-gallery", "pagebanner"]);
+
+async function collectImages(root: string, urlBase: string, only?: readonly string[], shallow = false) {
+  const images: { url: string; path: string; mtime: number }[] = [];
+  async function walk(directory: string, urlPath: string) {
+    const entries = await readdir(directory, { withFileTypes: true }).catch((error: NodeJS.ErrnoException) => {
+      if (error.code === "ENOENT") return [];
+      throw error;
+    });
+    for (const entry of entries) {
+      if (SKIP_DIRS.has(entry.name.toLowerCase())) continue;
+      const absolute = path.join(directory, entry.name);
+      const nextUrl = `${urlPath}/${entry.name}`;
+      if (entry.isDirectory()) {
+        if (shallow) continue;
+        if (only && urlPath === urlBase && !only.includes(entry.name)) continue;
+        await walk(absolute, nextUrl);
+        continue;
+      }
+      if (!entry.isFile() || !/\.(jpe?g|png|webp|gif)$/i.test(entry.name)) continue;
+      if (/award/i.test(entry.name)) continue;
+      const info = await stat(absolute).catch(() => null);
+      if (!info) continue;
+      images.push({ url: nextUrl, path: nextUrl, mtime: info.mtimeMs });
+    }
+  }
+  await walk(root, urlBase);
+  return images;
 }
 
 function assertInsideRoot(target: string) {
@@ -62,6 +92,21 @@ export const localStorageAdapter: StorageAdapter = {
     }
     const url = `${publicBase()}/${input.folder}/${filename}`;
     return { path: url, url };
+  },
+
+  async list() {
+    const uploads = await collectImages(uploadRoot(), publicBase(), ["blogs", "locations", "general"]);
+    const assets = await collectImages(path.resolve(process.cwd(), "public/images"), "/images", undefined, true);
+    uploads.sort((a, b) => b.mtime - a.mtime);
+    assets.sort((a, b) => b.mtime - a.mtime);
+    const seen = new Set<string>();
+    return [...uploads, ...assets]
+      .filter((image) => {
+        if (seen.has(image.url)) return false;
+        seen.add(image.url);
+        return true;
+      })
+      .map(({ url, path: publicPath }) => ({ url, path: publicPath }));
   },
 
   async delete(publicPath: string) {

@@ -3,6 +3,16 @@ import { requireAdmin } from "@/lib/auth";
 import { jsonError } from "@/lib/cms/http";
 import { getStorage } from "@/lib/storage";
 
+export async function GET() {
+  try {
+    await requireAdmin();
+    const images = await getStorage().list();
+    return NextResponse.json({ images });
+  } catch (error) {
+    return jsonError(error);
+  }
+}
+
 export async function POST(request: Request) {
   try {
     await requireAdmin();

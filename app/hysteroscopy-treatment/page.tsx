@@ -12,12 +12,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/hysteroscopy-treatment", {
   title:
     "Diagnostic & Operative Hysteroscopy in Delhi, Noida & Ghaziabad | Dr. Mona Dahiya",
   description:
     "Using a small telescope Dr. Mona Dahiya can inspect your uterine cavity and correct any defects in the same sitting if required. Day-care hysteroscopy across Delhi, Noida & Ghaziabad.",
-};
+  });
+}
 
 export default function HysteroscopyPage() {
   return (

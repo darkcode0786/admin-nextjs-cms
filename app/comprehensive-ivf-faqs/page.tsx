@@ -9,19 +9,20 @@ import AboutConsultation from "@/components/sections/about-mona-dahiya/AboutCons
 import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutParenthoodCta";
 
 import { SectionReveal } from "@/components/ui/Reveal";
-import JsonLd from "@/components/seo/JsonLd";
-import { getIvfFaqsPageSchema } from "@/data/schemaData";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/comprehensive-ivf-faqs", {
   title: "Comprehensive IVF FAQs | Answered by Dr. Mona Dahiya",
   description:
     "Comprehensive IVF frequently asked questions answered by Dr. Mona Dahiya — clinical process, embryo transfer, success rates, costs, ART Act rules and clinic details.",
-};
+  });
+}
 
 export default function ComprehensiveIvfFaqsPage() {
   return (
     <main className="flex min-h-screen flex-col bg-pink">
-      <JsonLd data={getIvfFaqsPageSchema("/comprehensive-ivf-faqs")} />
       <IvfFaqsHero breadcrumbLabel="Comprehensive IVF FAQs" />
 
       <SectionReveal>

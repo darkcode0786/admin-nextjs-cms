@@ -10,11 +10,15 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/success-stories", {
   title: "Fertility Success Stories | Dr. Mona Dahiya",
   description:
     "Over 25,000 parenthood journeys guided by Dr. Mona Dahiya across Noida, Delhi and Ghaziabad — IVF, low AMH, PCOS and IUI stories in patients' own words.",
-};
+  });
+}
 
 export default function SuccessStoriesPage() {
   return (

@@ -15,6 +15,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return new Date(Math.max(...[...dates.values()].map((date) => date.getTime())));
   };
 
+  const hidden = new Set([
+    "/comprehensive-ivf-faqs",
+    "/ivf-cost",
+    "/ivf-cost-emi",
+    "/refund-and-cancellation-policy",
+  ]);
+
   const pushEntry = (
     path: string,
     changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"],
@@ -22,6 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified?: Date
   ) => {
     const normalizedPath = path === "/" ? "" : path.replace(/\/+$/, "");
+    if (hidden.has(normalizedPath)) return;
     const url = `${siteUrl}${normalizedPath}`;
     if (seen.has(url)) return;
     seen.add(url);

@@ -14,12 +14,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/best-pcos-pcod-treatment-centre-in-noida", {
   title:
     "Comprehensive PCOS/PCOD Fertility Treatment in Noida | Dr. Mona Dahiya",
   description:
     "Customised ovulation induction and antagonist IVF protocols for PCOS & PCOD with Dr. Mona Dahiya across Noida, Delhi and Ghaziabad.",
-};
+  });
+}
 
 export default function PcosTreatmentPage() {
   return (

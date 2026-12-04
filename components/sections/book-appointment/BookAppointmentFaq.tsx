@@ -3,6 +3,7 @@
 import { useState } from "react";
 import siteData from "@/data/site.json";
 import { Reveal } from "@/components/ui/Reveal";
+import { CmsAnswer } from "@/components/seo/CmsAnswer";
 import { FaChevronDown } from "react-icons/fa";
 
 export default function BookAppointmentFaq() {
@@ -58,7 +59,7 @@ export default function BookAppointmentFaq() {
               }`}
             >
               <p className="text-[13.5px] leading-relaxed text-ink/75 sm:text-[14px]">
-                {item.a}
+                <CmsAnswer question={item.q} fallback={item.a} />
               </p>
             </div>
           </div>

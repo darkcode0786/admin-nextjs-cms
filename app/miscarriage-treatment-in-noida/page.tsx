@@ -14,12 +14,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/miscarriage-treatment-in-noida", {
   title:
     "Treatment For Recurrent Pregnancy Loss & Miscarriages in Noida | Dr. Mona Dahiya",
   description:
     "5-pillar investigation and step-by-step treatment for recurrent pregnancy loss with Dr. Mona Dahiya across Noida, Ghaziabad and Delhi.",
-};
+  });
+}
 
 export default function RecurrentMiscarriagePage() {
   return (

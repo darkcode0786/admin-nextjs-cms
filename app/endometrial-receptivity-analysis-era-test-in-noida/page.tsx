@@ -14,12 +14,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/endometrial-receptivity-analysis-era-test-in-noida", {
   title:
     "Personalized Endometrial Receptivity Analysis (ERA Test) in Noida & Delhi NCR | Dr. Mona Dahiya",
   description:
     "A simple biopsy can tell you your window of implantation. We analyse 248 genes from the sample of endometrium to identify your window of implantation across Noida, Delhi and Ghaziabad.",
-};
+  });
+}
 
 export default function EraTestPage() {
   return (

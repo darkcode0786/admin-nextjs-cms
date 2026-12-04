@@ -23,11 +23,15 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/minimal-stimulation-mini-ivf", {
   title: "Mini IVF Treatment in Delhi NCR | Dr. Mona Dahiya",
   description:
     "Minimal stimulation IVF, also known as mini IVF, is a type of IVF where you take mild oral medication with injection support to produce 2–5 healthy quality eggs under the guidance of Dr. Mona Dahiya.",
-};
+  });
+}
 
 export default function MiniIvfPage() {
   return (

@@ -36,7 +36,6 @@ const EXTRA_ROUTES_BY_TAB: Record<string, string[]> = {
     "/best-ivf-doctor-in-noida",
     "/best-ivf-doctor-in-delhi",
     "/best-ivf-doctor-in-ghaziabad",
-    "/ivf-cost-emi",
   ],
   "Conditions Treated": [
     "/best-female-infertility-doctor-in-noida",
@@ -46,12 +45,11 @@ const EXTRA_ROUTES_BY_TAB: Record<string, string[]> = {
     "/privacy-policy",
     "/terms-of-service",
     "/medical-disclaimer",
-    "/refund-and-cancellation-policy",
+    "/refund-cancellation-policy",
   ],
   "Patient Resources": [
     "/fertility-assessment-quiz",
     "/international-ivf-patient",
-    "/comprehensive-ivf-faqs",
     "/contact-us",
   ],
 };

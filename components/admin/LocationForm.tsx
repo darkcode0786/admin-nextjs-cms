@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { LuPlus, LuTrash2 } from "react-icons/lu";
 import type { LocationPageData } from "@/data/locations";
 import type { SeoFields } from "@/lib/cms/types";
+import { locationSchemaMarkup } from "@/lib/cms/locationSchema";
 import { emptySeo } from "@/lib/cms/types";
 import ImageField from "./ImageField";
 import LinkedField from "./LinkedField";
@@ -117,6 +118,7 @@ export default function LocationForm({ id }: { id?: string }) {
   const [dirty, setDirty] = useState(false);
   const [loading, setLoading] = useState(Boolean(id));
   const [confirmLeave, setConfirmLeave] = useState(false);
+  const [schemaMode, setSchemaMode] = useState<"auto" | "removed" | "custom">(id ? "custom" : "auto");
 
   useEffect(() => {
     const onLeave = (event: BeforeUnloadEvent) => {
@@ -169,6 +171,23 @@ export default function LocationForm({ id }: { id?: string }) {
     if (missing) setContent(next);
   }, [content]);
 
+  const generatedSchema = useMemo(
+    () =>
+      locationSchemaMarkup({
+        slug: slug || "location",
+        title: seo.metaTitle || content.hero.title || "Location",
+        description: seo.metaDescription,
+        area: content.hero.highlightLocation || content.hero.title,
+        city: parentCity,
+      }),
+    [slug, seo.metaTitle, seo.metaDescription, content.hero.highlightLocation, content.hero.title, parentCity],
+  );
+
+  useEffect(() => {
+    if (schemaMode !== "auto" || loading) return;
+    setSeo((current) => (current.schemaMarkup === generatedSchema ? current : { ...current, schemaMarkup: generatedSchema }));
+  }, [schemaMode, loading, generatedSchema]);
+
   function patch(next: LocationPageData) {
     setContent(next);
     setDirty(true);
@@ -191,7 +210,15 @@ export default function LocationForm({ id }: { id?: string }) {
     const response = await fetch(id ? `/api/admin/locations/${id}` : "/api/admin/locations", {
       method: id ? "PUT" : "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ slug, status: nextStatus, content: nextContent, seo, region: parentCity, areaGroup }),
+      body: JSON.stringify({
+        slug,
+        status: nextStatus,
+        content: nextContent,
+        seo,
+        region: parentCity,
+        areaGroup,
+        keepSchemaEmpty: schemaMode === "removed",
+      }),
     });
     const data = await response.json();
     if (!response.ok) {
@@ -609,7 +636,20 @@ export default function LocationForm({ id }: { id?: string }) {
           <LinkedField value={content.consultation.subtitle} placeholder="Consultation subtitle" onChange={(subtitle) => patch({ ...content, consultation: { ...content.consultation, subtitle } })} />
         </label>
       </Section>
-      <SeoFieldsForm seo={seo} folder="locations" onChange={(next) => { setSeo(next); setDirty(true); }} fallbackTitle={content.hero.title} fallbackDescription={content.hero.descriptionPrefix} fallbackImage={content.hero.image} />
+      <SeoFieldsForm
+        seo={seo}
+        folder="locations"
+        onChange={(next) => {
+          setSeo(next);
+          setDirty(true);
+          if (!next.schemaMarkup.trim()) setSchemaMode("removed");
+          else if (next.schemaMarkup !== generatedSchema) setSchemaMode("custom");
+        }}
+        onSchemaAdd={() => setSchemaMode("auto")}
+        fallbackTitle={content.hero.title}
+        fallbackDescription={content.hero.descriptionPrefix}
+        fallbackImage={content.hero.image}
+      />
     </div>
   );
 }

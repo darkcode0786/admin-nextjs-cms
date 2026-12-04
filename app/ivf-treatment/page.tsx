@@ -13,8 +13,6 @@ import IvfRelatedTreatments from "@/components/sections/ivf-treatment/IvfRelated
 import IvfReviews from "@/components/sections/ivf-treatment/IvfReviews";
 import type { ClinicCardData } from "@/components/sections/ClinicsAppointmentCards";
 import { SectionReveal } from "@/components/ui/Reveal";
-import JsonLd from "@/components/seo/JsonLd";
-import { getMedicalProcedureSchema } from "@/data/schemaData";
 
 const ivfClinics: ClinicCardData[] = [
   {
@@ -52,24 +50,20 @@ const ivfClinics: ClinicCardData[] = [
   },
 ];
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/ivf-treatment", {
   title:
     "Advanced In Vitro Fertilization (IVF) Treatment in Delhi, Noida & Ghaziabad | Dr. Mona Dahiya",
   description:
     "In Vitro Fertilisation is a form of Assisted Reproductive Technology. Eggs are collected from the female and fertilised by treated Sperm in a lab called Embryology Lab. Embryos are grown to Blastocyst stage and transferred in the uterus. Our IVF Success Rates are 90%+ with individualised protocols.",
-};
+  });
+}
 
 export default function IvfTreatmentPage() {
   return (
     <main className="flex min-h-screen flex-col bg-pink">
-      <JsonLd
-        data={getMedicalProcedureSchema({
-          path: "/ivf-treatment",
-          name: "In Vitro Fertilization (IVF) Treatment",
-          description:
-            "In Vitro Fertilisation is a form of Assisted Reproductive Technology. Eggs are collected from the female and fertilised by treated Sperm in an Embryology Lab. Embryos are grown to Blastocyst stage and transferred in the uterus.",
-        })}
-      />
       <IvfHero />
 
       <SectionReveal>

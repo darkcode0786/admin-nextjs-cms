@@ -11,12 +11,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/terms-of-service", {
   title:
     "Terms of Service & Patient Clinical Engagement Agreement | Dr. Mona Dahiya",
   description:
     "Legal, clinical and operational terms for consultations and ART treatment with Dr. Mona Dahiya in Delhi, Noida and Ghaziabad.",
-};
+  });
+}
 
 export default function TermsOfServicePage() {
   return (

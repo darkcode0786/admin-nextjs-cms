@@ -14,12 +14,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/sperm-dna-fragmentation-test", {
   title:
     "Sperm DNA Fragmentation Index (DFI) Testing in Delhi, Noida & Ghaziabad | Dr. Mona Dahiya",
   description:
     "Sperm DNA Fragmentation Index (DFI) testing in Delhi NCR: indications, diagnostic checklist, treatment protocol, and consultation with Dr. Mona Dahiya.",
-};
+  });
+}
 
 export default function SpermDfiPage() {
   return (

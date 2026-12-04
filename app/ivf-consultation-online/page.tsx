@@ -8,11 +8,15 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/ivf-consultation-online", {
   title: "Online IVF Consultation with Dr. Mona Dahiya | Fertility Specialist",
   description:
     "Book a 30-minute online IVF consultation with Dr. Mona Dahiya. ₹1,000 in India · US$25 abroad. Written plan after the call.",
-};
+  });
+}
 
 export default function OnlineConsultationPage() {
   return (

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import Script from "next/script";
+import { Suspense } from "react";
 import SiteFrame from "@/components/layout/SiteFrame";
-import JsonLd from "@/components/seo/JsonLd";
-import RouteSchema from "@/components/seo/RouteSchema";
-import { getGlobalSchema } from "@/data/schemaData";
+import ScrollRestoration from "@/components/layout/ScrollRestoration";
+import PageCustomSchema from "@/components/seo/PageCustomSchema";
+import PageFaqSchema from "@/components/seo/PageFaqSchema";
 import { getSiteUrl } from "@/data/sitemapData";
 import "./globals.css";
 
@@ -56,12 +56,14 @@ export default function RootLayout({
       className={`${openSans.variable} antialiased`}
     >
       <body suppressHydrationWarning className="flex min-h-screen flex-col font-sans">
-        <Script id="scroll-restoration" strategy="beforeInteractive">
-          {`try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}`}
-        </Script>
-        <JsonLd data={getGlobalSchema()} />
-        <RouteSchema />
-        <SiteFrame>{children}</SiteFrame>
+        <ScrollRestoration />
+        <PageCustomSchema />
+        <SiteFrame>
+          {children}
+          <Suspense fallback={null}>
+            <PageFaqSchema />
+          </Suspense>
+        </SiteFrame>
       </body>
     </html>
   );

@@ -20,11 +20,15 @@ import ParenthoodCta from "@/components/sections/Home/ParenthoodCta";
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/", {
   title: "Dr. Mona Dahiya | Leading IVF & Fertility Doctor in India",
   description:
     "Consult Dr. Mona Dahiya, among India’s most trusted IVF and fertility specialists. Book an appointment for compassionate, evidence-based reproductive care across Delhi NCR.",
-};
+  });
+}
 
 export default function Home() {
   return (

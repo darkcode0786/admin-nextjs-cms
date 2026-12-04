@@ -15,6 +15,7 @@ type Props = {
   /** Online consultation duration label shown on pricing cards. Empty hides the line. */
   consultationDuration?: string;
   defaultClinic?: string;
+  inClinicHref?: string;
   showAddresses?: boolean;
   className?: string;
   sectionBg?: string;
@@ -34,6 +35,7 @@ export default function AboutConsultation({
   appendContacts = true,
   consultationDuration = "30 minutes",
   defaultClinic,
+  inClinicHref = "/book-appointment",
   showAddresses = true,
   className = "",
   sectionBg = "bg-pink",
@@ -80,7 +82,7 @@ export default function AboutConsultation({
 
               <div className="mt-6 flex flex-wrap items-center gap-3.5 sm:mt-7">
                 <Link
-                  href="/book-appointment"
+                  href={inClinicHref}
                   className="inline-flex items-center justify-center rounded-full bg-rose px-6 py-3 text-[14px] font-semibold text-white shadow-[0_8px_20px_rgba(232,62,116,0.28)] transition-all duration-200 hover:bg-rose-dark active:scale-95"
                 >
                   Book In-Clinic Consultation
@@ -171,7 +173,7 @@ export default function AboutConsultation({
             </Reveal>
           </div>
 
-          <div className="lg:col-span-5" id="request-appointment-form">
+          <div className="scroll-mt-28 lg:col-span-5" id="request-appointment-form">
             <RequestAppointmentCard defaultClinic={defaultClinic} />
           </div>
         </div>

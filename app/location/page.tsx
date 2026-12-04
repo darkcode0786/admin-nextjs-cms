@@ -6,11 +6,15 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 import { SectionReveal } from "@/components/ui/Reveal";
 import { getPublicLocationCards, getPublishedLocationSlugs } from "@/lib/cms/public";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/location", {
   title: "Locations & Contact | Dr. Mona Dahiya Fertility Clinics",
   description:
     "Find Dr. Mona Dahiya near you across Noida, Ghaziabad and Delhi. Search your area, view clinic addresses, and book a fertility consultation.",
-};
+  });
+}
 
 export const instant = false;
 export default async function LocationsPage() {

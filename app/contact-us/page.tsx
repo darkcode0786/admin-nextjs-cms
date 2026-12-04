@@ -11,14 +11,15 @@ import ContactFaqsSection from "@/components/sections/contact-us/ContactFaqsSect
 import ContactBookingSection from "@/components/sections/contact-us/ContactBookingSection";
 import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutParenthoodCta";
 
-export const metadata: Metadata = {
-  title: "Contact Dr. Mona Dahiya | IVF Clinics in Noida, Delhi & Ghaziabad",
-  description:
-    "Direct contact consultation with Dr Mona Dahiya (MBBS, MD Gold Medalist). Book in-clinic or online consultation at our Noida, Delhi, and Ghaziabad fertility clinics.",
-  alternates: {
-    canonical: "https://drmonadahiya.com/contact-us/",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/contact-us", {
+    title: "Contact Dr. Mona Dahiya | IVF Clinics in Noida, Delhi & Ghaziabad",
+    description:
+      "Direct contact consultation with Dr Mona Dahiya (MBBS, MD Gold Medalist). Book in-clinic or online consultation at our Noida, Delhi, and Ghaziabad fertility clinics.",
+  });
+}
 
 export default function ContactUsPage() {
   return (

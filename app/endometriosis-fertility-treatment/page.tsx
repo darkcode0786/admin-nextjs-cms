@@ -24,12 +24,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/endometriosis-fertility-treatment", {
   title:
     "Endometriosis & Adenomyosis Fertility Treatment in Delhi, Noida & Ghaziabad | Dr. Mona Dahiya",
   description:
     "Suffering from painful periods and wanting to get pregnant. Dr. Mona Dahiya will help you understand what your options are by looking at your age, egg reserve and pain.",
-};
+  });
+}
 
 export default function EndometriosisPage() {
   return (

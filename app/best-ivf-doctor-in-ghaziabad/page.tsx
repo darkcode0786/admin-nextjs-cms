@@ -18,11 +18,15 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/best-ivf-doctor-in-ghaziabad", {
   title: "Best IVF Doctor in Ghaziabad | Dr. Mona Dahiya",
   description:
     "Best IVF doctor in Ghaziabad — Dr. Mona Dahiya (MBBS, MD, DNB, Singapore General Hospital fellowship). IVF, ICSI, IUI and fertility care at Raj Nagar Extension.",
-};
+  });
+}
 
 export default function BestIvfDoctorInGhaziabadPage() {
   return (

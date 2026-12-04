@@ -393,7 +393,17 @@ const nextConfig: NextConfig = {
         source: "/international-patients/:path*",
         destination: "/international-ivf-patient/:path*",
         permanent: true,
-      }
+      },
+      {
+        source: "/refund-and-cancellation-policy",
+        destination: "/refund-cancellation-policy",
+        permanent: true,
+      },
+      {
+        source: "/refund-and-cancellation-policy/:path*",
+        destination: "/refund-cancellation-policy/:path*",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

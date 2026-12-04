@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CmsAnswer } from "@/components/seo/CmsAnswer";
 import { FaChevronDown } from "react-icons/fa";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 
@@ -107,7 +108,7 @@ export default function IuiQuestionsFaq() {
 
         {isOpen && (
           <div className="px-5 pb-5 sm:px-6 sm:pb-6 text-[13.5px] leading-relaxed text-ink/75 sm:text-[14px]">
-            <p className="border-t border-[#fde2ec]/70 pt-3.5">{faq.a}</p>
+            <p className="border-t border-[#fde2ec]/70 pt-3.5"><CmsAnswer question={faq.q} fallback={faq.a} /></p>
           </div>
         )}
       </div>

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { LOCATION_PAGES, type LocationPageData } from "@/data/locations";
 import { requireAdmin } from "@/lib/auth";
 import { jsonError } from "@/lib/cms/http";
+import { locationSchemaMarkup } from "@/lib/cms/locationSchema";
 import { deriveLocationPlace } from "@/lib/cms/public";
 import { seoIsComplete } from "@/lib/cms/types";
 import { assertSlug, assertStatus, normalizeSeo, readPage, withCanonical, withShareImage } from "@/lib/cms/validate";
@@ -86,14 +87,23 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: `A location with this slug already exists: ${slug}` }, { status: 409 });
     }
     const seo = withShareImage(withCanonical(normalizeSeo(body.seo), `/location/${slug}`), content.hero?.image);
+    const parentCities = ["Noida", "Ghaziabad", "Delhi"];
+    const chosen = parentCities.includes(body.region) ? body.region : deriveLocationPlace(content).region;
+    const region = chosen === "Greater Noida" ? "Noida" : chosen;
+    if (!seo.schemaMarkup.trim() && !body.keepSchemaEmpty) {
+      seo.schemaMarkup = locationSchemaMarkup({
+        slug,
+        title: seo.metaTitle || content.hero.title,
+        description: seo.metaDescription || "",
+        area: content.hero.highlightLocation || content.hero.title,
+        city: region,
+      });
+    }
     content.slug = slug;
     content.metadata = {
       title: seo.metaTitle || content.metadata?.title || content.hero.title,
       description: seo.metaDescription || content.metadata?.description || "",
     };
-    const parentCities = ["Noida", "Ghaziabad", "Delhi"];
-    const chosen = parentCities.includes(body.region) ? body.region : deriveLocationPlace(content).region;
-    const region = chosen === "Greater Noida" ? "Noida" : chosen;
     const doc = await LocationModel.create({
       slug,
       status,

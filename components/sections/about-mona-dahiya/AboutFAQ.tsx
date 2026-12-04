@@ -1,12 +1,36 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { FaChevronDown } from "react-icons/fa";
+import { CmsAnswer, visibleHtml } from "@/components/seo/CmsAnswer";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
+
+type CmsFaq = { question: string; answer: string };
 
 export default function AboutFAQ() {
   const [openId, setOpenId] = useState<string | null>("left-0");
+  const [cmsFaqs, setCmsFaqs] = useState<CmsFaq[] | null>(null);
+
+  useEffect(() => {
+    let cancel = false;
+    fetch("/api/page-faq?path=%2Fabout-mona-dahiya")
+      .then((response) => response.json())
+      .then((data) => {
+        if (cancel || !Array.isArray(data.faqs)) return;
+        setCmsFaqs(
+          data.faqs
+            .filter((item: CmsFaq) => item?.question?.trim() && item?.answer?.trim())
+            .map((item: CmsFaq) => ({ question: item.question.trim(), answer: item.answer })),
+        );
+      })
+      .catch(() => {
+        if (!cancel) setCmsFaqs(null);
+      });
+    return () => {
+      cancel = true;
+    };
+  }, []);
 
   const toggleFaq = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -234,7 +258,7 @@ export default function AboutFAQ() {
         >
           <div className="overflow-hidden">
             <div className="border-t border-[#fde2ec]/60 px-5 pt-3.5 pb-5 text-[13px] leading-relaxed text-slate-600 sm:px-6 sm:pb-6 sm:text-[13.5px]">
-              {faq.a}
+              <CmsAnswer question={faq.q} fallback={faq.a} />
             </div>
           </div>
         </div>
@@ -260,21 +284,26 @@ export default function AboutFAQ() {
         </Reveal>
 
         <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 lg:gap-5">
-          <Stagger className="flex flex-col gap-4" stagger={0.05}>
-            {leftColumnFaqs.map((faq) => (
-              <StaggerItem key={faq.id}>
-                {renderFaqCard(faq)}
-              </StaggerItem>
-            ))}
-          </Stagger>
-
-          <Stagger className="flex flex-col gap-4" stagger={0.05}>
-            {rightColumnFaqs.map((faq) => (
-              <StaggerItem key={faq.id}>
-                {renderFaqCard(faq)}
-              </StaggerItem>
-            ))}
-          </Stagger>
+          {(cmsFaqs
+            ? [
+                cmsFaqs.slice(0, Math.ceil(cmsFaqs.length / 2)),
+                cmsFaqs.slice(Math.ceil(cmsFaqs.length / 2)),
+              ]
+            : [leftColumnFaqs, rightColumnFaqs]
+          ).map((column, columnIndex) => (
+            <Stagger key={columnIndex} className="flex flex-col gap-4" stagger={0.05}>
+              {column.map((faq, index) => {
+                const card = "q" in faq
+                  ? faq
+                  : {
+                      id: `cms-${columnIndex}-${index}`,
+                      q: faq.question,
+                      a: <span dangerouslySetInnerHTML={{ __html: visibleHtml(faq.answer) }} />,
+                    };
+                return <StaggerItem key={card.id}>{renderFaqCard(card)}</StaggerItem>;
+              })}
+            </Stagger>
+          ))}
         </div>
       </div>
     </section>

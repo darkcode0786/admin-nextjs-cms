@@ -16,12 +16,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/best-low-amh-treatment-in-noida", {
   title:
     "Low AMH Treatment in Noida, Delhi & Ghaziabad | Dr. Mona Dahiya",
   description:
     "Specialised low AMH and diminished ovarian reserve care with DuoStim, DHEA priming and own-egg protocols by Dr. Mona Dahiya across Delhi NCR.",
-};
+  });
+}
 
 export default function LowAmhPage() {
   return (

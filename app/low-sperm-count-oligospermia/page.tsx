@@ -13,12 +13,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/low-sperm-count-oligospermia", {
   title:
     "Low Sperm Count & Motility Treatment in Delhi, Noida & Ghaziabad | Dr. Mona Dahiya",
   description:
     "Evidence-based oligospermia and asthenozoospermia treatments: repeat semen analysis, varicocele correction, lifestyle changes, IUI, and precision ICSI by Dr. Mona Dahiya.",
-};
+  });
+}
 
 export default function LowSpermTreatmentPage() {
   return (

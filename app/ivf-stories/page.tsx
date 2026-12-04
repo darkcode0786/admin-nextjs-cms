@@ -13,11 +13,15 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/ivf-stories", {
   title: "Real IVF Success Stories | Dr. Mona Dahiya Fertility Specialist",
   description:
     "Read verified IVF and ICSI success stories from couples treated by Dr. Mona Dahiya across clinics in Noida, Delhi and Ghaziabad.",
-};
+  });
+}
 
 export default function IVFSuccessStoriesPage() {
   return (

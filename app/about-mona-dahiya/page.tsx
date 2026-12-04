@@ -13,11 +13,15 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/about-mona-dahiya", {
   title: "Dr. Mona Dahiya - Senior Reproductive Endocrinologist & Fertility Specialist",
   description:
     "Dr. Mona Dahiya is a senior reproductive endocrinologist & infertility specialist with 25+ years of experience. She is the Founder Director of Little Angel IVF. She has successfully treated more than 25000 couples from India and abroad.",
-};
+  });
+}
 
 export default function AboutPage() {
   return (

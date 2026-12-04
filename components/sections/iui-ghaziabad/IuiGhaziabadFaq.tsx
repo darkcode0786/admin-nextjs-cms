@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CmsAnswer } from "@/components/seo/CmsAnswer";
 import { FaChevronDown } from "react-icons/fa";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 
@@ -116,7 +117,7 @@ export default function IuiGhaziabadFaq() {
         >
           <div className="overflow-hidden">
             <div className="border-t border-[#fde2ec]/60 px-5 pt-3.5 pb-5 text-[13px] leading-relaxed text-slate-600 sm:px-6 sm:pb-6 sm:text-[13.5px]">
-              {faq.a}
+              <CmsAnswer question={faq.q} fallback={faq.a} />
             </div>
           </div>
         </div>

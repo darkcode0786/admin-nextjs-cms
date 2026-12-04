@@ -17,12 +17,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/best-egg-freezing-center-in-noida", {
   title:
     "Best Egg Freezing (Oocyte Cryopreservation) Center in Noida & Delhi NCR | Dr. Mona Dahiya",
   description:
     "Egg freezing is also known as oocyte cryopreservation. Store mature eggs at −196°C with >95% thaw survival under Dr. Mona Dahiya's care at our clinics in Noida, Delhi and Ghaziabad.",
-};
+  });
+}
 
 export default function EggFreezingPage() {
   return (

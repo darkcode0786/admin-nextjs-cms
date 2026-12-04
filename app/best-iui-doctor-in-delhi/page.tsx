@@ -18,11 +18,15 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/best-iui-doctor-in-delhi", {
   title: "IUI Treatment Delhi | Best IUI Doctor In Delhi — Dr. Mona Dahiya",
   description:
     "Dr. Mona Dahiya with 25+ years of experience offers IUI treatment in Delhi. We can guide you whether you need IUI and plan each IUI cycle based on your reports.",
-};
+  });
+}
 
 export default function BestIuiDoctorInDelhiPage() {
   return (

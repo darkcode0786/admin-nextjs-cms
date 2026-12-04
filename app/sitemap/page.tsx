@@ -4,14 +4,15 @@ import { getAllBlogSlugs, getBlogPostBySlug } from "@/data/blogs";
 import { getAllLocationSlugs, getLocationPageBySlug } from "@/data/locations";
 import { getSiteUrl, SITEMAP_GROUPS } from "@/data/sitemapData";
 
-export const metadata: Metadata = {
-  title: "Sitemap | Dr. Mona Dahiya — Fertility & IVF Specialist",
-  description:
-    "Complete HTML sitemap of Dr. Mona Dahiya's fertility and IVF clinic website including treatments, conditions, clinic locations, patient stories, and blog articles.",
-  alternates: {
-    canonical: "https://drmonadahiya.com/sitemap",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/sitemap", {
+    title: "Sitemap | Dr. Mona Dahiya — Fertility & IVF Specialist",
+    description:
+      "Complete HTML sitemap of Dr. Mona Dahiya's fertility and IVF clinic website including treatments, conditions, clinic locations, patient stories, and blog articles.",
+  });
+}
 
 export default function HtmlSitemapPage() {
   const locationItems = getAllLocationSlugs().map((slug) => {

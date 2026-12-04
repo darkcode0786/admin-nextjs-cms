@@ -16,11 +16,15 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/best-iui-doctor-in-ghaziabad", {
   title: "IUI Treatment in Ghaziabad | Best IUI Doctor in Ghaziabad — Dr. Mona Dahiya",
   description:
     "IUI by Dr. Mona Dahiya in Ghaziabad. Dr Mona has over 25 years of experience performing IUI. She will guide you on if you should go for IUI or not and customise your IUI cycles based on your test reports.",
-};
+  });
+}
 
 export default function BestIuiDoctorInGhaziabadPage() {
   return (

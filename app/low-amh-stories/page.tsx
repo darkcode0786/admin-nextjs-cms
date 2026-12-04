@@ -13,11 +13,15 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/low-amh-stories", {
   title: "Low AMH Success Stories | Dr. Mona Dahiya",
   description:
     "Real patient success stories of women with low AMH who conceived with their own eggs using DuoStim, Mini IVF and priming protocols with Dr. Mona Dahiya.",
-};
+  });
+}
 
 export default function LowAmhSuccessStoriesPage() {
   return (

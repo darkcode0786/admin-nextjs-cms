@@ -15,4 +15,5 @@ export type StoredObject = {
 export interface StorageAdapter {
   upload(input: UploadInput): Promise<StoredObject>;
   delete(publicPath: string): Promise<void>;
+  list(): Promise<StoredObject[]>;
 }

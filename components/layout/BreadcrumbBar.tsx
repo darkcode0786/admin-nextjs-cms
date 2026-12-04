@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Breadcrumb, { type BreadcrumbItem } from "@/components/ui/Breadcrumb";
 import JsonLd from "@/components/seo/JsonLd";
-import { getBreadcrumbSchema } from "@/data/schemaData";
+import { getSiteUrl } from "@/data/sitemapData";
 import {
   BLOG_BREADCRUMB_MAP,
   LOCATION_BREADCRUMB_MAP,
@@ -210,6 +210,10 @@ const ROUTE_BREADCRUMBS: Record<string, BreadcrumbItem[]> = {
     { label: "About Dr. Mona", href: "/about-mona-dahiya" },
     { label: "News & Media" },
   ],
+  "/press-and-media-kit": [
+    { label: "About Dr. Mona", href: "/about-mona-dahiya" },
+    { label: "Press & Media Kit" },
+  ],
   "/oncofertility-cancer-fertility-preservation": [
     { label: "Treatments", href: "/our-services" },
     { label: "Oncofertility in Delhi NCR" },
@@ -232,7 +236,7 @@ const ROUTE_BREADCRUMBS: Record<string, BreadcrumbItem[]> = {
     { label: "Conditions Treated", href: "/female-infertility-treatment" },
     { label: "Recurrent Implantation Failure (RIF)" },
   ],
-  "/refund-and-cancellation-policy": [
+  "/refund-cancellation-policy": [
     { label: "Legal" },
     { label: "Refund & Cancellation Policy" },
   ],
@@ -335,30 +339,65 @@ function adminBreadcrumbs(pathname: string, title: string | null): BreadcrumbIte
     ];
   }
 
+  if (pathname === "/admin/pages") {
+    return [{ label: "Admin", href: "/admin" }, { label: "Static pages" }];
+  }
+  if (pathname === "/admin/pages/edit") {
+    return [
+      { label: "Admin", href: "/admin" },
+      { label: "Static pages", href: "/admin/pages" },
+      { label: title || "Page" },
+    ];
+  }
+
   return [{ label: "Admin", href: "/admin" }];
+}
+
+function breadcrumbSchema(pathname: string, items: BreadcrumbItem[]) {
+  const base = getSiteUrl();
+  const trail = items.some((item) => item.label === "Home")
+    ? items
+    : [{ label: "Home", href: "/" }, ...items];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.label,
+      item: item.href ? `${base}${item.href === "/" ? "" : item.href}` : `${base}${pathname}`,
+    })),
+  };
 }
 
 export default function BreadcrumbBar() {
   const pathname = usePathname() || "/";
   const [recordTitle, setRecordTitle] = useState<string | null>(null);
-  const recordMatch = pathname.match(/^\/admin\/(blogs|locations)\/(?!new$)([^/]+)$/);
 
   useEffect(() => {
-    if (!recordMatch) {
+    const recordMatch = pathname.match(/^\/admin\/(blogs|locations)\/(?!new$)([^/]+)$/);
+    const staticPageEdit = pathname === "/admin/pages/edit";
+    if (!recordMatch && !staticPageEdit) {
       setRecordTitle(null);
       return;
     }
-    const kind = recordMatch[1];
-    const id = recordMatch[2];
     let active = true;
-    fetch(`/api/admin/${kind}/${id}`)
+    const request = staticPageEdit
+      ? (() => {
+          const pagePath = new URLSearchParams(window.location.search).get("path") || "";
+          return pagePath
+            ? fetch(`/api/admin/pages/item?path=${encodeURIComponent(pagePath)}`)
+            : Promise.resolve(null);
+        })()
+      : fetch(`/api/admin/${recordMatch![1]}/${recordMatch![2]}`);
+    request
       .then(async (response) => {
-        if (!response.ok) return null;
+        if (!response?.ok) return null;
         return response.json();
       })
       .then((data) => {
         if (!active || !data) return;
-        setRecordTitle(data.content?.hero?.title || data.slug || null);
+        setRecordTitle(data.label || data.content?.hero?.title || data.slug || null);
       })
       .catch(() => {
         if (active) setRecordTitle(null);
@@ -368,21 +407,37 @@ export default function BreadcrumbBar() {
     };
   }, [pathname]);
 
-  const items = pathname.startsWith("/admin")
+  const isAdmin = pathname.startsWith("/admin");
+  const items = isAdmin
     ? adminBreadcrumbs(pathname, recordTitle)
     : getBreadcrumbItems(pathname);
 
-  if (!items || items.length === 0) {
-    return null;
+  if (isAdmin) {
+    if (!items || items.length === 0) return null;
+    return (
+      <div className="w-full bg-slate-200 py-2.5 sm:py-3">
+        <div className="page-container">
+          <Breadcrumb items={items} inline />
+        </div>
+      </div>
+    );
   }
 
+  const schemaItems =
+    pathname.startsWith("/location/") ? null : items && items.length > 0 ? items : pathname === "/" ? [] : null;
+  if (!schemaItems) return null;
+
   return (
-    <div className="w-full bg-slate-200 py-2.5 sm:py-3">
-      <JsonLd data={getBreadcrumbSchema(pathname, items)} />
-      <div className="page-container">
-        <Breadcrumb items={items} inline />
-      </div>
-    </div>
+    <>
+      <JsonLd data={breadcrumbSchema(pathname, schemaItems)} />
+      {items && items.length > 0 ? (
+        <div className="w-full bg-slate-200 py-2.5 sm:py-3">
+          <div className="page-container">
+            <Breadcrumb items={items} inline />
+          </div>
+        </div>
+      ) : null}
+    </>
   );
 }
 

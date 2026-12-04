@@ -15,12 +15,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/international-ivf-patient", {
   title:
     "International IVF Patients in India | Dr. Mona Dahiya",
   description:
     "World-class IVF treatment in India for international patients with Dr. Mona Dahiya — medical visa assistance, online planning, and affordable IVF with ICSI.",
-};
+  });
+}
 
 export default function InternationalPatientsPage() {
   return (

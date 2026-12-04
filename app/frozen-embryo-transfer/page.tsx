@@ -23,12 +23,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/frozen-embryo-transfer", {
   title:
     "Advanced Frozen Embryo Transfer (FET) in Delhi, Noida & Ghaziabad | Dr. Mona Dahiya",
   description:
     "Dr. Mona Dahiya has more than 25 years of experience providing the frozen embryo transfer procedure using vitrified embryos. Your endometrium and menstrual cycle are tailored to you.",
-};
+  });
+}
 
 export default function FrozenEmbryoTransferPage() {
   return (

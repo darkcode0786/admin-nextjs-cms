@@ -11,6 +11,7 @@ const links = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/blogs", label: "Blogs" },
   { href: "/admin/locations", label: "Location Pages" },
+  { href: "/admin/pages", label: "Static Pages" },
 ];
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {

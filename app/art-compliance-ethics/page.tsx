@@ -11,12 +11,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/art-compliance-ethics", {
   title:
     "Assisted Reproductive Technology (ART) Compliance & Medical Ethics Policy | Dr. Mona Dahiya",
   description:
     "ART (Regulation) Act 2021, Surrogacy Act 2021, PC-PNDT Act 1994, NMC medical ethics, legal eligibility and embryology biosafety across Dr. Mona Dahiya's clinics in Noida, Ghaziabad and Delhi.",
-};
+  });
+}
 
 export default function ArtComplianceEthicsPage() {
   return (

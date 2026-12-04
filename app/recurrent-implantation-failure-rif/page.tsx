@@ -14,12 +14,16 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 
 import { SectionReveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
+  return resolveStaticMetadata("/recurrent-implantation-failure-rif", {
   title:
     "Recurrent Implantation Failure Treatment in Delhi, Noida & Ghaziabad | Dr. Mona Dahiya",
   description:
     "RIF is when there is no pregnancy after transfer of more than 2 blastocyst of good grade. Second opinion for failed IVF transfers by Dr. Mona Dahiya.",
-};
+  });
+}
 
 export default function RifPage() {
   return (
