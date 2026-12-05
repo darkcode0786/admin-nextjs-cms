@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CmsAnswer } from "@/components/seo/CmsAnswer";
+import { CmsAnswer, useCmsFaqs } from "@/components/seo/CmsAnswer";
 import { FaChevronDown } from "react-icons/fa";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 
@@ -10,6 +10,7 @@ export default function DisclaimerFaqs() {
     0: true,
   });
 
+  const cms = useCmsFaqs();
   const toggleFaq = (index: number) => {
     setOpenStates((prev) => ({
       ...prev,
@@ -66,7 +67,7 @@ export default function DisclaimerFaqs() {
         </div>
 
         <Stagger className="space-y-4">
-          {faqs.map((faq, idx) => {
+          {(cms?.length ? cms.map((item) => ({ q: item.question, a: item.answer })) : faqs).map((faq, idx) => {
             const isOpen = !!openStates[idx];
             return (
               <StaggerItem key={idx}>

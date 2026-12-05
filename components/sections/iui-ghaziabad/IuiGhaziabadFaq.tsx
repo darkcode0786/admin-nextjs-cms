@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CmsAnswer } from "@/components/seo/CmsAnswer";
+import { CmsAnswer, useCmsFaqs } from "@/components/seo/CmsAnswer";
 import { FaChevronDown } from "react-icons/fa";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 
@@ -68,6 +68,13 @@ const rightQuestions: QuestionItem[] = [
 ];
 
 export default function IuiGhaziabadFaq() {
+  const cms = useCmsFaqs();
+  const cmsRows = cms?.length
+    ? cms.map((item, index) => ({ id: `cms-${index}`, q: item.question, a: item.answer }))
+    : null;
+  const mid = cmsRows ? Math.ceil(cmsRows.length / 2) : 0;
+  const left = cmsRows ? cmsRows.slice(0, mid) : leftQuestions;
+  const right = cmsRows ? cmsRows.slice(mid) : rightQuestions;
   const [openId, setOpenId] = useState<string | null>("left-0");
 
   const toggleFaq = (id: string) => {
@@ -141,7 +148,7 @@ export default function IuiGhaziabadFaq() {
         <div className="mt-8 grid grid-cols-1 items-start gap-4 lg:grid-cols-2 lg:gap-5">
           {/* Left Column */}
           <Stagger className="flex flex-col gap-4" stagger={0.04}>
-            {leftQuestions.map((item) => (
+            {left.map((item) => (
               <StaggerItem key={item.id}>
                 {renderCard(item)}
               </StaggerItem>
@@ -150,7 +157,7 @@ export default function IuiGhaziabadFaq() {
 
           {/* Right Column */}
           <Stagger className="flex flex-col gap-4" stagger={0.04}>
-            {rightQuestions.map((item) => (
+            {right.map((item) => (
               <StaggerItem key={item.id}>
                 {renderCard(item)}
               </StaggerItem>

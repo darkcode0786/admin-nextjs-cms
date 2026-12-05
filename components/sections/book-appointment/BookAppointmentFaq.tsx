@@ -3,11 +3,13 @@
 import { useState } from "react";
 import siteData from "@/data/site.json";
 import { Reveal } from "@/components/ui/Reveal";
-import { CmsAnswer } from "@/components/seo/CmsAnswer";
+import { CmsAnswer, useCmsFaqs } from "@/components/seo/CmsAnswer";
 import { FaChevronDown } from "react-icons/fa";
 
 export default function BookAppointmentFaq() {
   const { faq } = siteData.bookAppointmentPage;
+  const cms = useCmsFaqs();
+  const faqItems = cms?.length ? cms.map((item) => ({ q: item.question, a: item.answer })) : faq.items;
   // Ek sath sirf ek hi question open rahega
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
@@ -68,11 +70,11 @@ export default function BookAppointmentFaq() {
     );
   };
 
-  const leftCol = faq.items
+  const leftCol = faqItems
     .map((item, idx) => ({ item, idx }))
     .filter((x) => x.idx % 2 === 0);
 
-  const rightCol = faq.items
+  const rightCol = faqItems
     .map((item, idx) => ({ item, idx }))
     .filter((x) => x.idx % 2 !== 0);
 

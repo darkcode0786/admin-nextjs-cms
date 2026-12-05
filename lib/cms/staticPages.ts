@@ -7,6 +7,7 @@ import { emptySeo, type SeoFields } from "@/lib/cms/types";
 import { cacheLife, cacheTag, revalidateTag } from "next/cache";
 import { connection } from "next/server";
 import { withCanonical } from "@/lib/cms/validate";
+import { plainQuestion } from "@/lib/cms/faqText";
 import { connectDb } from "@/lib/db/mongoose";
 import { StaticPageModel } from "@/lib/models/StaticPage";
 
@@ -170,14 +171,12 @@ async function loadCachedSeo(path: string) {
 }
 
 export async function loadCachedFaqs(path: string): Promise<PageFaq[]> {
-  "use cache";
-  cacheTag(staticPageCacheTag(path));
-  cacheLife("seconds");
+  await connection();
   if (!staticPageCatalog().some((page) => page.path === path)) return [];
   const doc = await loadStaticPage(path);
   return (doc?.faqs || [])
     .map((item) => ({
-      question: String(item?.question || ""),
+      question: plainQuestion(String(item?.question || "")),
       answer: String(item?.answer || ""),
     }))
     .filter((item) => item.question.trim() && item.answer.trim());

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import siteData from "@/data/site.json";
+import { useCmsFaqs, visibleHtml } from "@/components/seo/CmsAnswer";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 
 interface FaqItem {
@@ -76,7 +77,7 @@ function FaqCard({
               isOpen ? "opacity-100" : "opacity-0"
             }`}
           >
-            <p className="max-w-[540px] pl-0 sm:pl-[46px]">{item.answer}</p>
+            <p className="max-w-[540px] pl-0 sm:pl-[46px]" dangerouslySetInnerHTML={{ __html: visibleHtml(item.answer) }} />
           </div>
         </div>
       </div>
@@ -85,8 +86,20 @@ function FaqCard({
 }
 
 export default function FAQ() {
-  const { eyebrow, titlePrefix, titleHighlight, cta, leftFaqs, rightFaqs } =
+  const { eyebrow, titlePrefix, titleHighlight, cta, leftFaqs: siteLeft, rightFaqs: siteRight } =
     siteData.faq;
+  const cms = useCmsFaqs();
+  const cmsItems = cms?.length
+    ? cms.map((item, index) => ({
+        id: `cms-${index}`,
+        number: String(index + 1).padStart(2, "0"),
+        question: item.question,
+        answer: item.answer,
+      }))
+    : null;
+  const mid = cmsItems ? Math.ceil(cmsItems.length / 2) : 0;
+  const leftFaqs = cmsItems ? cmsItems.slice(0, mid) : siteLeft;
+  const rightFaqs = cmsItems ? cmsItems.slice(mid) : siteRight;
 
   const [openId, setOpenId] = useState<string | null>("faq-01");
   const listRef = useRef<HTMLDivElement>(null);

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CmsAnswer } from "@/components/seo/CmsAnswer";
+import { CmsAnswer, useCmsFaqs } from "@/components/seo/CmsAnswer";
 import { FaChevronDown } from "react-icons/fa";
 import { Reveal } from "@/components/ui/Reveal";
 import siteData from "@/data/site.json";
@@ -21,9 +21,13 @@ const linkClass =
 export default function IvfSuccessFaq() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const { eyebrow, title, items } = siteData.ivfStoriesPage.faq;
-
-  const leftCol = items.slice(0, 5);
-  const rightCol = items.slice(5, 10);
+  const cms = useCmsFaqs();
+  const rows = cms?.length
+    ? cms.map((item) => ({ q: item.question, a: item.answer }))
+    : items;
+  const mid = Math.ceil(rows.length / 2);
+  const leftCol = rows.slice(0, mid);
+  const rightCol = rows.slice(mid);
 
   const renderFaqCard = (item: FaqItemData, index: number) => {
     const isOpen = openIndex === index;

@@ -4,6 +4,7 @@ import { jsonError } from "@/lib/cms/http";
 import { ensureStaticPages, refreshStaticPage, staticPageCatalog, type PageFaq } from "@/lib/cms/staticPages";
 import { emptySeo, type SeoFields } from "@/lib/cms/types";
 import { normalizeSeo, withCanonical } from "@/lib/cms/validate";
+import { plainQuestion } from "@/lib/cms/faqText";
 import { connectDb } from "@/lib/db/mongoose";
 import { StaticPageModel } from "@/lib/models/StaticPage";
 
@@ -11,7 +12,7 @@ function cleanFaqs(value: unknown): PageFaq[] {
   if (!Array.isArray(value)) return [];
   return value
     .map((item) => ({
-      question: String((item as PageFaq)?.question || "").trim(),
+      question: plainQuestion(String((item as PageFaq)?.question || "")),
       answer: String((item as PageFaq)?.answer || "").trim(),
     }))
     .filter((item) => item.question || item.answer);

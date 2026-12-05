@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CmsAnswer } from "@/components/seo/CmsAnswer";
+import { CmsAnswer, useCmsFaqs } from "@/components/seo/CmsAnswer";
 import { FaChevronDown } from "react-icons/fa";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -59,8 +59,11 @@ export default function PgtFaq() {
     },
   ];
 
-  const leftFaqs = faqs.slice(0, 6);
-  const rightFaqs = faqs.slice(6, 12);
+  const cms = useCmsFaqs();
+  const source = cms?.length ? cms.map((item) => ({ q: item.question, a: item.answer })) : faqs;
+  const mid = Math.ceil(source.length / 2);
+  const leftFaqs = source.slice(0, mid);
+  const rightFaqs = source.slice(mid);
 
   const toggleFaq = (idx: number) => {
     setOpenIdx(openIdx === idx ? null : idx);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CmsAnswer } from "@/components/seo/CmsAnswer";
+import { CmsAnswer, useCmsFaqs } from "@/components/seo/CmsAnswer";
 import { FaChevronDown } from "react-icons/fa";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 
@@ -63,6 +63,13 @@ const rightQuestions: QuestionItem[] = [
 ];
 
 export default function IuiQuestionsFaq() {
+  const cms = useCmsFaqs();
+  const cmsRows = cms?.length
+    ? cms.map((item, index) => ({ id: `cms-${index}`, q: item.question, a: item.answer }))
+    : null;
+  const mid = cmsRows ? Math.ceil(cmsRows.length / 2) : 0;
+  const left = cmsRows ? cmsRows.slice(0, mid) : leftQuestions;
+  const right = cmsRows ? cmsRows.slice(mid) : rightQuestions;
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({
     "left-0": true,
     "right-0": true,
@@ -129,13 +136,13 @@ export default function IuiQuestionsFaq() {
 
         <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-6">
           <Stagger delay={0.03} className="flex flex-col gap-4">
-            {leftQuestions.map((q) => (
+            {left.map((q) => (
               <StaggerItem key={q.id}>{renderCard(q)}</StaggerItem>
             ))}
           </Stagger>
 
           <Stagger delay={0.03} className="flex flex-col gap-4">
-            {rightQuestions.map((q) => (
+            {right.map((q) => (
               <StaggerItem key={q.id}>{renderCard(q)}</StaggerItem>
             ))}
           </Stagger>

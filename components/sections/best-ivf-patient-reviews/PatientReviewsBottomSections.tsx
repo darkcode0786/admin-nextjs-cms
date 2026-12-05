@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { FaChevronDown } from "react-icons/fa";
 import { Reveal } from "@/components/ui/Reveal";
+import { useCmsFaqs, visibleHtml } from "@/components/seo/CmsAnswer";
 import ClinicsAppointmentCards from "@/components/sections/ClinicsAppointmentCards";
 
 const relatedPages = [
@@ -64,14 +65,12 @@ export default function PatientReviewsBottomSections() {
     setOpenIndex((prev) => (prev === index ? null : index));
   };
 
-  const leftFaqs = [
-    { item: reviewsFaq[0], idx: 0 },
-    { item: reviewsFaq[2], idx: 2 },
-  ];
-  const rightFaqs = [
-    { item: reviewsFaq[1], idx: 1 },
-    { item: reviewsFaq[3], idx: 3 },
-  ];
+  const cms = useCmsFaqs();
+  const reviewItems = cms?.length
+    ? cms.map((item) => ({ question: item.question, answer: item.answer }))
+    : reviewsFaq;
+  const leftFaqs = reviewItems.filter((_, index) => index % 2 === 0).map((item, index) => ({ item, idx: index * 2 }));
+  const rightFaqs = reviewItems.filter((_, index) => index % 2 !== 0).map((item, index) => ({ item, idx: index * 2 + 1 }));
 
   const renderFaqCard = (faq: { item: (typeof reviewsFaq)[0]; idx: number }) => {
     const isOpen = openIndex === faq.idx;
@@ -111,7 +110,7 @@ export default function PatientReviewsBottomSections() {
         >
           <div className="overflow-hidden">
             <div className="border-t border-[#fde2ec] px-5 pt-3.5 pb-5 text-[13px] leading-relaxed text-black">
-              {faq.item.answer}
+              <span dangerouslySetInnerHTML={{ __html: visibleHtml(faq.item.answer) }} />
             </div>
           </div>
         </div>

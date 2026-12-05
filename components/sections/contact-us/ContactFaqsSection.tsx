@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CmsAnswer } from "@/components/seo/CmsAnswer";
+import { CmsAnswer, useCmsFaqs } from "@/components/seo/CmsAnswer";
 import { FaChevronDown } from "react-icons/fa";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 
@@ -119,8 +119,10 @@ export default function ContactFaqsSection() {
     },
   ];
 
-  const leftColumn = faqs.filter((_, i) => i % 2 === 0);
-  const rightColumn = faqs.filter((_, i) => i % 2 !== 0);
+  const cms = useCmsFaqs();
+  const source = cms?.length ? cms.map((item) => ({ q: item.question, a: item.answer })) : faqs;
+  const leftColumn = source.filter((_, i) => i % 2 === 0);
+  const rightColumn = source.filter((_, i) => i % 2 !== 0);
 
   const renderCard = (faq: (typeof faqs)[number], originalIdx: number) => {
     const isOpen = !!openStates[originalIdx];

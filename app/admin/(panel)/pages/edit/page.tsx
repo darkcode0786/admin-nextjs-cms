@@ -9,11 +9,15 @@ import { emptySeo, type SeoFields } from "@/lib/cms/types";
 
 const actionButton = "inline-flex h-8 items-center gap-1.5 rounded-full border border-rose/30 bg-white px-3 text-xs font-semibold text-rose";
 
-const PAGES_WITHOUT_FAQS = new Set([
+const PAGES_WITHOUT_FAQ_SECTION = new Set([
+  "/blog",
+  "/editorial-policy",
+  "/gallery",
   "/location",
-  "/ivf-cost",
-  "/ivf-cost-emi",
-  "/ivf-cost-insurance-financing",
+  "/news-and-media",
+  "/press-and-media-kit",
+  "/second-opinion-failed-ivf",
+  "/sitemap",
 ]);
 
 type Faq = { question: string; answer: string };
@@ -156,7 +160,7 @@ function EditStaticPageForm() {
         fallbackTitle={seo.metaTitle}
         fallbackDescription={seo.metaDescription}
       />
-      {PAGES_WITHOUT_FAQS.has(path) ? null : <section className="space-y-3 rounded-2xl border border-rose/15 bg-white p-5">
+      {PAGES_WITHOUT_FAQ_SECTION.has(path) ? null : <section className="space-y-3 rounded-2xl border border-rose/15 bg-white p-5">
         <div className="flex items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-semibold text-ink">FAQs</h2>

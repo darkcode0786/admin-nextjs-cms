@@ -3,6 +3,7 @@
 import { isValidElement, useState, type ReactNode } from "react";
 import { FaChevronDown } from "react-icons/fa";
 import JsonLd from "@/components/seo/JsonLd";
+import { useCmsFaqs, visibleHtml } from "@/components/seo/CmsAnswer";
 
 export type FaqItem = {
   question: string;
@@ -85,6 +86,19 @@ export function FaqAccordion({
   includeSchema?: boolean;
 }) {
   const [openId, setOpenId] = useState<string | null>(null);
+  const cms = useCmsFaqs();
+  const cmsItems: FaqItem[] | null = cms?.length
+    ? cms.map((item) => ({
+        question: item.question,
+        answer: <span dangerouslySetInnerHTML={{ __html: visibleHtml(item.answer) }} />,
+      }))
+    : null;
+  if (cmsItems) {
+    const mid = Math.ceil(cmsItems.length / 2);
+    leftItems = leftItems || rightItems ? cmsItems.slice(0, mid) : undefined;
+    rightItems = leftItems ? cmsItems.slice(mid) : rightItems;
+    items = leftItems ? undefined : cmsItems;
+  }
 
   const toggle = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
