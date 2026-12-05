@@ -165,7 +165,7 @@ function plainSeo(value: Partial<SeoFields> | null | undefined): SeoFields | nul
 async function loadCachedSeo(path: string) {
   "use cache";
   cacheTag(staticPageCacheTag(path));
-  cacheLife("seconds");
+  cacheLife("hours");
   const doc = await loadStaticPage(path);
   return plainSeo(doc?.seo);
 }
@@ -190,7 +190,6 @@ export async function resolveStaticMetadata(
   path: string,
   fallback: { title: string; description: string },
 ) {
-  await connection();
   let seo: Partial<SeoFields> | null = null;
   try {
     seo = await loadCachedSeo(path);
