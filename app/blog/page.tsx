@@ -9,7 +9,6 @@ import { SectionReveal } from "@/components/ui/Reveal";
 import { getPublicBlogCards } from "@/lib/cms/public";
 
 export async function generateMetadata(): Promise<Metadata> {
-  "use cache";
   const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
   return resolveStaticMetadata("/blog", {
   title: "Fertility & IVF Blog by Dr. Mona Dahiya | Patient Guides & Articles",

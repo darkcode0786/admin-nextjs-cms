@@ -11,7 +11,6 @@ import DisclaimerBooking from "@/components/sections/medical-disclaimer/Disclaim
 import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutParenthoodCta";
 
 export async function generateMetadata(): Promise<Metadata> {
-  "use cache";
   const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
   return resolveStaticMetadata("/medical-disclaimer", {
     title: "Medical & Clinical Information Disclaimer | Dr. Mona Dahiya",

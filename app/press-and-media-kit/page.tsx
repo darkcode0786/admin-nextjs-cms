@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import PressKitView from "@/components/sections/press-and-media-kit/PressKitView";
 
 export async function generateMetadata(): Promise<Metadata> {
-  "use cache";
   const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
   return resolveStaticMetadata("/press-and-media-kit", {
     title: "Dr. Mona Dahiya Media Kit | Press Bio, Photos & Contact",

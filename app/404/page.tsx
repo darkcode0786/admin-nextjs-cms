@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import NotFoundHero from "@/components/sections/not-found/NotFoundHero";
 
 export async function generateMetadata(): Promise<Metadata> {
-  "use cache";
   const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
   return resolveStaticMetadata("/404", {
   title: "404 - Page Not Found | Dr. Mona Dahiya Fertility Specialist",

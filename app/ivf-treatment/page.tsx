@@ -51,7 +51,6 @@ const ivfClinics: ClinicCardData[] = [
 ];
 
 export async function generateMetadata(): Promise<Metadata> {
-  "use cache";
   const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
   return resolveStaticMetadata("/ivf-treatment", {
   title:

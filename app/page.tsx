@@ -21,7 +21,6 @@ import ParenthoodCta from "@/components/sections/Home/ParenthoodCta";
 import { SectionReveal } from "@/components/ui/Reveal";
 
 export async function generateMetadata(): Promise<Metadata> {
-  "use cache";
   const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
   return resolveStaticMetadata("/", {
   title: "Dr. Mona Dahiya | Leading IVF & Fertility Doctor in India",

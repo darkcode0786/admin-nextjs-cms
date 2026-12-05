@@ -7,7 +7,6 @@ import { SectionReveal } from "@/components/ui/Reveal";
 import { getPublicLocationCards, getPublishedLocationSlugs } from "@/lib/cms/public";
 
 export async function generateMetadata(): Promise<Metadata> {
-  "use cache";
   const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
   return resolveStaticMetadata("/location", {
   title: "Locations & Contact | Dr. Mona Dahiya Fertility Clinics",

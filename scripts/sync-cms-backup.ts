@@ -19,9 +19,11 @@ function loadEnvFile(file: string) {
 
 loadEnvFile(".env.local");
 
-const backupPath = path.resolve(
-  "c:/Users/Irfan Khan/.cursor/projects/d-dr-mona-dahiya-admin/attachments/df0d0c41-1d88-4c6d-99bf-15191c989acd/cms-backup-2026-12-03.json",
-);
+const backupPath = path.resolve(process.argv[2] || "");
+if (!backupPath || backupPath === path.resolve("")) {
+  console.error("Usage: npx tsx scripts/sync-cms-backup.ts /path/to/cms-backup.json");
+  process.exit(1);
+}
 
 async function main() {
   const backup = JSON.parse(readFileSync(backupPath, "utf8"));

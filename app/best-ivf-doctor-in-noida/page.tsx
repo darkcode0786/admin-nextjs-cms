@@ -55,7 +55,6 @@ const noidaPageClinics = [
 ];
 
 export async function generateMetadata(): Promise<Metadata> {
-  "use cache";
   const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
   return resolveStaticMetadata("/best-ivf-doctor-in-noida", {
   title: "Best IVF Doctor in Noida | Dr. Mona Dahiya",

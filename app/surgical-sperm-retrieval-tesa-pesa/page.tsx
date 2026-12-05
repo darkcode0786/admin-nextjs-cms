@@ -14,7 +14,6 @@ import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutPar
 import { SectionReveal } from "@/components/ui/Reveal";
 
 export async function generateMetadata(): Promise<Metadata> {
-  "use cache";
   const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
   return resolveStaticMetadata("/surgical-sperm-retrieval-tesa-pesa", {
   title:

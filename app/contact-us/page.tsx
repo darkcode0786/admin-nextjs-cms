@@ -12,7 +12,6 @@ import ContactBookingSection from "@/components/sections/contact-us/ContactBooki
 import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutParenthoodCta";
 
 export async function generateMetadata(): Promise<Metadata> {
-  "use cache";
   const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
   return resolveStaticMetadata("/contact-us", {
     title: "Contact Dr. Mona Dahiya | IVF Clinics in Noida, Delhi & Ghaziabad",

@@ -6,7 +6,6 @@ import { HeroFullWidthBanner, HeroMobileBanner } from "@/components/ui/HeroFullW
 const PATH = "/editorial-policy";
 
 export async function generateMetadata(): Promise<Metadata> {
-  "use cache";
   const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
   return resolveStaticMetadata(PATH, {
     title: "Medical Editorial Policy & Content Review Process | Dr. Mona Dahiya",

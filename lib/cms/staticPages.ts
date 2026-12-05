@@ -5,6 +5,7 @@ import { SITEMAP_GROUPS } from "@/data/sitemapData";
 import { buildPageMetadata } from "@/lib/cms/metadata";
 import { emptySeo, type SeoFields } from "@/lib/cms/types";
 import { cacheLife, cacheTag, revalidateTag } from "next/cache";
+import { connection } from "next/server";
 import { withCanonical } from "@/lib/cms/validate";
 import { connectDb } from "@/lib/db/mongoose";
 import { StaticPageModel } from "@/lib/models/StaticPage";
@@ -126,9 +127,14 @@ export async function ensureStaticPages() {
 }
 
 export async function loadStaticPage(path: string) {
-  await connectDb();
-  const doc = await StaticPageModel.findOne({ path }).lean();
-  return doc as { seo?: Partial<SeoFields>; faqs?: PageFaq[] } | null;
+  if (!process.env.MONGODB_URI) return null;
+  try {
+    await connectDb();
+    const doc = await StaticPageModel.findOne({ path }).lean();
+    return doc as { seo?: Partial<SeoFields>; faqs?: PageFaq[] } | null;
+  } catch {
+    return null;
+  }
 }
 
 export function staticPageCacheTag(path: string) {
@@ -185,9 +191,7 @@ export async function resolveStaticMetadata(
   path: string,
   fallback: { title: string; description: string },
 ) {
-  "use cache";
-  cacheTag(staticPageCacheTag(path));
-  cacheLife("seconds");
+  await connection();
   let seo: Partial<SeoFields> | null = null;
   try {
     seo = await loadCachedSeo(path);

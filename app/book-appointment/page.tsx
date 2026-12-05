@@ -11,7 +11,6 @@ import BookAppointmentDirect from "@/components/sections/book-appointment/BookAp
 import ParenthoodCta from "@/components/sections/Home/ParenthoodCta";
 
 export async function generateMetadata(): Promise<Metadata> {
-  "use cache";
   const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
   return resolveStaticMetadata("/book-appointment", {
   title: "Book Appointment for In-Clinic or Online Consultation | Dr. Mona Dahiya",

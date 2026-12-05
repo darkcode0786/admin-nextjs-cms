@@ -5,7 +5,6 @@ import { getAllLocationSlugs, getLocationPageBySlug } from "@/data/locations";
 import { getSiteUrl, SITEMAP_GROUPS } from "@/data/sitemapData";
 
 export async function generateMetadata(): Promise<Metadata> {
-  "use cache";
   const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
   return resolveStaticMetadata("/sitemap", {
     title: "Sitemap | Dr. Mona Dahiya — Fertility & IVF Specialist",
