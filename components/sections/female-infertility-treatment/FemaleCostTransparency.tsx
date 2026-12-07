@@ -39,7 +39,7 @@ const costCards = [
     icon: <FaCheck className="size-4 text-white sm:size-5" />,
     title: "What Is The Cost Of IVF",
     description: (
-      <Link href="/ivf-cost-emi" className={linkClass}>
+      <Link href="/ivf-cost-insurance-financing" className={linkClass}>
         Find Out What IVF Costs
       </Link>
     ),

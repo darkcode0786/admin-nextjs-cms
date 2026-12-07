@@ -161,10 +161,6 @@ const ROUTE_BREADCRUMBS: Record<string, BreadcrumbItem[]> = {
     { label: "Patient Resources", href: "/ivf-faqs" },
     { label: "Online Consultation" },
   ],
-  "/ivf-cost-emi": [
-    { label: "Treatments", href: "/our-services" },
-    { label: "IVF Cost and EMI Financing in Delhi NCR" },
-  ],
   "/ivf-cost-insurance-financing": [
     { label: "Treatments", href: "/our-services" },
     { label: "IVF Cost and EMI Financing in Delhi NCR" },

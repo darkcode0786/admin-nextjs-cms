@@ -175,7 +175,7 @@ const sections: FaqSection[] = [
             For most women we charge anywhere between ₹1.5L - ₹2.5L for 1 full
             IVF cycle (including fresh/frozen transfer). We offer EMI facility.
             Please{" "}
-            <Link href="/ivf-cost-emi" className={linkClass}>
+            <Link href="/ivf-cost-insurance-financing" className={linkClass}>
               click here for information on IVF Cost & EMI
             </Link>
             .
@@ -264,7 +264,7 @@ const sections: FaqSection[] = [
             Insurance does not pay for IVF as it is an elective procedure. A few
             good corporate/women friendly insurance companies are offering a
             limited amount towards IVF but they have a huge waiting period. See{" "}
-            <Link href="/ivf-cost-emi" className={linkClass}>
+            <Link href="/ivf-cost-insurance-financing" className={linkClass}>
               IVF Cost & EMI
             </Link>
             .
