@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
 import type { SeoFields } from "./types";
 
+const LIVE_SITE = "https://drmonadahiya.com";
+
 function siteUrl() {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL || "https://drmonadahiya.com";
-  return raw.replace(/\/+$/, "");
+  const raw = (process.env.NEXT_PUBLIC_SITE_URL || LIVE_SITE).replace(/\/+$/, "");
+  if (/^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/i.test(raw)) return LIVE_SITE;
+  return raw;
 }
 
 function absoluteUrl(value: string) {
   if (!value) return "";
+  const local = value.match(/^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?(\/.*)?$/i);
+  if (local) return `${siteUrl()}${local[1] || ""}`;
   if (value.startsWith("http://") || value.startsWith("https://")) return value;
   const base = siteUrl();
   if (!base) return value;
@@ -33,7 +38,8 @@ export function buildPageMetadata(input: {
     seo.metaDescription?.trim() || input.fallbackDescription || input.fallbackTitle || "",
     160,
   );
-  const canonical = seo.canonicalUrl?.trim() || (siteUrl() ? `${siteUrl()}${input.path}` : input.path);
+  const storedCanonical = seo.canonicalUrl?.trim() || "";
+  const canonical = absoluteUrl(storedCanonical) || (siteUrl() ? `${siteUrl()}${input.path}` : input.path);
   const image = seo.ogImage?.trim() || input.fallbackImage || "";
   const twitterImage = seo.twitterImage?.trim() || image;
   const keywords = seo.metaKeywords
