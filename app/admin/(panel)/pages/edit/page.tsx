@@ -155,7 +155,7 @@ function EditStaticPageForm() {
         <div className="flex gap-2">
           <a href={path} target="_blank" rel="noreferrer" className="rounded-full border border-rose/30 px-4 py-2 text-sm font-semibold text-blue">View page</a>
           <button type="button" onClick={() => router.push("/admin/pages")} className="rounded-full border border-rose/30 px-4 py-2 text-sm font-semibold text-ink">Back</button>
-          <button type="button" onClick={save} className="rounded-full bg-rose px-4 py-2 text-sm font-semibold text-white hover:bg-rose-dark">Save</button>
+          <button type="button" onClick={save} disabled={!agreed} className="rounded-full bg-rose px-4 py-2 text-sm font-semibold text-white hover:bg-rose-dark disabled:cursor-not-allowed disabled:opacity-50">Save</button>
         </div>
       </div>
       <ConsentCheckbox checked={agreed} onChange={setAgreed} />

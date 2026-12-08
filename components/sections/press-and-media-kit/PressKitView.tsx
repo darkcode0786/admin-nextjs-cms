@@ -133,6 +133,7 @@ function MediaEnquiryForm() {
   const [values, setValues] = useState(emptyMedia);
   const [errors, setErrors] = useState<Partial<Record<keyof MediaFields, string>>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [agreed, setAgreed] = useState(true);
   const [formError, setFormError] = useState("");
   const [sentEmail, setSentEmail] = useState("");
 
@@ -245,11 +246,13 @@ function MediaEnquiryForm() {
         </label>
       </div>
       <div className="mt-4">
-        <ConsentCheckbox />
+        <ConsentCheckbox checked={agreed} onChange={setAgreed} />
       </div>
-      <button type="submit" disabled={status === "sending"} className="mt-4 w-full rounded-full bg-blue py-3 text-sm font-bold text-white hover:bg-blue-dark disabled:opacity-70">
+      <span className={`block ${agreed ? "" : "cursor-not-allowed"}`} title={agreed ? undefined : "Agree to the Privacy Policy to continue"}>
+      <button type="submit" disabled={status === "sending" || !agreed} className="mt-4 w-full rounded-full bg-blue py-3 text-sm font-bold text-white hover:bg-blue-dark disabled:pointer-events-none disabled:opacity-70">
         {status === "sending" ? "Sending…" : "Send to Media Desk"}
       </button>
+      </span>
       {formError ? <p className="mt-3 text-sm font-semibold text-rose">{formError}</p> : null}
     </form>
   );

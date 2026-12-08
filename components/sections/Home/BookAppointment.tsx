@@ -30,6 +30,7 @@ export default function BookAppointment() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
+  const [agreed, setAgreed] = useState(true);
   const [error, setError] = useState("");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -329,15 +330,17 @@ export default function BookAppointment() {
                     />
                   </div>
 
-                  <ConsentCheckbox />
+                  <ConsentCheckbox checked={agreed} onChange={setAgreed} />
                   {error ? <p className="text-[13px] font-semibold text-rose">{error}</p> : null}
+                  <span className={`block ${agreed ? "" : "cursor-not-allowed"}`} title={agreed ? undefined : "Agree to the Privacy Policy to continue"}>
                   <button
                     type="submit"
-                    disabled={sending}
-                    className="mt-2 w-full rounded-[18px] bg-rose py-3.5 text-[14.5px] font-semibold text-white shadow-md transition-all duration-200 hover:bg-rose-dark active:scale-[0.99] cursor-pointer disabled:cursor-wait disabled:opacity-70"
+                    disabled={sending || !agreed}
+                    className="mt-2 w-full rounded-[18px] bg-rose py-3.5 text-[14.5px] font-semibold text-white shadow-md transition-all duration-200 hover:bg-rose-dark active:scale-[0.99] cursor-pointer disabled:pointer-events-none disabled:opacity-70"
                   >
                     {sending ? "Sending..." : "Request an appointment"}
                   </button>
+                  </span>
                 </form>
               )}
             </div>

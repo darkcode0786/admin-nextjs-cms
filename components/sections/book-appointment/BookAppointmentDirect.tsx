@@ -19,6 +19,7 @@ export default function BookAppointmentDirect() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
+  const [agreed, setAgreed] = useState(true);
   const [error, setError] = useState("");
 
   if (!directBooking) return null;
@@ -215,15 +216,17 @@ export default function BookAppointmentDirect() {
                     />
                   </div>
 
-                  <ConsentCheckbox />
+                  <ConsentCheckbox checked={agreed} onChange={setAgreed} />
                   {error ? <p className="text-[13px] font-semibold text-rose">{error}</p> : null}
+                  <span className={`block ${agreed ? "" : "cursor-not-allowed"}`} title={agreed ? undefined : "Agree to the Privacy Policy to continue"}>
                   <button
                     type="submit"
-                    disabled={sending}
-                    className="w-full rounded-full bg-rose py-3 text-[13.5px] font-semibold text-white shadow-[0_4px_16px_rgba(232,62,116,0.35)] transition-all hover:bg-rose-dark active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
+                    disabled={sending || !agreed}
+                    className="w-full rounded-full bg-rose py-3 text-[13.5px] font-semibold text-white shadow-[0_4px_16px_rgba(232,62,116,0.35)] transition-all hover:bg-rose-dark active:scale-[0.99] disabled:pointer-events-none disabled:opacity-70"
                   >
                     {sending ? "Sending..." : directBooking.form.submitLabel}
                   </button>
+                  </span>
                 </form>
               )}
             </div>
