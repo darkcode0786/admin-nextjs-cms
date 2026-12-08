@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Hero from "@/components/sections/Home/Hero";
 import ServicesTicker from "@/components/sections/Home/ServicesTicker";
 import MedicalRegistration from "@/components/sections/MedicalRegistration";
@@ -19,7 +20,7 @@ import FAQ from "@/components/sections/Home/FAQ";
 import ParenthoodCta from "@/components/sections/Home/ParenthoodCta";
 
 import { SectionReveal } from "@/components/ui/Reveal";
-import { getHomepageBlogCards } from "@/lib/cms/public";
+import { getHomepageBlogCards, getStaticHomepageBlogCards } from "@/lib/cms/public";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
@@ -30,8 +31,12 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function Home() {
+async function HomepageLatestBlog() {
   const latestPosts = await getHomepageBlogCards();
+  return <LatestBlog articles={latestPosts} />;
+}
+
+export default function Home() {
   return (
     <main className="home-main flex min-h-screen flex-col">
       <div className="home-first-screen">
@@ -88,7 +93,9 @@ export default async function Home() {
       </SectionReveal>
 
       <SectionReveal delay={0.04}>
-        <LatestBlog articles={latestPosts} />
+        <Suspense fallback={<LatestBlog articles={getStaticHomepageBlogCards()} />}>
+          <HomepageLatestBlog />
+        </Suspense>
       </SectionReveal>
 
       <SectionReveal delay={0.04}>
