@@ -6,44 +6,18 @@ import { useEffect, useRef, useState } from "react";
 import { FaPlay } from "react-icons/fa";
 import { Reveal } from "@/components/ui/Reveal";
 
-function easeOutCubic(t: number) {
-  return 1 - Math.pow(1 - t, 3);
-}
-
 function AnimatedStat({
   target,
   suffix = "",
-  active,
-  duration = 1800,
 }: {
   target: number;
   suffix?: string;
-  active: boolean;
+  active?: boolean;
   duration?: number;
 }) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!active) return;
-
-    let frame = 0;
-    const start = performance.now();
-
-    const tick = (now: number) => {
-      const progress = Math.min((now - start) / duration, 1);
-      setCount(Math.round(easeOutCubic(progress) * target));
-      if (progress < 1) {
-        frame = requestAnimationFrame(tick);
-      }
-    };
-
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [active, target, duration]);
-
   return (
     <span>
-      {count.toLocaleString("en-IN")}
+      {target.toLocaleString("en-IN")}
       {suffix}
     </span>
   );

@@ -1,6 +1,4 @@
-"use client";
-
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { FaStar } from "react-icons/fa";
 
 export type HeroCounterItem = {
@@ -20,56 +18,15 @@ export type HeroCounterItem = {
   displayText?: string;
 };
 
-function easeOutCubic(t: number) {
-  return 1 - Math.pow(1 - t, 3);
+function formatCount(target: number, decimals = 0) {
+  const fixed = decimals > 0 ? target.toFixed(decimals) : String(Math.round(target));
+  const [whole, fraction] = fixed.split(".");
+  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return fraction ? `${grouped}.${fraction}` : grouped;
 }
 
-function useCountUp(
-  target: number,
-  active: boolean,
-  decimals = 0,
-  duration = 1600,
-) {
-  const [value, setValue] = useState(0);
-
-  useEffect(() => {
-    if (!active) return;
-
-    let frame = 0;
-    const start = performance.now();
-
-    const tick = (now: number) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const next = easeOutCubic(progress) * target;
-      setValue(
-        decimals > 0
-          ? Number(next.toFixed(decimals))
-          : Math.round(next),
-      );
-      if (progress < 1) {
-        frame = requestAnimationFrame(tick);
-      }
-    };
-
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [active, target, decimals, duration]);
-
-  return value;
-}
-
-function CounterValue({
-  item,
-  active,
-}: {
-  item: HeroCounterItem;
-  active: boolean;
-}) {
-  const value = useCountUp(item.target, active, item.decimals ?? 0);
-  const formatted =
-    item.decimals && item.decimals > 0
-      ? value.toFixed(item.decimals)
-      : value.toLocaleString("en-IN");
+function CounterValue({ item }: { item: HeroCounterItem }) {
+  const formatted = formatCount(item.target, item.decimals ?? 0);
 
   const isGoogleRating = /google/i.test(item.label);
   const cleanSuffix = isGoogleRating
@@ -97,29 +54,8 @@ function CounterValue({
 }
 
 export default function HeroCounterBar({ items }: { items: HeroCounterItem[] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(false);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setActive(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.35 },
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <div ref={ref} className="w-full">
+    <div className="w-full">
       <div className="grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4 lg:gap-6">
         {items.map((item, idx) => (
           <div
@@ -128,7 +64,7 @@ export default function HeroCounterBar({ items }: { items: HeroCounterItem[] }) 
               idx % 2 === 0 ? "bg-rose" : "bg-navy"
             }`}
           >
-            <CounterValue item={item} active={active} />
+            <CounterValue item={item} />
             <p className="mt-2 text-[13px] leading-snug font-medium text-white/95 sm:text-[14.5px]">
               {item.label.replace(/(^|[\s/–-])([a-z])/g, (_, sep, ch) => sep + ch.toUpperCase())}
             </p>

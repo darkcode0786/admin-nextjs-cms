@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     "Little Angel IVF",
   ],
   alternates: {
-    canonical: "./",
+    canonical: "/",
   },
   icons: {
     icon: [

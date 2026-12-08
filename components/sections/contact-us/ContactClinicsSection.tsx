@@ -14,7 +14,7 @@ export default function ContactClinicsSection() {
       landmark: "Above the FirstCry store on Dadri Main Road.",
       gettingThere:
         "Sector 50 Metro (Aqua Line), then a 3-minute auto ride. Blue Line passengers can change at Sector 51/52.",
-      hours: "Monday to Saturday, 10:00 AM to 5:00 PM",
+      hours: "Visiting Time: Monday to Saturday, 10 AM – 5 PM",
       clinicHref: "/best-ivf-doctor-in-noida",
       mapsHref:
         "https://www.google.com/maps/search/?api=1&query=3rd+Floor+K-06+above+FirstCry+Baraula+Sector+49+Noida",
@@ -27,7 +27,7 @@ export default function ContactClinicsSection() {
       landmark: "In Raj Nagar District Centre (RDC), next to Bikanerwala.",
       gettingThere:
         "RRTS Ghaziabad station or Red Line Metro (Shaheed Sthal / New Bus Adda), then a 10-minute ride. Direct access via Hindon Elevated Road.",
-      hours: "Monday to Saturday, 10:00 AM to 5:00 PM",
+      hours: "Visiting Time: Monday to Saturday, 10 AM – 5 PM",
       clinicHref: "/best-ivf-doctor-in-ghaziabad",
       mapsHref:
         "https://www.google.com/maps/search/?api=1&query=2nd+Floor+RDC+C-53A+near+Bikanerwala+Raj+Nagar+Ghaziabad",
@@ -40,7 +40,7 @@ export default function ContactClinicsSection() {
       landmark: "On the main Ring Road, Block Q, Lajpat Nagar IV.",
       gettingThere:
         "Lajpat Nagar Metro (Pink and Violet Lines), then a 5-minute walk.",
-      hours: "Monday to Saturday, 10:00 AM to 5:00 PM",
+      hours: "Visiting Time: Monday to Saturday, 10 AM – 5 PM",
       clinicHref: "/best-ivf-doctor-in-delhi",
       mapsHref:
         "https://www.google.com/maps/search/?api=1&query=Building+Number+41+First+Floor+Ring+Road+Block+Q+Lajpat+Nagar+IV+New+Delhi",
@@ -63,7 +63,7 @@ export default function ContactClinicsSection() {
           </Reveal>
           <Reveal variant="fadeUp" delay={0.12}>
             <p className="mt-3 text-base text-ink/70">
-              Open Monday to Saturday, 10:00 AM to 5:00 PM. Book a slot at the clinic closest to you.
+              Clinics Visiting Time is Monday to Saturday, 10 AM – 5 PM. Book a slot at the clinic closest to you.
             </p>
           </Reveal>
         </div>

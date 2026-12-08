@@ -1,3 +1,4 @@
+import { withTrailingSlash } from "./metadata";
 import { emptySeo, type PublishStatus, type SeoFields } from "./types";
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -51,7 +52,7 @@ export function withCanonical(seo: SeoFields, path: string): SeoFields {
     ? "https://drmonadahiya.com"
     : configured;
   const clean = path.startsWith("/") ? path : `/${path}`;
-  return { ...seo, canonicalUrl: `${base}${clean}` };
+  return { ...seo, canonicalUrl: withTrailingSlash(`${base}${clean}`) };
 }
 
 export function readPage(url: string) {

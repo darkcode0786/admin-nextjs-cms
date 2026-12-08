@@ -19,6 +19,18 @@ function absoluteUrl(value: string) {
   return `${base}${value.startsWith("/") ? value : `/${value}`}`;
 }
 
+export function withTrailingSlash(url: string) {
+  if (!url) return url;
+  const hashAt = url.indexOf("#");
+  const hash = hashAt >= 0 ? url.slice(hashAt) : "";
+  const withoutHash = hashAt >= 0 ? url.slice(0, hashAt) : url;
+  const queryAt = withoutHash.indexOf("?");
+  const query = queryAt >= 0 ? withoutHash.slice(queryAt) : "";
+  const base = queryAt >= 0 ? withoutHash.slice(0, queryAt) : withoutHash;
+  if (!base || base.endsWith("/")) return url;
+  return `${base}/${query}${hash}`;
+}
+
 function clip(text: string, max: number) {
   const clean = text.replace(/\s+/g, " ").trim();
   if (clean.length <= max) return clean;
@@ -39,7 +51,9 @@ export function buildPageMetadata(input: {
     160,
   );
   const storedCanonical = seo.canonicalUrl?.trim() || "";
-  const canonical = absoluteUrl(storedCanonical) || (siteUrl() ? `${siteUrl()}${input.path}` : input.path);
+  const canonical = withTrailingSlash(
+    absoluteUrl(storedCanonical) || (siteUrl() ? `${siteUrl()}${input.path}` : input.path),
+  );
   const image = seo.ogImage?.trim() || input.fallbackImage || "";
   const twitterImage = seo.twitterImage?.trim() || image;
   const keywords = seo.metaKeywords

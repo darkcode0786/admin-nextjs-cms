@@ -36,7 +36,7 @@
       {
         "type": "hours",
         "icon": "clock",
-        "label": "8 AM – 8 PM",
+        "label": "8 AM – 8 PM Calling Time",
         "href": null
       }
     ]
@@ -1420,7 +1420,7 @@
     "titlePrefix": "Find us",
     "titleAccent": "at",
     "hoursBadge": {
-      "title": "Timings from Monday to Saturday 10:00 AM — 5:00 PM.",
+      "title": "Clinics Visiting Time: Monday to Saturday, 10 AM – 5 PM.",
       "subtitle": "Book a consultation at your nearest center."
     },
     "clinics": [
@@ -1685,7 +1685,7 @@
     "image": "/images/book-appointment-bg.jpg",
     "primaryCta": {
       "label": "Book Consultation",
-      "href": "#book-appointment"
+      "href": "/book-appointment"
     },
     "secondaryCta": {
       "label": "Schedule Online Consultation",
@@ -1773,7 +1773,7 @@
       {
         "id": "helpline",
         "label": "Fertility Helpline",
-        "value": "+91 92679 82924 · 8 AM – 8 PM",
+        "value": "+91 92679 82924 · 8 AM – 8 PM Calling Time",
         "href": "tel:+919267982924",
         "icon": "phone"
       },
@@ -1881,7 +1881,7 @@
         "href": "/location"
       }
     ],
-    "clinicHours": "Clinics: Mon–Sat · 10:00 AM to 5:00 PM",
+    "clinicHours": "Clinics Visiting Time: Mon–Sat · 10 AM – 5 PM",
     "guidesTitle": "Patient Guides & Articles",
     "educationalHub": {
       "title": "Educational Hub",
