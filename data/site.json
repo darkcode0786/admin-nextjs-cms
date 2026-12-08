@@ -1457,37 +1457,43 @@
         "id": "ivf",
         "label": "IVF Success Stories",
         "icon": "ivf",
-        "color": "pink"
+        "color": "pink",
+        "href": "/ivf-stories"
       },
       {
         "id": "low-amh",
         "label": "Low AMH Success Stories",
         "icon": "egg",
-        "color": "teal"
+        "color": "teal",
+        "href": "/low-amh-stories"
       },
       {
         "id": "pcos",
         "label": "PCOS Success Stories",
         "icon": "pcos",
-        "color": "purple"
+        "color": "purple",
+        "href": "/pcos-stories"
       },
       {
         "id": "iui",
         "label": "IUI Success Stories",
         "icon": "drop",
-        "color": "blue"
+        "color": "blue",
+        "href": "/iui-stories"
       },
       {
         "id": "video",
         "label": "Patient Reviews",
         "icon": "star",
-        "color": "yellow"
+        "color": "yellow",
+        "href": "/best-ivf-patient-reviews"
       },
       {
         "id": "all",
         "label": "Success Stories",
         "icon": "heart",
-        "color": "peach"
+        "color": "peach",
+        "href": "/success-stories"
       }
     ],
     "testimonials": [

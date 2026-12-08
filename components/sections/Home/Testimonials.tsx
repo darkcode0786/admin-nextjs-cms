@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, useEffectEvent } from "react";
 import { FaChevronLeft, FaChevronRight, FaTint, FaStar, FaHeart } from "react-icons/fa";
 import { GiEmbryo } from "react-icons/gi";
@@ -70,7 +71,6 @@ export default function Testimonials() {
     testimonials,
   } = siteData.successStories;
 
-  const [activeCategory, setActiveCategory] = useState("ivf");
   const STEP = 4;
   const total = testimonials.length;
   const totalPages = Math.ceil(total / STEP);
@@ -143,18 +143,12 @@ export default function Testimonials() {
               {categories.map((cat) => {
                 const style =
                   categoryStyles[cat.color as keyof typeof categoryStyles];
-                const isActive = activeCategory === cat.id;
 
                 return (
                   <StaggerItem key={cat.id} variant="scaleIn">
-                    <button
-                      type="button"
-                      onClick={() => setActiveCategory(cat.id)}
-                      className={`flex h-[112px] w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-[16px] border bg-white px-2 py-2.5 text-center transition-all duration-300 ease-out hover:-translate-y-0.5 sm:h-[118px] xl:px-2.5 ${
-                        isActive
-                          ? "border-rose/40 shadow-[0_8px_20px_rgba(232,62,116,0.12)] ring-1 ring-rose/20"
-                          : "border-slate-200 shadow-sm hover:border-slate-300"
-                      }`}
+                    <Link
+                      href={"href" in cat && cat.href ? cat.href : "/success-stories"}
+                      className="flex h-[112px] w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-[16px] border border-slate-200 bg-white px-2 py-2.5 text-center shadow-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-rose/40 hover:shadow-[0_8px_20px_rgba(232,62,116,0.12)] hover:ring-1 hover:ring-rose/20 sm:h-[118px] xl:px-2.5"
                     >
                       <span
                         className={`flex size-10 shrink-0 items-center justify-center rounded-full text-white xl:size-11 ${style.circle} ${style.glow}`}
@@ -164,7 +158,7 @@ export default function Testimonials() {
                       <span className="line-clamp-2 text-[10px] leading-tight font-bold text-ink xl:text-[11px]">
                         {cat.label}
                       </span>
-                    </button>
+                    </Link>
                   </StaggerItem>
                 );
               })}
