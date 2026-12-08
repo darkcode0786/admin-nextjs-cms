@@ -171,17 +171,21 @@ export default function Footer() {
                   const text = item.value
                     ? `${item.label}: ${item.value}`
                     : item.label;
+                  const timeBreak = text.indexOf("8 AM");
+                  const firstLine = timeBreak > 0 ? text.slice(0, timeBreak).replace(/[·\s]+$/, "") : text;
+                  const secondLine = timeBreak > 0 ? text.slice(timeBreak) : "";
                   return (
                     <a
                       key={item.id}
                       href={item.href}
-                      className="flex items-center gap-2.5 transition hover:opacity-90"
+                      className="flex items-start gap-2.5 transition hover:opacity-90"
                     >
-                      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-rose/15 text-rose">
+                      <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-rose/15 text-rose">
                         <Icon className="size-3" />
                       </span>
-                      <span className="min-w-0 text-[12px] leading-none text-white/85">
-                        {text}
+                      <span className="min-w-0 text-[12px] leading-snug text-white/85">
+                        <span className="block">{firstLine}</span>
+                        {secondLine ? <span className="mt-1.5 block">{secondLine}</span> : null}
                       </span>
                     </a>
                   );
