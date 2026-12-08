@@ -65,7 +65,6 @@ export default function BestIvfGhaziabadWhy() {
               alt="Dr. Mona Dahiya - IVF Specialist in Ghaziabad"
               fill
               sizes="(max-width: 1024px) 90vw, 440px"
-              quality={95}
               className="object-cover object-[center_25%]"
             />
           </div>

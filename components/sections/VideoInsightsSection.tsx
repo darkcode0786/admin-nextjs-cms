@@ -87,7 +87,7 @@ export default function VideoInsightsSection({
                   src={imageSrc}
                   alt={imageAlt}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 600px"
+                  sizes="(max-width: 1024px) 100vw, 480px"
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                 />
               </a>

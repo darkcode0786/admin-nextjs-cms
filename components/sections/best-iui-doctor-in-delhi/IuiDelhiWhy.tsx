@@ -67,8 +67,7 @@ export default function IuiDelhiWhy() {
                   src="/images/why-choose-IUI.jpg"
                   alt="Dr. Mona Dahiya explaining IUI treatment"
                   fill
-                  quality={95}
-                  sizes="(max-width: 1024px) 420px, (max-width: 1280px) 520px, 600px"
+                  sizes="(max-width: 1024px) 420px, (max-width: 1280px) 520px, 480px"
                   className="object-cover object-[54%_center]"
                 />
               </div>

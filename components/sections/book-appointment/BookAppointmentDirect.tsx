@@ -6,6 +6,7 @@ import siteData from "@/data/site.json";
 import { Reveal } from "@/components/ui/Reveal";
 import { FaPhoneAlt, FaEnvelope, FaCheckCircle, FaMapMarkerAlt } from "react-icons/fa";
 import { submitEnquiry } from "@/lib/submitEnquiry";
+import ConsentCheckbox from "@/components/ui/ConsentCheckbox";
 
 export default function BookAppointmentDirect() {
   const { directBooking } = siteData.bookAppointmentPage;
@@ -214,6 +215,7 @@ export default function BookAppointmentDirect() {
                     />
                   </div>
 
+                  <ConsentCheckbox />
                   {error ? <p className="text-[13px] font-semibold text-rose">{error}</p> : null}
                   <button
                     type="submit"

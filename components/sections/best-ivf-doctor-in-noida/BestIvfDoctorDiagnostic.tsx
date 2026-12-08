@@ -43,7 +43,6 @@ export default function BestIvfDoctorDiagnostic() {
               alt="Dr. Mona Dahiya at her clinic, awards board behind her"
               fill
               sizes="(max-width: 1024px) 90vw, 440px"
-              quality={95}
               className="object-cover object-top"
             />
           </div>

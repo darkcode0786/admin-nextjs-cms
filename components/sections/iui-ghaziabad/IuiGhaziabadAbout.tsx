@@ -88,8 +88,7 @@ export default function IuiGhaziabadAbout() {
                   src="/images/iui ghaziabad.jpg"
                   alt="Dr. Mona Dahiya at her clinic desk, IUI treatment in Ghaziabad"
                   fill
-                  quality={95}
-                  sizes="(max-width: 1024px) 420px, 520px"
+                  sizes="(max-width: 1024px) 420px, 480px"
                   className="object-cover object-top"
                 />
               </div>

@@ -106,10 +106,8 @@ export default function Hero() {
                 alt={slideAlts[index] ?? `Dr. Mona Dahiya banner slide ${index + 1}`}
                 fill
                 priority={index === 0}
-                quality={100}
-                unoptimized
                 className={`hero-banner-img ${slideFits[index % slideFits.length]} ${slidePositions[index % slidePositions.length]}`}
-                sizes="100vw"
+                sizes="(max-width: 1440px) 100vw, 1440px"
               />
             </div>
           );

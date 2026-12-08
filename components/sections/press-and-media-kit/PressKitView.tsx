@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { HeroFullWidthBanner } from "@/components/ui/HeroFullWidthBanner";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
+import ConsentCheckbox from "@/components/ui/ConsentCheckbox";
 import { useState } from "react";
 import { FaAsterisk, FaBalanceScale, FaBuilding, FaCalendarAlt, FaCheckCircle, FaChevronDown, FaClock, FaCommentDots, FaDownload, FaEnvelope, FaFlask, FaHeart, FaLink, FaNewspaper, FaPhoneAlt, FaQuoteLeft, FaUser } from "react-icons/fa";
 
@@ -170,6 +171,11 @@ function MediaEnquiryForm() {
         const nextErrors = mediaErrors(values);
         setErrors(nextErrors);
         setFormError("");
+        const consent = (event.currentTarget.elements.namedItem("consent") as HTMLInputElement | null)?.checked;
+        if (!consent) {
+          setFormError("Please agree to the Terms and Conditions and Privacy Policy.");
+          return;
+        }
         if (Object.keys(nextErrors).length > 0) return;
         setStatus("sending");
         try {
@@ -237,6 +243,9 @@ function MediaEnquiryForm() {
           </span>
           <FieldError message={errors.message} />
         </label>
+      </div>
+      <div className="mt-4">
+        <ConsentCheckbox />
       </div>
       <button type="submit" disabled={status === "sending"} className="mt-4 w-full rounded-full bg-blue py-3 text-sm font-bold text-white hover:bg-blue-dark disabled:opacity-70">
         {status === "sending" ? "Sending…" : "Send to Media Desk"}

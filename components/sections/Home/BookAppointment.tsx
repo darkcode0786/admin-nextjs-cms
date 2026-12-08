@@ -18,6 +18,7 @@ import { FaIndianRupeeSign } from "react-icons/fa6";
 import siteData from "@/data/site.json";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { submitEnquiry } from "@/lib/submitEnquiry";
+import ConsentCheckbox from "@/components/ui/ConsentCheckbox";
 
 export default function BookAppointment() {
   const data = siteData.bookAppointment;
@@ -60,7 +61,7 @@ export default function BookAppointment() {
             alt="Happy couple consulting for IVF with Dr. Mona"
             fill
             priority
-            sizes="100vw"
+            sizes="(max-width: 1280px) 100vw, 1200px"
             className="scale-[1.02] object-cover object-[78%_center] blur-[1.5px]"
           />
           <div
@@ -328,6 +329,7 @@ export default function BookAppointment() {
                     />
                   </div>
 
+                  <ConsentCheckbox />
                   {error ? <p className="text-[13px] font-semibold text-rose">{error}</p> : null}
                   <button
                     type="submit"

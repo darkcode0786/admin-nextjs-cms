@@ -161,9 +161,7 @@ export default function IvfProtocolAndWhy() {
                   src="/images/ivf-treatment.jpg"
                   alt="Dr. Mona Dahiya, IVF specialist, in her consulting room in Delhi NCR"
                   fill
-                  quality={100}
-                  unoptimized
-                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  sizes="(max-width: 1024px) 100vw, 480px"
                   className="object-cover object-center"
                   priority
                 />

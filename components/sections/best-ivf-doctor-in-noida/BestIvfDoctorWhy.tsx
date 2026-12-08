@@ -48,8 +48,7 @@ export default function BestIvfDoctorWhy() {
               src="/images/ivf-noida-02.jpg"
               alt="Dr. Mona Dahiya speaking on a panel at the India IVF Summit"
               fill
-              sizes="(max-width: 1024px) 90vw, 520px"
-              quality={95}
+              sizes="(max-width: 1024px) 90vw, 480px"
               className="object-cover object-[center_28%]"
             />
           </div>

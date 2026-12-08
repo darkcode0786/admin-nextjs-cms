@@ -45,8 +45,7 @@ export default function IuiDelhiDoctor() {
                   src="/images/meet-iui-doctor.jpg"
                   alt="Dr. Mona Dahiya in front of a bookshelf, IUI treatment in Delhi"
                   fill
-                  quality={95}
-                  sizes="(max-width: 1024px) 440px, 560px"
+                  sizes="(max-width: 1024px) 440px, 480px"
                   className="object-cover object-center"
                 />
               </div>

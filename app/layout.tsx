@@ -3,8 +3,8 @@ import localFont from "next/font/local";
 import { Suspense } from "react";
 import SiteFrame from "@/components/layout/SiteFrame";
 import ScrollRestoration from "@/components/layout/ScrollRestoration";
-import PageCustomSchema from "@/components/seo/PageCustomSchema";
 import PageFaqSchema from "@/components/seo/PageFaqSchema";
+import PageSchema from "@/components/seo/PageSchema";
 import { getSiteUrl } from "@/data/sitemapData";
 import "./globals.css";
 
@@ -57,10 +57,10 @@ export default function RootLayout({
     >
       <body suppressHydrationWarning className="flex min-h-screen flex-col font-sans">
         <ScrollRestoration />
-        <PageCustomSchema />
         <SiteFrame>
           {children}
           <Suspense fallback={null}>
+            <PageSchema />
             <PageFaqSchema />
           </Suspense>
         </SiteFrame>

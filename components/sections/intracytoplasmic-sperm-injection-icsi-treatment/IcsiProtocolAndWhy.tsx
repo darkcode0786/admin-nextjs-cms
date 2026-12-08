@@ -128,9 +128,7 @@ export default function IcsiProtocolAndWhy() {
                   src="/images/ICSI.jpg"
                   alt="Dr. Mona Dahiya - ICSI Specialist"
                   fill
-                  quality={100}
-                  unoptimized
-                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  sizes="(max-width: 640px) 340px, (max-width: 1024px) 380px, 390px"
                   className="object-cover object-top"
                   priority
                 />

@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import siteData from "@/data/site.json";
+import ConsentCheckbox from "@/components/ui/ConsentCheckbox";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -81,6 +82,9 @@ export default function AdminLoginPage() {
             />
           </label>
         ) : null}
+        <div className="mt-4">
+          <ConsentCheckbox />
+        </div>
         {error && <p className="mt-3 text-sm font-semibold text-rose">{error}</p>}
         <button type="submit" disabled={busy} className="mt-5 w-full rounded-full bg-rose py-2.5 text-sm font-semibold text-white hover:bg-rose-dark disabled:opacity-60">
           {busy ? "Please wait" : sent ? "Sign in" : "Send code"}

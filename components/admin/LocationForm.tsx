@@ -11,6 +11,7 @@ import ImageField from "./ImageField";
 import LinkedField from "./LinkedField";
 import SeoFieldsForm from "./SeoFieldsForm";
 import { blankLocation, DEFAULT_NEXT_STEP, withBlankRows, withoutBlankRows } from "./defaults";
+import ConsentCheckbox from "@/components/ui/ConsentCheckbox";
 
 const input =
   "w-full rounded-xl border border-rose/25 bg-white px-3 py-2 text-sm text-ink outline-none focus:border-rose";
@@ -193,9 +194,15 @@ export default function LocationForm({ id }: { id?: string }) {
     setDirty(true);
   }
 
+  const [agreed, setAgreed] = useState(true);
+
   async function save(nextStatus = status) {
     setError("");
     setMessage("");
+    if (!agreed) {
+      setError("Please agree to the Terms and Conditions and Privacy Policy.");
+      return;
+    }
     const nextContent = withoutBlankRows({
       ...content,
       metadata: {
@@ -260,6 +267,7 @@ export default function LocationForm({ id }: { id?: string }) {
           )}
         </div>
       </div>
+      <ConsentCheckbox checked={agreed} onChange={setAgreed} />
       {confirmLeave ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/40 p-4">
           <div className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-[0_16px_40px_rgba(6,21,50,0.18)]">

@@ -341,7 +341,7 @@ export default function GalleryGrid() {
                 src={galleryItems[selectedIndex].src}
                 alt={galleryItems[selectedIndex].alt}
                 fill
-                sizes="100vw"
+                sizes="(max-width: 1024px) 100vw, 1024px"
                 className="object-contain"
                 priority
               />

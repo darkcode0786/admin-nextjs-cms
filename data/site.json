@@ -540,6 +540,7 @@
       "label": "View More Services",
       "href": "/our-services"
     },
+    "videoHref": "https://www.youtube.com/shorts/KY0u6zLEVzg",
     "items": [
       {
         "id": "ivf",
@@ -1005,7 +1006,7 @@
     },
     "secondaryCta": {
       "label": "Watch Dr. Mona Dahiya",
-      "href": "https://www.youtube.com/@drmonadahiya"
+      "href": "https://www.youtube.com/watch?v=REnMRstrP9o"
     },
     "image": "/images/meet/doctor-cutout.png",
     "card": {

@@ -136,7 +136,6 @@ export default function PatientReviewsHero() {
                       width={600}
                       height={790}
                       priority
-                      quality={95}
                       className="h-auto w-full object-contain drop-shadow-[0_12px_28px_rgba(15,36,56,0.15)]"
                     />
                   </div>

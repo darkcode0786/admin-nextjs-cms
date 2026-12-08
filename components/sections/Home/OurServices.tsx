@@ -26,7 +26,7 @@ export default function OurServices({
 }: {
   showBreadcrumb?: boolean;
 }) {
-  const { eyebrow, titlePrefix, titleLocations, description, cta, items } =
+  const { eyebrow, titlePrefix, titleLocations, description, cta, videoHref, items } =
     siteData.ourServices;
 
   return (
@@ -70,7 +70,7 @@ export default function OurServices({
               </a>
 
               <a
-                href="https://www.youtube.com/@drmonadahiya"
+                href={videoHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex flex-wrap items-center gap-2.5 rounded-full border-[1.5px] border-ink bg-white px-3.5 py-1.5 shadow-xs transition-transform hover:-translate-y-0.5 sm:px-4 sm:py-2"

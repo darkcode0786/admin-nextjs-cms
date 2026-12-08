@@ -49,8 +49,7 @@ export default function HeroBannerImage({
           alt={alt}
           fill
           priority={priority}
-          quality={95}
-          sizes="(max-width: 640px) 680px, (max-width: 1024px) 800px, 960px"
+          sizes="(max-width: 640px) 340px, (max-width: 1024px) 400px, 450px"
           unoptimized={src.startsWith("/uploads/")}
           className={`object-cover ${objectPosition}`}
         />

@@ -189,8 +189,7 @@ export function HeroFullWidthBanner({
           alt={alt}
           fill
           priority={priority}
-          quality={95}
-          sizes="100vw"
+          sizes="(max-width: 1440px) 100vw, 1440px"
           unoptimized={src.startsWith("/uploads/")}
           style={{
             objectPosition: `${mobilePosX} 15%`,

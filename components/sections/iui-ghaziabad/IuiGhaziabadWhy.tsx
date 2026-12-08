@@ -65,8 +65,7 @@ export default function IuiGhaziabadWhy() {
                   src="/images/best-iui-benefits.jpg"
                   alt="Dr. Mona Dahiya — Why choose Dr. Mona Dahiya for IUI"
                   fill
-                  quality={95}
-                  sizes="(max-width: 1024px) 420px, (max-width: 1280px) 520px, 600px"
+                  sizes="(max-width: 1024px) 420px, (max-width: 1280px) 520px, 480px"
                   className="object-cover object-[68%_center]"
                   priority
                 />
