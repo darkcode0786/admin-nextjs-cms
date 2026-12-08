@@ -59,7 +59,6 @@ export default function EggFreezingWhy() {
                 alt="Dr. Mona Dahiya beside her Times Network India Health award board"
                 fill
                 sizes="(max-width: 640px) 380px, (max-width: 1024px) 440px, 480px"
-                quality={95}
                 className="object-cover object-[center_28%]"
               />
             </div>

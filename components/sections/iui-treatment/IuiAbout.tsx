@@ -85,8 +85,7 @@ export default function IuiAbout() {
                   src="/images/iui-noida.jpeg"
                   alt="Dr. Mona Dahiya — More about IUI"
                   fill
-                  quality={95}
-                  sizes="(max-width: 1024px) 400px, 520px"
+                  sizes="(max-width: 1024px) 400px, 480px"
                   className="object-cover object-top"
                 />
               </div>

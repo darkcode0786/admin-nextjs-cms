@@ -45,8 +45,7 @@ export default function IuiGhaziabadDoctorGlance() {
                   src="/images/best-iui-about.jpg"
                   alt="Dr. Mona Dahiya — Fertility Specialist"
                   fill
-                  quality={95}
-                  sizes="(max-width: 1024px) 440px, 560px"
+                  sizes="(max-width: 1024px) 440px, 480px"
                   className="object-cover object-center"
                 />
               </div>

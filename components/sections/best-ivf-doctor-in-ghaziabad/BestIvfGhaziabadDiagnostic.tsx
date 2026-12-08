@@ -48,7 +48,6 @@ export default function BestIvfGhaziabadDiagnostic() {
               alt="Dr. Mona Dahiya in front of her certificate shelf"
               fill
               sizes="(max-width: 1024px) 90vw, 420px"
-              quality={95}
               className="object-cover object-top"
             />
           </div>

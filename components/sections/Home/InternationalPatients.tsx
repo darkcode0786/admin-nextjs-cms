@@ -41,7 +41,7 @@ export default function InternationalPatients() {
               alt="Mother holding baby — international IVF patients"
               fill
               priority
-              sizes="100vw"
+              sizes="(max-width: 1280px) 100vw, 1200px"
               className="object-cover object-[75%_center] sm:object-[80%_center] lg:object-[86%_center]"
             />
           </div>

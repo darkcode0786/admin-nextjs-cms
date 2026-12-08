@@ -52,7 +52,6 @@ export default function BestIvfDelhiDiagnostic() {
                 alt="Dr. Mona Dahiya in her consulting room, Delhi"
                 fill
                 sizes="(max-width: 1024px) 90vw, 440px"
-                quality={95}
                 className="object-cover object-top"
               />
             </div>

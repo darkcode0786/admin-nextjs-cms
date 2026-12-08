@@ -265,8 +265,7 @@ export default function IuiProtocolAndWhy() {
                       src="/images/VID00010.jpeg"
                       alt="Dr. Mona Dahiya — Why Consult Dr. Mona Dahiya for IUI"
                       fill
-                      quality={95}
-                      sizes="(max-width: 1024px) 440px, (max-width: 1280px) 520px, 600px"
+                      sizes="(max-width: 1024px) 440px, (max-width: 1280px) 520px, 480px"
                       className="origin-[36%_top] scale-[1.08] -translate-y-2.5 sm:-translate-y-4 object-cover object-[36%_top] transition-transform duration-300"
                       priority
                     />

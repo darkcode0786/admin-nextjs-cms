@@ -60,7 +60,7 @@ export default function BookAppointment() {
             alt="Happy couple consulting for IVF with Dr. Mona"
             fill
             priority
-            sizes="100vw"
+            sizes="(max-width: 1280px) 100vw, 1200px"
             className="scale-[1.02] object-cover object-[78%_center] blur-[1.5px]"
           />
           <div

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FaPlay } from "react-icons/fa";
 import { Reveal } from "@/components/ui/Reveal";
+import siteData from "@/data/site.json";
 
 function AnimatedStat({
   target,
@@ -109,7 +110,7 @@ export default function AboutDoctorGlance() {
               </Link>
 
               <a
-                href="https://www.youtube.com/@drmonadahiya"
+                href={siteData.meetYourDoctor.secondaryCta.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full border border-[#fbcfe0] bg-white px-5 py-3 text-[13px] font-semibold text-ink shadow-sm transition-all hover:border-rose hover:text-rose active:scale-95"

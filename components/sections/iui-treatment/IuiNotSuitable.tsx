@@ -86,8 +86,7 @@ export default function IuiNotSuitable() {
                   src="/images/best-iui-procedures.jpg"
                   alt="Dr. Mona Dahiya — When is IUI not suitable?"
                   fill
-                  quality={95}
-                  sizes="(max-width: 1024px) 400px, (max-width: 1280px) 500px, 600px"
+                  sizes="(max-width: 1024px) 400px, (max-width: 1280px) 500px, 480px"
                   className="object-cover object-top"
                   priority
                 />

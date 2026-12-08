@@ -102,8 +102,7 @@ export default function OncofertilityProtocolAndWhy() {
                   src="/images/about-mona-dahiya/oncofertility.jpg"
                   alt="Dr. Mona Dahiya receiving an award at the India IVF Summit"
                   fill
-                  sizes="(max-width: 640px) 420px, (max-width: 1024px) 480px, 540px"
-                  quality={95}
+                  sizes="(max-width: 640px) 420px, (max-width: 1024px) 480px, 480px"
                   className="object-cover object-[center_45%]"
                 />
               </div>

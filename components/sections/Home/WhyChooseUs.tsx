@@ -205,7 +205,6 @@ export default function WhyChooseUs() {
                 alt="Dr. Mona Dahiya - Fertility & IVF Specialist"
                 fill
                 priority
-                quality={95}
                 className="object-cover object-top select-none"
                 sizes="(max-width: 1024px) 330px, 320px"
               />
