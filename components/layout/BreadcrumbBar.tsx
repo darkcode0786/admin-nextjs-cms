@@ -297,7 +297,7 @@ function getBreadcrumbItems(pathname: string): BreadcrumbItem[] | null {
     const entry = LOCATION_BREADCRUMB_MAP[slug];
     if (entry) {
       return [
-        { label: entry.parentLabel, href: entry.parentHref },
+        { label: "Locations", href: "/location" },
         { label: entry.label },
       ];
     }
@@ -419,8 +419,7 @@ export default function BreadcrumbBar() {
     );
   }
 
-  const schemaItems =
-    pathname.startsWith("/location/") ? null : items && items.length > 0 ? items : pathname === "/" ? [] : null;
+  const schemaItems = items && items.length > 0 ? items : pathname === "/" ? [] : null;
   if (!schemaItems) return null;
 
   return (
