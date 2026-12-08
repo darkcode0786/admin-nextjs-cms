@@ -4,7 +4,6 @@ import LocationsShell from "@/components/sections/location/LocationsShell";
 import AboutParenthoodCta from "@/components/sections/about-mona-dahiya/AboutParenthoodCta";
 
 import { SectionReveal } from "@/components/ui/Reveal";
-import { getPublicLocationCards, getPublishedLocationSlugs } from "@/lib/cms/public";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
@@ -16,14 +15,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const instant = false;
-export default async function LocationsPage() {
-  const [publishedSlugs, locations] = await Promise.all([
-    getPublishedLocationSlugs(),
-    getPublicLocationCards(),
-  ]);
+export default function LocationsPage() {
   return (
     <main className="flex min-h-screen flex-col bg-pink">
-      <LocationsShell publishedSlugs={publishedSlugs} extraLocations={locations ?? []} />
+      <LocationsShell />
 
       <SectionReveal delay={0.04}>
         <AboutParenthoodCta />

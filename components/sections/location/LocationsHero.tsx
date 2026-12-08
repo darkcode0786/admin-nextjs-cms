@@ -6,19 +6,17 @@ import { FaSearch } from "react-icons/fa";
 import { Reveal } from "@/components/ui/Reveal";
 import { AREA_DETAIL_HREF_MAP } from "@/data/locationAreaMap";
 import siteData from "@/data/site.json";
-import type { ManagedLocation } from "@/components/sections/location/LocationsShell";
 
 type Props = {
   query: string;
   onQueryChange: (value: string) => void;
-  extraLocations?: ManagedLocation[];
 };
 
 function compact(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
-export default function LocationsHero({ query, onQueryChange, extraLocations = [] }: Props) {
+export default function LocationsHero({ query, onQueryChange }: Props) {
   const { title, subtitle, searchPlaceholder, cities } = siteData.locationsPage;
   const q = query.trim();
   const needle = compact(q);
@@ -36,16 +34,6 @@ export default function LocationsHero({ query, onQueryChange, extraLocations = [
               })),
           ),
         ),
-        ...extraLocations
-          .filter((location) =>
-            compact(`${location.title} ${location.city} ${location.region} ${location.slug}`).includes(needle),
-          )
-          .map((location) => ({
-            key: location.slug,
-            label: location.title,
-            city: location.city || location.region,
-            href: location.href,
-          })),
       ].slice(0, 8)
     : [];
 

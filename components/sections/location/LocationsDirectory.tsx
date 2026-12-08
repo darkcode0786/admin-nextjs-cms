@@ -6,19 +6,8 @@ import siteData from "@/data/site.json";
 import { AREA_DETAIL_HREF_MAP } from "@/data/locationAreaMap";
 import { Reveal } from "@/components/ui/Reveal";
 
-type ManagedLocation = {
-  slug: string;
-  title: string;
-  city: string;
-  region: string;
-  areaGroup?: string;
-  href: string;
-};
-
 type Props = {
   query?: string;
-  publishedSlugs?: string[] | null;
-  extraLocations?: ManagedLocation[];
 };
 
 const areaDetailHrefMap: Record<string, string> = AREA_DETAIL_HREF_MAP;
@@ -31,30 +20,6 @@ function matchesQuery(label: string, query: string) {
   const q = compact(query);
   if (!q) return true;
   return compact(label).includes(q);
-}
-
-const CHILD_AREAS: Record<string, string[]> = {
-  Noida: ["Noida Sectors", "Greater Noida & Noida Extension"],
-  Ghaziabad: ["Areas"],
-  Delhi: ["South Delhi", "East Delhi", "West Delhi", "North Delhi", "Central Delhi"],
-};
-
-function defaultGroup(cityName: string) {
-  return CHILD_AREAS[cityName]?.[0] || "Areas";
-}
-function locationCity(location: ManagedLocation) {
-  if (location.region === "Ghaziabad" || location.region === "Delhi" || location.region === "Noida") {
-    return location.region;
-  }
-  const blob = `${location.city} ${location.region} ${location.title} ${location.slug}`.toLowerCase();
-  if (blob.includes("ghaziabad")) return "Ghaziabad";
-  if (blob.includes("delhi")) return "Delhi";
-  return "Noida";
-}
-
-function areaLabel(location: ManagedLocation) {
-  const name = location.city?.trim() || location.title;
-  return name.replace(/,?\s*(noida|ghaziabad|delhi)$/i, "").trim() || location.title;
 }
 
 function renderAreaLabel(area: string) {
@@ -70,8 +35,7 @@ function renderAreaLabel(area: string) {
   );
 }
 
-export default function LocationsDirectory({ query = "", extraLocations = [] }: Props) {
-  const knownHrefs = new Set(Object.values(areaDetailHrefMap));
+export default function LocationsDirectory({ query = "" }: Props) {
   const { cities, phone, supportText, supportBookLabel, supportBookHref } =
     siteData.locationsPage;
 
@@ -88,37 +52,11 @@ export default function LocationsDirectory({ query = "", extraLocations = [] }: 
 
       const cityMatches =
         matchesQuery(city.name, q) || matchesQuery(city.address, q);
-      const extrasForCity = extraLocations.filter((location) => {
-        if (knownHrefs.has(location.href) || locationCity(location) !== city.name) return false;
-        if (!q) return true;
-        return [location.title, location.slug, location.city, location.region, location.areaGroup || ""].some((value) =>
-          matchesQuery(value, q),
-        );
-      });
-      const baseGroups = !q
+      const visibleGroups = !q
         ? city.groups
         : cityMatches && groupsToShow.length === 0
           ? city.groups
           : groupsToShow;
-      const groupNames = new Set(baseGroups.map((group) => group.label));
-      const extraGroups = extrasForCity
-        .map((location) => location.areaGroup?.trim() || defaultGroup(city.name))
-        .filter((label) => !groupNames.has(label));
-      const visibleGroups = [
-        ...baseGroups.map((group) => ({
-          ...group,
-          managed: extrasForCity.filter(
-            (location) => (location.areaGroup?.trim() || defaultGroup(city.name)) === group.label,
-          ),
-        })),
-        ...[...new Set(extraGroups)].map((label) => ({
-          label,
-          areas: [] as string[],
-          managed: extrasForCity.filter(
-            (location) => (location.areaGroup?.trim() || defaultGroup(city.name)) === label,
-          ),
-        })),
-      ].filter((group) => group.areas.length > 0 || group.managed.length > 0);
 
       if (q && !cityMatches && visibleGroups.length === 0) return null;
 
@@ -212,15 +150,6 @@ export default function LocationsDirectory({ query = "", extraLocations = [] }: 
                             </a>
                           );
                         })}
-                        {group.managed.map((location) => (
-                          <Link
-                            key={location.slug}
-                            href={location.href}
-                            className="rounded-full border border-[#fde2ec] bg-white px-3.5 py-1.5 text-[12.5px] font-medium text-ink transition-all hover:border-rose/50 hover:bg-[#fff0f5] hover:text-rose sm:text-[13px]"
-                          >
-                            {areaLabel(location)}
-                          </Link>
-                        ))}
                       </div>
                     </div>
                   ))}
