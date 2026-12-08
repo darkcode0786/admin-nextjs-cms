@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { usePathname } from "next/navigation";
 import { FaChevronDown, FaCheckCircle } from "react-icons/fa";
 import { submitEnquiry } from "@/lib/submitEnquiry";
+import ConsentCheckbox from "@/components/ui/ConsentCheckbox";
 
 type RequestAppointmentCardProps = {
   /** Optional explicit default clinic; when omitted, inferred from the current route. */
@@ -164,6 +165,7 @@ export default function RequestAppointmentCard({
             />
           </div>
 
+          <ConsentCheckbox />
           {error ? <p className="text-[13px] font-semibold text-rose">{error}</p> : null}
           <button
             type="submit"

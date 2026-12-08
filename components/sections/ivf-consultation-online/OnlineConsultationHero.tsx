@@ -8,6 +8,7 @@ import HeroCounterBar from "@/components/ui/HeroCounterBar";
 import siteData from "@/data/site.json";
 import { Reveal } from "@/components/ui/Reveal";
 import { submitEnquiry } from "@/lib/submitEnquiry";
+import ConsentCheckbox from "@/components/ui/ConsentCheckbox";
 
 export default function OnlineConsultationHero() {
   const data = siteData.onlineConsultationPage;
@@ -228,6 +229,7 @@ export default function OnlineConsultationHero() {
                       />
                     </div>
 
+                    <ConsentCheckbox />
                     {error ? <p className="text-[13px] font-semibold text-rose">{error}</p> : null}
                     <button
                       type="submit"

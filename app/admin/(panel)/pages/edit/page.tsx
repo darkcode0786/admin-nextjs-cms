@@ -6,6 +6,7 @@ import SeoFieldsForm from "@/components/admin/SeoFieldsForm";
 import LinkedTextField, { type LinkedTextHandle } from "@/components/admin/LinkedTextField";
 import { LuLink, LuPlus, LuTrash2, LuX } from "react-icons/lu";
 import { emptySeo, type SeoFields } from "@/lib/cms/types";
+import ConsentCheckbox from "@/components/ui/ConsentCheckbox";
 
 const actionButton = "inline-flex h-8 items-center gap-1.5 rounded-full border border-rose/30 bg-white px-3 text-xs font-semibold text-rose";
 
@@ -118,9 +119,15 @@ function EditStaticPageForm() {
       .finally(() => setLoading(false));
   }, [path]);
 
+  const [agreed, setAgreed] = useState(true);
+
   async function save() {
     setError("");
     setMessage("");
+    if (!agreed) {
+      setError("Please agree to the Terms and Conditions and Privacy Policy.");
+      return;
+    }
     const nextFaqs = draft?.question.trim() && draft.answer.trim() ? [...faqs, draft] : faqs;
     const response = await fetch("/api/admin/pages/item", {
       method: "PUT",
@@ -151,6 +158,7 @@ function EditStaticPageForm() {
           <button type="button" onClick={save} className="rounded-full bg-rose px-4 py-2 text-sm font-semibold text-white hover:bg-rose-dark">Save</button>
         </div>
       </div>
+      <ConsentCheckbox checked={agreed} onChange={setAgreed} />
       {message ? <p className="rounded-xl bg-white px-4 py-3 text-sm font-semibold text-blue">{message}</p> : null}
       {error ? <p className="rounded-xl bg-white px-4 py-3 text-sm font-semibold text-rose">{error}</p> : null}
       <SeoFieldsForm

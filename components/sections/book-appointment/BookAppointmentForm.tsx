@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { FaPhoneAlt, FaWhatsapp, FaEnvelope, FaCheckCircle, FaChevronDown } from "react-icons/fa";
 import { Reveal } from "@/components/ui/Reveal";
 import { submitEnquiry } from "@/lib/submitEnquiry";
+import ConsentCheckbox from "@/components/ui/ConsentCheckbox";
 
 export default function BookAppointmentForm() {
   const [formData, setFormData] = useState({
@@ -178,6 +179,7 @@ export default function BookAppointmentForm() {
                     />
                   </div>
 
+                  <ConsentCheckbox />
                   {error ? <p className="text-[13px] font-semibold text-rose">{error}</p> : null}
                   <button
                     type="submit"
