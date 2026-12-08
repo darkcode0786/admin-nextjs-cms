@@ -160,10 +160,23 @@ export function formatBlogDate(value: string) {
   return `${date.getUTCDate()} ${BLOG_MONTH_LABELS[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
 }
 
+export function getStaticHomepageBlogCards(limit = 3) {
+  return [...BLOG_LISTING_ARTICLES]
+    .sort((a, b) => blogDateValue(b.date) - blogDateValue(a.date))
+    .slice(0, limit)
+    .map((item) => ({
+      id: item.href,
+      category: item.topic,
+      date: formatBlogDate(item.date),
+      title: item.title,
+      href: item.href,
+    }));
+}
+
 export async function getHomepageBlogCards(limit = 3) {
   const cards = await getPublicBlogCards();
-  const source = cards ?? [...BLOG_LISTING_ARTICLES].sort((a, b) => blogDateValue(b.date) - blogDateValue(a.date));
-  return source.slice(0, limit).map((item) => ({
+  if (!cards) return getStaticHomepageBlogCards(limit);
+  return cards.slice(0, limit).map((item) => ({
     id: item.href,
     category: item.topic,
     date: formatBlogDate(item.date),
