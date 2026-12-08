@@ -70,7 +70,7 @@ export default function LowAmhHero() {
                   Book In-Clinic Consultation
                 </Link>
                 <a
-                  href="#book-consultation"
+                  href="/ivf-consultation-online"
                   className="inline-flex h-11 w-full flex-1 items-center justify-center rounded-full bg-blue px-3 text-[12px] font-semibold whitespace-nowrap text-white shadow-md ring-1 ring-blue/20 transition-all hover:bg-blue-mid active:scale-[0.98] sm:h-12 sm:px-4 sm:text-[13px]"
                 >
                   Schedule Online Consultation

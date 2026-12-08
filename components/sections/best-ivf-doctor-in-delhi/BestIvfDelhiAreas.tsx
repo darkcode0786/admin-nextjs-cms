@@ -63,7 +63,7 @@ export default function BestIvfDelhiAreas() {
           {areas.map((area) => (
             <StaggerItem key={area.title}>
               <Link
-                href="#book-consultation"
+                href="/book-appointment"
                 className="card-highlight group relative flex min-h-[105px] flex-col justify-between rounded-2xl border border-[#fde2ec] bg-white/80 p-5 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-rose/40 hover:bg-pink"
               >
                 <div>

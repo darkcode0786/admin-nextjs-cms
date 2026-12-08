@@ -73,7 +73,7 @@ export default function BestIvfDoctorHero() {
                 Book In-Clinic Consultation
               </Link>
               <a
-                href="#book-consultation"
+                href="/ivf-consultation-online"
                 className="inline-flex items-center justify-center rounded-full bg-blue px-5 py-2 text-[13px] font-semibold text-white shadow-[0_8px_20px_rgba(0,71,202,0.28)] transition-all hover:bg-blue-mid active:scale-95 sm:px-6 sm:py-2.5 sm:text-[13.5px]"
               >
                 Schedule Online Consultation

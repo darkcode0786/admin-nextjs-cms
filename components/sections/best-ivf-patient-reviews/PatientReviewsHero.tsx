@@ -101,14 +101,14 @@ export default function PatientReviewsHero() {
                 {/* CTA Buttons */}
                 <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-6">
                   <a
-                    href="#book-consultation"
+                    href="/book-appointment"
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-rose px-5 py-2.5 text-[12.5px] font-semibold whitespace-nowrap text-white shadow-[0_8px_22px_rgba(232,62,116,0.3)] transition-all hover:bg-rose-dark active:scale-95 sm:px-6 sm:py-3 sm:text-[13.5px]"
                   >
                     <FaCalendarAlt className="size-3.5" aria-hidden />
                     Book Consultation
                   </a>
                   <a
-                    href="#first-cycle"
+                    href="/ivf-consultation-online"
                     className="inline-flex items-center justify-center rounded-full bg-blue px-5 py-2.5 text-[12.5px] font-semibold whitespace-nowrap text-white shadow-md ring-1 ring-blue/20 transition-all hover:bg-blue-mid active:scale-95 sm:px-6 sm:py-3 sm:text-[13.5px]"
                   >
                     Schedule Online Consultation

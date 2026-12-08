@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import siteData from "@/data/site.json";
 import { FaDna, FaMars } from "react-icons/fa";
 import { MdPregnantWoman } from "react-icons/md";
@@ -187,12 +188,13 @@ export default function AdvancedCare() {
 
               <div className="flex flex-wrap gap-2.5 sm:gap-3">
                 {womenConditions.tags.map((tag) => (
-                  <span
-                    key={tag}
+                  <Link
+                    key={tag.href}
+                    href={tag.href}
                     className="inline-flex cursor-pointer whitespace-nowrap rounded-full border border-[#f5b8cb] bg-[#fff0f4] px-3.5 py-2 text-[12.5px] font-semibold text-[#0f2038] transition-all duration-200 hover:-translate-y-0.5 hover:border-rose hover:bg-rose-dark hover:text-white hover:shadow-[0_6px_16px_rgba(232,62,116,0.28)] sm:px-4 sm:py-2.5 sm:text-[13.5px]"
                   >
-                    {tag}
-                  </span>
+                    {tag.label}
+                  </Link>
                 ))}
               </div>
             </article>
@@ -209,12 +211,13 @@ export default function AdvancedCare() {
 
               <div className="flex flex-wrap gap-2.5 sm:gap-3">
                 {menConditions.tags.map((tag) => (
-                  <span
-                    key={tag}
+                  <Link
+                    key={tag.href}
+                    href={tag.href}
                     className="inline-flex cursor-pointer whitespace-nowrap rounded-full border border-[#a8d4f5] bg-[#eef6ff] px-3.5 py-2 text-[12.5px] font-semibold text-[#0f2038] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue hover:bg-blue hover:text-white hover:shadow-[0_6px_16px_rgba(2,132,199,0.28)] sm:px-4 sm:py-2.5 sm:text-[13.5px]"
                   >
-                    {tag}
-                  </span>
+                    {tag.label}
+                  </Link>
                 ))}
               </div>
             </article>

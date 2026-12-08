@@ -340,7 +340,7 @@
     "description": "Providing a full range of advanced infertility solutions to patients from over 66 countries. Dr. Mona Gupta leads the pioneering IVF centres of India, with locations in New Delhi, Lajpat Nagar and Rohini.",
     "primaryCta": {
       "label": "Book Appointment",
-      "href": "#book-appointment",
+      "href": "/book-appointment",
       "icon": "calendar"
     },
     "secondaryCta": {
@@ -691,23 +691,23 @@
     "womenConditions": {
       "title": "What we treat for females",
       "tags": [
-        "Low AMH",
-        "PCOS / PCOD",
-        "Endometriosis",
-        "Blocked Tubes",
-        "Recurrent Miscarriages",
-        "Failed IVF (RIF)",
-        "All Types of Infertility"
+        { "label": "Low AMH", "href": "/best-low-amh-treatment-in-noida" },
+        { "label": "PCOS / PCOD", "href": "/best-pcos-pcod-treatment-centre-in-noida" },
+        { "label": "Endometriosis", "href": "/endometriosis-fertility-treatment" },
+        { "label": "Blocked Tubes", "href": "/fallopian-tube-blockage-treatment" },
+        { "label": "Recurrent Miscarriages", "href": "/miscarriage-treatment-in-noida" },
+        { "label": "Failed IVF (RIF)", "href": "/recurrent-implantation-failure-rif" },
+        { "label": "All Types of Infertility", "href": "/female-infertility-treatment" }
       ]
     },
     "menConditions": {
       "title": "What we treat for males",
       "tags": [
-        "Azoospermia",
-        "Less Sperm Count",
-        "DNA Fragmentation Test",
-        "TESA/PESA",
-        "All Types of Infertility"
+        { "label": "Azoospermia", "href": "/azoospermia-treatment" },
+        { "label": "Less Sperm Count", "href": "/low-sperm-count-oligospermia" },
+        { "label": "DNA Fragmentation Test", "href": "/sperm-dna-fragmentation-test" },
+        { "label": "TESA/PESA", "href": "/surgical-sperm-retrieval-tesa-pesa" },
+        { "label": "All Types of Infertility", "href": "/male-infertility-treatment" }
       ]
     }
   },
@@ -719,7 +719,7 @@
     "image": "/pageBanner/M0500480.jpg",
     "primaryCta": {
       "label": "Book Appointment In-Clinic",
-      "href": "#book-consultation"
+      "href": "/book-appointment"
     },
     "secondaryCta": {
       "label": "Consult Online",
@@ -1001,7 +1001,7 @@
     ],
     "primaryCta": {
       "label": "Read Full Profile",
-      "href": "#profile"
+      "href": "/about-mona-dahiya"
     },
     "secondaryCta": {
       "label": "Watch Dr. Mona Dahiya",
@@ -1639,7 +1639,7 @@
     },
     "secondaryCta": {
       "label": "Schedule Online Consultation",
-      "href": "#book-appointment"
+      "href": "/ivf-consultation-online"
     }
   },
   "latestBlog": {
@@ -1689,7 +1689,7 @@
     },
     "secondaryCta": {
       "label": "Schedule Online Consultation",
-      "href": "#book-appointment"
+      "href": "/ivf-consultation-online"
     },
     "pricing": [
       {
@@ -1895,6 +1895,11 @@
     "highIntentGuides": {
       "title": "High-Intent Guides",
       "items": [
+        {
+          "label": "IVF Cost Breakdown & Packages",
+          "href": "/ivf-cost-insurance-financing",
+          "isNew": true
+        },
         {
           "label": "What to Do After Failed IVF",
           "href": "/second-opinion-failed-ivf",
@@ -2139,7 +2144,7 @@
     "image": "/pageBanner/M0500483.jpg",
     "primaryCta": {
       "label": "Book an appointment at clinic",
-      "href": "#book-consultation"
+      "href": "/book-appointment"
     },
     "secondaryCta": {
       "label": "Book Online Consultation",
@@ -2311,7 +2316,7 @@
     "image": "/images/AdobeStock_203711196.jpeg",
     "book": {
       "label": "Book Consultation",
-      "href": "#book-consultation"
+      "href": "/book-appointment"
     },
     "whatsapp": {
       "label": "WhatsApp Us",
@@ -2333,7 +2338,7 @@
     },
     "secondaryCta": {
       "label": "Schedule Online Consultation",
-      "href": "#schedule-consultation"
+      "href": "/ivf-consultation-online"
     },
     "reviewsLink": {
       "label": "Read Dr Mona Dahiya's Reviews",
@@ -2543,7 +2548,7 @@
       "eyebrow": "Visit Dr. Mona",
       "title": "Book a Consultation at Our Clinics",
       "subtitle": "Dr. Mona sees patients in Noida, Ghaziabad and Delhi, and offers online consultations.",
-      "bookHref": "#book-consultation",
+      "bookHref": "/book-appointment",
       "items": [
         {
           "area": "SECTOR 49",
@@ -2767,7 +2772,7 @@
     "subtitle": "Make an appointment to see infertility specialist doctor Mona Dahiya online or in-person. Dr Mona (MBBS, MD Gold Medalist, fellowship trained from Singapore General Hospital) specializes in female & male infertility treatment and infertility surgery.",
     "primaryCta": {
       "label": "Book Appointment",
-      "href": "#book-consultation"
+      "href": "/book-appointment"
     },
     "secondaryCta": {
       "label": "Schedule Online Consultation",
@@ -10023,17 +10028,17 @@
           {
             "title": "IVF Specialist in Sector 50 Noida",
             "subtitle": "Noida sectors",
-            "href": "#book-consultation"
+            "href": "/book-appointment"
           },
           {
             "title": "Best IVF Doctor in Sector 51 Noida",
             "subtitle": "Noida sectors",
-            "href": "#book-consultation"
+            "href": "/book-appointment"
           },
           {
             "title": "Best IVF Doctor in Sector 62 Noida",
             "subtitle": "Noida sectors",
-            "href": "#book-consultation"
+            "href": "/book-appointment"
           }
         ]
       },

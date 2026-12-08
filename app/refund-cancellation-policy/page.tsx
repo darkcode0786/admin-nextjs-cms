@@ -76,7 +76,7 @@ export default function RefundAndCancellationPolicyPage() {
           appendContacts={false}
           consultationDuration="30 minutes"
           defaultClinic="Noida"
-          inClinicHref="#request-appointment-form"
+          inClinicHref="/book-appointment"
           sectionBg="bg-white"
         />
       </SectionReveal>
