@@ -19,6 +19,7 @@ import FAQ from "@/components/sections/Home/FAQ";
 import ParenthoodCta from "@/components/sections/Home/ParenthoodCta";
 
 import { SectionReveal } from "@/components/ui/Reveal";
+import { getHomepageBlogCards } from "@/lib/cms/public";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { resolveStaticMetadata } = await import("@/lib/cms/staticPages");
@@ -29,7 +30,8 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default function Home() {
+export default async function Home() {
+  const latestPosts = await getHomepageBlogCards();
   return (
     <main className="home-main flex min-h-screen flex-col">
       <div className="home-first-screen">
@@ -86,7 +88,7 @@ export default function Home() {
       </SectionReveal>
 
       <SectionReveal delay={0.04}>
-        <LatestBlog />
+        <LatestBlog articles={latestPosts} />
       </SectionReveal>
 
       <SectionReveal delay={0.04}>

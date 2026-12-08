@@ -151,6 +151,27 @@ export async function getPublicBlogCards() {
   }
 }
 
+const BLOG_MONTH_LABELS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+export function formatBlogDate(value: string) {
+  const stamp = blogDateValue(value);
+  if (!stamp) return value;
+  const date = new Date(stamp);
+  return `${date.getUTCDate()} ${BLOG_MONTH_LABELS[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+}
+
+export async function getHomepageBlogCards(limit = 3) {
+  const cards = await getPublicBlogCards();
+  const source = cards ?? [...BLOG_LISTING_ARTICLES].sort((a, b) => blogDateValue(b.date) - blogDateValue(a.date));
+  return source.slice(0, limit).map((item) => ({
+    id: item.href,
+    category: item.topic,
+    date: formatBlogDate(item.date),
+    title: item.title,
+    href: item.href,
+  }));
+}
+
 export async function getPublicLocation(slug: string): Promise<LocationRecord | null> {
   try {
     await connection();

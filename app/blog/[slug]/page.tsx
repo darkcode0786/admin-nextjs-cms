@@ -21,6 +21,7 @@ export async function generateMetadata({
     fallbackTitle: post.content.metadata?.title || post.content.hero.title,
     fallbackDescription: post.content.metadata?.description || post.content.hero.title,
     fallbackImage: post.content.meta.image?.src,
+    ogType: "article",
   });
 }
 

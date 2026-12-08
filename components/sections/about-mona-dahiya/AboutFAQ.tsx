@@ -201,7 +201,7 @@ export default function AboutFAQ() {
           </a>
           .{" "}
           <a
-            href="#book-consultation"
+            href="/book-appointment"
             className="text-blue underline decoration-[var(--blue)]/40 underline-offset-2 hover:text-rose"
           >
             Click here to know more.

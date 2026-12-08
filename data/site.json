@@ -161,7 +161,7 @@
           "bottomBanner": {
             "title": "Not sure where to start?",
             "linkText": "Take the 4-question fertility assessment →",
-            "linkHref": "#book-appointment"
+            "linkHref": "/fertility-assessment-quiz"
           }
         }
       },
@@ -1795,7 +1795,7 @@
         "id": "about",
         "label": "About Dr. Mona Dahiya (Director)",
         "value": "",
-        "href": "#profile",
+        "href": "/about-mona-dahiya",
         "icon": "user"
       },
       {
@@ -1930,7 +1930,7 @@
         },
         {
           "label": "Doctor Registration & Medical Council",
-          "href": "#"
+          "href": "/about-mona-dahiya#credentials"
         },
         {
           "label": "Refund & Cancellation Policy",
@@ -1966,7 +1966,7 @@
     },
     "supportText": "Can't find your area?",
     "supportBookLabel": "book an appointment online",
-    "supportBookHref": "/about-mona-dahiya#book-consultation",
+    "supportBookHref": "/book-appointment",
     "cities": [
       {
         "id": "noida",

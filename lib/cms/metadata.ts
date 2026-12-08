@@ -43,6 +43,7 @@ export function buildPageMetadata(input: {
   fallbackTitle: string;
   fallbackDescription: string;
   fallbackImage?: string;
+  ogType?: "website" | "article";
 }): Metadata {
   const seo = input.seo ?? {};
   const title = seo.metaTitle?.trim() || input.fallbackTitle || "Dr. Mona Dahiya";
@@ -74,7 +75,7 @@ export function buildPageMetadata(input: {
       title: seo.ogTitle?.trim() || title,
       description: seo.ogDescription?.trim() || description,
       url: canonical,
-      type: "article",
+      type: input.ogType ?? "website",
       images: image ? [{ url: absoluteUrl(image) }] : undefined,
     },
     twitter: {

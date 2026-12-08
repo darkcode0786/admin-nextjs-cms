@@ -4,9 +4,12 @@ import { FaArrowRight } from "react-icons/fa";
 import siteData from "@/data/site.json";
 import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 
-export default function LatestBlog() {
-  const { eyebrow, titlePrefix, titleHighlight, cta, articles } =
-    siteData.latestBlog;
+export default function LatestBlog({
+  articles,
+}: {
+  articles: { id: string; category: string; date: string; title: string; href: string }[];
+}) {
+  const { eyebrow, titlePrefix, titleHighlight, cta } = siteData.latestBlog;
 
   return (
     <section className="relative overflow-hidden bg-white py-6 sm:py-7 lg:py-8">
