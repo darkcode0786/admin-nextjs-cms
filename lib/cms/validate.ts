@@ -46,7 +46,10 @@ export function withShareImage(seo: SeoFields, banner?: string): SeoFields {
 }
 
 export function withCanonical(seo: SeoFields, path: string): SeoFields {
-  const base = (process.env.NEXT_PUBLIC_SITE_URL || "https://drmonadahiya.com").replace(/\/+$/, "");
+  const configured = (process.env.NEXT_PUBLIC_SITE_URL || "https://drmonadahiya.com").replace(/\/+$/, "");
+  const base = /^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/i.test(configured)
+    ? "https://drmonadahiya.com"
+    : configured;
   const clean = path.startsWith("/") ? path : `/${path}`;
   return { ...seo, canonicalUrl: `${base}${clean}` };
 }
