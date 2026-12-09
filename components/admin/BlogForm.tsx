@@ -136,8 +136,8 @@ export default function BlogForm({ id }: { id?: string }) {
           >
             Cancel
           </button>
-          <button type="button" onClick={() => save("draft")} className="rounded-full border border-rose/30 bg-white px-4 py-2 text-sm font-semibold text-rose">Save draft</button>
-          <button type="button" onClick={() => save("published")} className="rounded-full bg-rose px-4 py-2 text-sm font-semibold text-white hover:bg-rose-dark">Publish</button>
+          <button type="button" onClick={() => save("draft")} disabled={!agreed} className="rounded-full border border-rose/30 bg-white px-4 py-2 text-sm font-semibold text-rose disabled:cursor-not-allowed disabled:opacity-50">Save draft</button>
+          <button type="button" onClick={() => save("published")} disabled={!agreed} className="rounded-full bg-rose px-4 py-2 text-sm font-semibold text-white hover:bg-rose-dark disabled:cursor-not-allowed disabled:opacity-50">Publish</button>
           {slug && (
             <a href={status === "published" ? `/blog/${slug}` : `/admin/preview/blog/${slug}`} target="_blank" className="rounded-full bg-blue px-4 py-2 text-sm font-semibold text-white" rel="noreferrer">
               {status === "published" ? "View" : "Preview"}
