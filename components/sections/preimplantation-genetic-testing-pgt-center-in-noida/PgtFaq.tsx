@@ -55,7 +55,7 @@ export default function PgtFaq() {
     },
     {
       q: "Where does Dr. Mona Dahiya offer PGT?",
-      a: "We do PGT at our clinics located in Noida 3rd floor, K-06 above FirstCry, Baraula, Sector 49, Noida, Uttar Pradesh - 201301, Ghaziabad 2nd Floor, RDC, C-53A near Bikanerwala, Sector 15, Sector 10 Raj Nagar, Ghaziabad, Uttar Pradesh - 201002 and Delhi Building No- 41, 1st Floor, Ring Road, Block Q, Lajpat Nagar IV, Lajpat Nagar, New Delhi - 110024. Mon- Sat from 10am - 5pm. We also do online consultation.",
+      a: "We do PGT at our clinics located in Noida 3rd floor, K-06 above FirstCry, Baraula, Sector 49, Noida, Uttar Pradesh - 201301, Ghaziabad 2nd Floor, RDC, C-53A near Bikanerwala, Sector 15, Sector 10 Raj Nagar, Ghaziabad, Uttar Pradesh - 201002 and Delhi Building No- 41, 1st Floor, Ring Road, Block Q, Lajpat Nagar IV, Lajpat Nagar, New Delhi - 110024. Clinics Visiting Time: ( Mon to Sat 10:00 AM – 5:00 PM ). We also do online consultation.",
     },
   ];
 
@@ -116,6 +116,7 @@ export default function PgtFaq() {
   };
 
   return (
+    <>
     <section
       className="relative overflow-hidden py-8 sm:py-10 lg:py-12"
       style={{ background: "var(--pink)" }}
@@ -140,5 +141,6 @@ export default function PgtFaq() {
         </div>
       </div>
     </section>
+    </>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+
 import {
   FaqAccordion,
   TreatmentSection,
@@ -55,6 +56,7 @@ const rightFaqs: FaqItem[] = [
 
 export default function OurServicesFaq() {
   return (
+    <>
     <TreatmentSection className="bg-white">
       <TreatmentSectionHeader
         eyebrow="Things Patients Ask Us"
@@ -63,5 +65,6 @@ export default function OurServicesFaq() {
 
       <FaqAccordion leftItems={leftFaqs} rightItems={rightFaqs} />
     </TreatmentSection>
+    </>
   );
 }

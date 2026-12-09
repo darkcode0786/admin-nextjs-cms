@@ -1,5 +1,6 @@
 "use client";
 
+
 import {
   TreatmentSection,
   TreatmentSectionHeader,
@@ -81,6 +82,7 @@ const rightFaqs: FaqItem[] = [
 
 export default function LowAmhFaq() {
   return (
+    <>
     <TreatmentSection>
       <TreatmentSectionHeader
         eyebrow="Frequently Asked Questions About Low AMH"
@@ -88,5 +90,6 @@ export default function LowAmhFaq() {
       />
       <FaqAccordion leftItems={leftFaqs} rightItems={rightFaqs} />
     </TreatmentSection>
+    </>
   );
 }

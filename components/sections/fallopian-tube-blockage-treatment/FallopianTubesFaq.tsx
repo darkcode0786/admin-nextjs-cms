@@ -1,5 +1,6 @@
 "use client";
 
+
 import {
   TreatmentSection,
   TreatmentSectionHeader,
@@ -205,6 +206,7 @@ const rightFaqs: FaqItem[] = [
 
 export default function FallopianTubesFaq() {
   return (
+    <>
     <TreatmentSection>
       <TreatmentSectionHeader
         eyebrow="FAQs"
@@ -212,5 +214,6 @@ export default function FallopianTubesFaq() {
       />
       <FaqAccordion leftItems={leftFaqs} rightItems={rightFaqs} />
     </TreatmentSection>
+    </>
   );
 }

@@ -8,7 +8,7 @@ export default function AboutClinics() {
       sectionId="clinics"
       eyebrow="Book An Appointment With Dr. Mona Dahiya"
       title="Three clinics across Delhi NCR"
-      subtitle="Timings: Monday To Saturday 10:00 AM To 5:00 PM. Choose The Clinic Near You."
+      subtitle="Clinics Visiting Time: ( Mon to Sat 10:00 AM – 5:00 PM ). Choose The Clinic Near You."
       showBookButton={false}
     />
   );

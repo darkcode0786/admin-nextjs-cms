@@ -1,5 +1,6 @@
 "use client";
 
+
 import { FaCheck, FaFlask, FaPills } from "react-icons/fa";
 import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 import {

@@ -946,7 +946,7 @@
         },
         {
           "q": "Where can I consult Dr. Mona Dahiya?",
-          "a": "You can visit our location at Noida Sector 49, Raj Nagar Ghaziabad and Lajpat Nagar Delhi. Mon-Sat 10 am to 5 pm."
+          "a": "You can visit our location at Noida Sector 49, Raj Nagar Ghaziabad and Lajpat Nagar Delhi. Clinics Visiting Time: ( Mon to Sat 10:00 AM – 5:00 PM )."
         },
         {
           "q": "Can I share my reports online first?",
@@ -1421,7 +1421,7 @@
     "titlePrefix": "Find us",
     "titleAccent": "at",
     "hoursBadge": {
-      "title": "Clinics Visiting Time: Monday to Saturday, 10 AM – 5 PM.",
+      "title": "Clinics Visiting Time: ( Mon to Sat 10:00 AM – 5:00 PM )",
       "subtitle": "Book a consultation at your nearest center."
     },
     "clinics": [
@@ -1734,7 +1734,7 @@
       {
         "id": "hours",
         "label": "Timings",
-        "value": "Mon to Sat 10:00 AM – 5:00 PM",
+        "value": "Clinics Visiting Time: ( Mon to Sat 10:00 AM – 5:00 PM )",
         "href": null,
         "icon": "clock"
       }
@@ -1780,7 +1780,7 @@
       {
         "id": "helpline",
         "label": "Fertility Helpline",
-        "value": "+91 92679 82924 · 8 AM – 8 PM Calling Time",
+        "value": "+91 92679 82924 · 8 AM – 8 PM ( Calling Time )",
         "href": "tel:+919267982924",
         "icon": "phone"
       },
@@ -1888,7 +1888,7 @@
         "href": "/location"
       }
     ],
-    "clinicHours": "Clinics Visiting Time: Mon–Sat · 10 AM – 5 PM",
+    "clinicHours": "Clinics Visiting Time: ( Mon to Sat 10:00 AM – 5:00 PM )",
     "guidesTitle": "Patient Guides & Articles",
     "educationalHub": {
       "title": "Educational Hub",
@@ -2306,7 +2306,7 @@
         },
         {
           "q": "Where can I consult Dr. Mona Dahiya?",
-          "a": "We have 3 Locations, in Noida, Ghaziabad & Delhi. All locations timings are Mon-Sat 10am – 5pm."
+          "a": "We have 3 Locations, in Noida, Ghaziabad & Delhi. All locations timings are Clinics Visiting Time: ( Mon to Sat 10:00 AM – 5:00 PM )."
         },
         {
           "q": "Can I share my reports online first?",
@@ -2511,7 +2511,7 @@
         },
         {
           "q": "What are the booking hours?",
-          "a": "Consultation hours are Monday to Saturday from 10AM-5PM IST."
+          "a": "Consultation hours are Clinics Visiting Time: ( Mon to Sat 10:00 AM – 5:00 PM )."
         },
         {
           "q": "Can an online consultation replace in-clinic tests?",
@@ -2947,7 +2947,7 @@
         },
         {
           "q": "What are the clinic timings?",
-          "a": "Our clinics located in Noida, Ghaziabad and Delhi are open Monday through Saturday from 10AM-5PM."
+          "a": "Our clinics located in Noida, Ghaziabad and Delhi are open Clinics Visiting Time: ( Mon to Sat 10:00 AM – 5:00 PM )."
         },
         {
           "q": "Do I need a referral letter?",

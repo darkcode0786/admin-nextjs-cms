@@ -1,5 +1,6 @@
 "use client";
 
+
 import {
   TreatmentSection,
   TreatmentSectionHeader,
@@ -112,6 +113,7 @@ const rightFaqs: FaqItem[] = [
 
 export default function IuiTreatmentFaq() {
   return (
+    <>
     <TreatmentSection>
       <TreatmentSectionHeader
           eyebrow="Patient questions"
@@ -119,5 +121,6 @@ export default function IuiTreatmentFaq() {
         />
       <FaqAccordion leftItems={leftFaqs} rightItems={rightFaqs} />
     </TreatmentSection>
+    </>
   );
 }

@@ -65,8 +65,7 @@ export default function ContactTeamCards() {
           </div>
           <Reveal variant="fadeUp" delay={0.12}>
             <p className="text-sm sm:text-base text-ink/70 max-w-md">
-              Bookings are handled directly by our own team, Monday to Saturday,
-              10:00 AM to 5:00 PM.
+              Bookings are handled directly by our own team. Clinics Visiting Time: ( Mon to Sat 10:00 AM – 5:00 PM ).
             </p>
           </Reveal>
         </div>

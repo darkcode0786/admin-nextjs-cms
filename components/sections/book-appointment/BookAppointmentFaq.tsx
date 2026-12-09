@@ -79,6 +79,7 @@ export default function BookAppointmentFaq() {
     .filter((x) => x.idx % 2 !== 0);
 
   return (
+    <>
     <section id="faq" className="relative overflow-hidden bg-pink py-10 sm:py-12 lg:py-16">
       <div className="page-container relative">
         <Reveal variant="fadeUp" className="text-center">
@@ -102,5 +103,6 @@ export default function BookAppointmentFaq() {
         </div>
       </div>
     </section>
+    </>
   );
 }

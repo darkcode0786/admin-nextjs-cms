@@ -87,6 +87,7 @@ export default function IvfSuccessFaq() {
   };
 
   return (
+    <>
     <section className="relative overflow-hidden bg-pink py-8 sm:py-10 lg:py-12 border-t border-[#fde2ec]">
       <div className="page-container relative">
         <Reveal className="mb-7 sm:mb-9">
@@ -108,5 +109,6 @@ export default function IvfSuccessFaq() {
         </div>
       </div>
     </section>
+    </>
   );
 }

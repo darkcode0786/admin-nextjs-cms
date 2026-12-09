@@ -1,5 +1,6 @@
 "use client";
 
+
 import {
   TreatmentSection,
   TreatmentSectionHeader,
@@ -110,6 +111,7 @@ const rightFaqs: FaqItem[] = [
 
 export default function LowSpermFaq() {
   return (
+    <>
     <TreatmentSection>
       <TreatmentSectionHeader
         eyebrow="Frequently Asked Questions"
@@ -117,5 +119,6 @@ export default function LowSpermFaq() {
       />
       <FaqAccordion leftItems={leftFaqs} rightItems={rightFaqs} />
     </TreatmentSection>
+    </>
   );
 }

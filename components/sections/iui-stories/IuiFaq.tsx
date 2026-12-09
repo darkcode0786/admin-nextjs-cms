@@ -1,5 +1,6 @@
 "use client";
 
+
 import Link from "next/link";
 import {
   TreatmentSection,
@@ -58,7 +59,7 @@ const rightFaqs: FaqItem[] = [
   {
     question: "Where can I consult Dr. Mona Dahiya?",
     answer:
-      "We have three locations. Two in Noida, One in Ghaziabad and Delhi. Mon-Saturday from 10am-5pm.",
+      "We have three locations. Two in Noida, One in Ghaziabad and Delhi. Clinics Visiting Time: ( Mon to Sat 10:00 AM – 5:00 PM ).",
   },
   {
     question: "Can I share my reports online first?",
@@ -77,6 +78,7 @@ const rightFaqs: FaqItem[] = [
 
 export default function IuiFaq() {
   return (
+    <>
     <TreatmentSection>
       <TreatmentSectionHeader
         eyebrow="FAQs"
@@ -84,5 +86,6 @@ export default function IuiFaq() {
       />
       <FaqAccordion leftItems={leftFaqs} rightItems={rightFaqs} />
     </TreatmentSection>
+    </>
   );
 }

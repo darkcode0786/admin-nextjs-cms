@@ -124,6 +124,7 @@ export default function FAQ() {
   }, [openId]);
 
   return (
+    <>
     <section className="relative isolate overflow-hidden bg-white py-6 sm:py-7 lg:py-8">
       <div
         aria-hidden
@@ -199,6 +200,7 @@ export default function FAQ() {
         </div>
       </div>
     </section>
+    </>
   );
 }
 

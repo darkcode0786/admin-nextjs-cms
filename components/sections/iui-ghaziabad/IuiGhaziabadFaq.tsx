@@ -133,6 +133,7 @@ export default function IuiGhaziabadFaq() {
   };
 
   return (
+    <>
     <section className="relative overflow-hidden bg-white py-8 sm:py-10 lg:py-14 border-t border-slate-100">
       <div className="page-container relative">
         <Reveal variant="fadeUp">
@@ -166,5 +167,6 @@ export default function IuiGhaziabadFaq() {
         </div>
       </div>
     </section>
+    </>
   );
 }

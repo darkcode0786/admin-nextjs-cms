@@ -94,6 +94,7 @@ export default function SuccessStoriesFaq() {
   };
 
   return (
+    <>
     <section className="relative overflow-hidden bg-white py-8 sm:py-10 lg:py-12 border-y border-[#fde2ec]/70">
       <div className="page-container relative">
         <Reveal className="mb-7 sm:mb-9">
@@ -115,5 +116,6 @@ export default function SuccessStoriesFaq() {
         </div>
       </div>
     </section>
+    </>
   );
 }

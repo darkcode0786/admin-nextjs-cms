@@ -16,7 +16,6 @@ import {
 } from "react-icons/fa";
 import siteData from "@/data/site.json";
 import { Stagger, StaggerItem } from "@/components/ui/Reveal";
-
 function FooterLink({
   href,
   children,
@@ -322,7 +321,6 @@ export default function Footer() {
               <span>{data.disclaimer}</span>
             )}
           </p>
-
           <div className="flex flex-col gap-3 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4 text-[12px] text-white/75">
               {data.bottomLinks.map((item, index) => (

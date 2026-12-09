@@ -123,6 +123,7 @@ export default function IuiQuestionsFaq() {
   };
 
   return (
+    <>
     <section className="relative overflow-hidden bg-pink py-10 sm:py-14 lg:py-16 border-t border-[#fde2ec]">
       <div className="page-container relative">
         <Reveal variant="fadeUp">
@@ -149,5 +150,6 @@ export default function IuiQuestionsFaq() {
         </div>
       </div>
     </section>
+    </>
   );
 }

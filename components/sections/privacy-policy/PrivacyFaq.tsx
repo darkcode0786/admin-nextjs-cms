@@ -1,5 +1,6 @@
 "use client";
 
+
 import Link from "next/link";
 import {
   TreatmentSection,
@@ -103,6 +104,7 @@ const rightFaqs: FaqItem[] = [
 
 export default function PrivacyFaq() {
   return (
+    <>
     <TreatmentSection>
       <TreatmentSectionHeader
         eyebrow="Patient questions"
@@ -111,5 +113,6 @@ export default function PrivacyFaq() {
 
       <FaqAccordion leftItems={leftFaqs} rightItems={rightFaqs} />
     </TreatmentSection>
+    </>
   );
 }

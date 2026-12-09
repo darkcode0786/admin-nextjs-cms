@@ -1,5 +1,6 @@
 "use client";
 
+
 import Link from "next/link";
 import {
   TreatmentSection,
@@ -55,7 +56,7 @@ const rightFaqs: FaqItem[] = [
   {
     question: "Where can I consult Dr. Mona Dahiya?",
     answer:
-      "All of our locations that offer in-person visits are here. To see when you can meet with Dr. Mona scroll up and see our office hours. She sees patients from 10am to 5pm Monday to Saturday.",
+      "All of our locations that offer in-person visits are here. To see when you can meet with Dr. Mona scroll up and see our office hours. Clinics Visiting Time: ( Mon to Sat 10:00 AM – 5:00 PM ).",
   },
   {
     question: "Can I share my reports online first?",
@@ -77,6 +78,7 @@ const rightFaqs: FaqItem[] = [
 
 export default function LowAmhFaq() {
   return (
+    <>
     <TreatmentSection>
       <TreatmentSectionHeader
         eyebrow="Frequently Asked Questions"
@@ -85,5 +87,6 @@ export default function LowAmhFaq() {
 
       <FaqAccordion leftItems={leftFaqs} rightItems={rightFaqs} />
     </TreatmentSection>
+    </>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+
 import type { ReactNode } from "react";
 import Link from "next/link";
 import siteData from "@/data/site.json";
@@ -323,6 +324,7 @@ export default function IvfFaqsContent() {
       {sections.map((section, idx) => {
         const isWhite = idx % 2 === 1;
         return (
+          <>
           <section
             key={section.id}
             id={section.id}
@@ -355,6 +357,7 @@ export default function IvfFaqsContent() {
               />
             </div>
           </section>
+        </>
         );
       })}
     </>

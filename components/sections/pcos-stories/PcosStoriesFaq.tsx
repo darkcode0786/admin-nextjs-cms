@@ -1,5 +1,6 @@
 "use client";
 
+
 import {
   TreatmentSection,
   TreatmentSectionHeader,
@@ -54,7 +55,7 @@ const rightFaqs: FaqItem[] = [
   {
     question: "Where can I consult Dr. Mona Dahiya?",
     answer:
-      "You can find our clinics in Noida (Ghazipur), Delhi, Ghaziabad (Raj Nagar). Mon- Sat 10AM-5PM.",
+      "You can find our clinics in Noida (Ghazipur), Delhi, Ghaziabad (Raj Nagar). Clinics Visiting Time: ( Mon to Sat 10:00 AM – 5:00 PM ).",
   },
   {
     question: "Can I share my reports online first?",
@@ -65,6 +66,7 @@ const rightFaqs: FaqItem[] = [
 
 export default function PcosStoriesFaq() {
   return (
+    <>
     <TreatmentSection>
       <TreatmentSectionHeader
         eyebrow="FAQs"
@@ -72,5 +74,6 @@ export default function PcosStoriesFaq() {
       />
       <FaqAccordion leftItems={leftFaqs} rightItems={rightFaqs} />
     </TreatmentSection>
+    </>
   );
 }

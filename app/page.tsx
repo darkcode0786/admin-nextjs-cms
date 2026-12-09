@@ -18,6 +18,7 @@ import LatestBlog from "@/components/sections/Home/LatestBlog";
 import BookAppointment from "@/components/sections/Home/BookAppointment";
 import FAQ from "@/components/sections/Home/FAQ";
 import ParenthoodCta from "@/components/sections/Home/ParenthoodCta";
+import StatutoryNotice from "@/components/ui/StatutoryNotice";
 
 import { SectionReveal } from "@/components/ui/Reveal";
 import { getHomepageBlogCards, getStaticHomepageBlogCards } from "@/lib/cms/public";
@@ -105,6 +106,10 @@ export default function Home() {
       <SectionReveal delay={0.04}>
         <FAQ />
       </SectionReveal>
+
+      <div className="bg-white">
+        <StatutoryNotice />
+      </div>
 
       <SectionReveal delay={0.04}>
         <ParenthoodCta />

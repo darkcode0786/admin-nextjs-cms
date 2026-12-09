@@ -1,5 +1,6 @@
 "use client";
 
+
 import Link from "next/link";
 import { FaFlask, FaCheck, FaRegCalendarAlt } from "react-icons/fa";
 import { Stagger, StaggerItem } from "@/components/ui/Reveal";
@@ -125,6 +126,7 @@ export function LahCost() {
 
 export function LahFaq() {
   return (
+    <>
     <TreatmentSection>
       <TreatmentSectionHeader
         eyebrow="FAQs"
@@ -139,6 +141,7 @@ export function LahFaq() {
 
       <FaqAccordion leftItems={leftFaqs} rightItems={rightFaqs} />
     </TreatmentSection>
+    </>
   );
 }
 

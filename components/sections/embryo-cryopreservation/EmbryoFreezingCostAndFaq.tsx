@@ -1,5 +1,6 @@
 "use client";
 
+
 import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 import {
   TreatmentSection,
@@ -315,6 +316,7 @@ export function EmbryoFreezingCost() {
 
 export function EmbryoFreezingFaq() {
   return (
+    <>
     <TreatmentSection>
       <TreatmentSectionHeader
         eyebrow="Frequently Asked Questions"
@@ -328,6 +330,7 @@ export function EmbryoFreezingFaq() {
 
       <FaqAccordion leftItems={leftFaqs} rightItems={rightFaqs} />
     </TreatmentSection>
+    </>
   );
 }
 

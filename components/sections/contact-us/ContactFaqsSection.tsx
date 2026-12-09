@@ -49,7 +49,7 @@ export default function ContactFaqsSection() {
     },
     {
       q: "What are the clinic timings?",
-      a: "Monday to Saturday: 10:00 AM to 5:00 PM at all our clinics in Noida, Ghaziabad and South Delhi.",
+      a: "Clinics Visiting Time: ( Mon to Sat 10:00 AM – 5:00 PM ) at all our clinics in Noida, Ghaziabad and South Delhi.",
     },
     {
       q: "Should both partners attend?",
@@ -178,6 +178,7 @@ export default function ContactFaqsSection() {
   };
 
   return (
+    <>
     <section
       className="relative overflow-hidden py-14 lg:py-20"
       style={{ background: "var(--pink)" }}
@@ -215,5 +216,6 @@ export default function ContactFaqsSection() {
         </Stagger>
       </div>
     </section>
+    </>
   );
 }

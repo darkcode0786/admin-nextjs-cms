@@ -51,6 +51,7 @@ export default function DisclaimerFaqs() {
   ];
 
   return (
+    <>
     <section className="relative overflow-hidden py-12 lg:py-16 bg-white border-t border-rose/10">
       <div className="page-container relative z-10 max-w-4xl">
         <div className="mb-8">
@@ -123,6 +124,7 @@ export default function DisclaimerFaqs() {
         </Stagger>
       </div>
     </section>
+    </>
   );
 }
 

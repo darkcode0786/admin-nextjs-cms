@@ -1,5 +1,6 @@
 "use client";
 
+
 import {
   TreatmentSection,
   TreatmentSectionHeader,
@@ -91,6 +92,7 @@ const rightFaqs: FaqItem[] = [
 
 export default function RifFaq() {
   return (
+    <>
     <TreatmentSection>
       <TreatmentSectionHeader
         eyebrow="Questions About Recurrent Implantation Failure (RIF)"
@@ -98,5 +100,6 @@ export default function RifFaq() {
       />
       <FaqAccordion leftItems={leftFaqs} rightItems={rightFaqs} />
     </TreatmentSection>
+    </>
   );
 }

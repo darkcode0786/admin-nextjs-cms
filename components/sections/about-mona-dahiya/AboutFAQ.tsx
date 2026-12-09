@@ -145,7 +145,7 @@ export default function AboutFAQ() {
         <span>
           You can book your appointment at any of our 3 centres: Noida (Sector
           49), Ghaziabad (Raj Nagar), Delhi (Lajpat Nagar IV). We are open
-          Monday to Saturday from 10 am to 5 pm.
+          Clinics Visiting Time: ( Mon to Sat 10:00 AM – 5:00 PM ).
         </span>
       ),
     },
@@ -267,6 +267,7 @@ export default function AboutFAQ() {
   };
 
   return (
+    <>
     <section id="faqs" className="relative overflow-hidden bg-white py-8 sm:py-10 lg:py-12 border-t border-slate-100">
       <div className="page-container relative">
         <Reveal className="mb-8">
@@ -307,5 +308,6 @@ export default function AboutFAQ() {
         </div>
       </div>
     </section>
+    </>
   );
 }

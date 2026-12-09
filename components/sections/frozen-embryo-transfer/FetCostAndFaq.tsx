@@ -1,5 +1,6 @@
 "use client";
 
+
 import { FaCapsules } from "react-icons/fa";
 import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 import {
@@ -88,6 +89,7 @@ export function FetCost() {
 
 export function FetFaq() {
   return (
+    <>
     <TreatmentSection>
       <TreatmentSectionHeader
         eyebrow="Questions Patients Ask"
@@ -101,6 +103,7 @@ export function FetFaq() {
 
       <FaqAccordion leftItems={leftFaqs} rightItems={rightFaqs} />
     </TreatmentSection>
+    </>
   );
 }
 

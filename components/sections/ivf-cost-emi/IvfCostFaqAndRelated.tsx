@@ -1,5 +1,6 @@
 "use client";
 
+
 import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 import {
   TreatmentSection,
@@ -120,6 +121,7 @@ const relatedTreatments: RelatedTreatmentItem[] = [
 
 export function IvfCostFaq() {
   return (
+    <>
     <TreatmentSection>
       <TreatmentSectionHeader
         eyebrow="Some frequently asked questions regarding IVF cost"
@@ -128,6 +130,7 @@ export function IvfCostFaq() {
 
       <FaqAccordion leftItems={leftFaqs} rightItems={rightFaqs} includeSchema={false} />
     </TreatmentSection>
+    </>
   );
 }
 

@@ -11,10 +11,8 @@ import {
   FaClock,
   FaCalendarAlt,
   FaChevronDown,
-  FaDollarSign,
   FaCheckCircle,
 } from "react-icons/fa";
-import { FaIndianRupeeSign } from "react-icons/fa6";
 import siteData from "@/data/site.json";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { submitEnquiry } from "@/lib/submitEnquiry";
@@ -142,19 +140,8 @@ export default function BookAppointment() {
                         <p className="text-[11px] font-bold tracking-[0.12em] whitespace-nowrap text-zinc-500 uppercase">
                           {plan.label}
                         </p>
-                        <p className="mt-1 inline-flex items-center gap-1 font-display text-[1.6rem] leading-none font-bold whitespace-nowrap text-ink sm:text-[1.75rem]">
-                          {plan.id === "foreign" ? (
-                            <>
-                              <span>US</span>
-                              <FaDollarSign className="size-[0.82em] shrink-0" />
-                              <span>25</span>
-                            </>
-                          ) : (
-                            <>
-                              <FaIndianRupeeSign className="size-[0.82em] shrink-0" />
-                              <span>1,000</span>
-                            </>
-                          )}
+                        <p className="mt-1 font-display text-[1.6rem] leading-none font-bold whitespace-nowrap text-ink sm:text-[1.75rem]">
+                          {plan.price}
                         </p>
                         <p className="mt-1.5 text-[11.5px] whitespace-nowrap text-zinc-500 xl:text-[12px]">
                           {plan.note}
