@@ -3,8 +3,6 @@
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import siteData from "@/data/site.json";
-import ConsentCheckbox from "@/components/ui/ConsentCheckbox";
-
 export default function AdminLoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -12,7 +10,6 @@ export default function AdminLoginPage() {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [agreed, setAgreed] = useState(true);
   const { brand } = siteData.navbar;
 
   async function sendCode(event: FormEvent) {
@@ -83,15 +80,10 @@ export default function AdminLoginPage() {
             />
           </label>
         ) : null}
-        <div className="mt-4">
-          <ConsentCheckbox checked={agreed} onChange={setAgreed} />
-        </div>
         {error && <p className="mt-3 text-sm font-semibold text-rose">{error}</p>}
-        <span className={`block ${agreed ? "" : "cursor-not-allowed"}`} title={agreed ? undefined : "Agree to the Privacy Policy to continue"}>
-        <button type="submit" disabled={busy || !agreed} className="mt-5 w-full rounded-full bg-rose py-2.5 text-sm font-semibold text-white hover:bg-rose-dark disabled:pointer-events-none disabled:opacity-60">
+        <button type="submit" disabled={busy} className="mt-5 w-full rounded-full bg-rose py-2.5 text-sm font-semibold text-white hover:bg-rose-dark disabled:pointer-events-none disabled:opacity-60">
           {busy ? "Please wait" : sent ? "Sign in" : "Send code"}
         </button>
-        </span>
         {sent ? (
           <button
             type="button"
