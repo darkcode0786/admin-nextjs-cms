@@ -15,6 +15,8 @@ export default function LocationHero({
 }: {
   hero: LocationPageData["hero"];
 }) {
+  const pills = (hero.pills || []).filter(Boolean);
+
   return (
     <section
         className="relative overflow-hidden flex flex-col justify-center pb-6 sm:pb-8 lg:pb-0"
@@ -63,6 +65,19 @@ export default function LocationHero({
             </p>
           </Reveal>
 
+          {pills.length > 0 ? (
+            <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-1.5 sm:gap-2">
+              {pills.map((pill) => (
+                <span
+                  key={pill}
+                  className="inline-flex items-center rounded-full border border-rose/25 bg-white px-3.5 py-1 text-[12px] font-medium text-ink shadow-xs sm:text-[12.5px]"
+                >
+                  {pill}
+                </span>
+              ))}
+            </div>
+          ) : null}
+
           <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3.5">
             <a
               href="/book-appointment"
@@ -76,17 +91,6 @@ export default function LocationHero({
             >
               Schedule Online Consultation
             </Link>
-          </div>
-
-          <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-1.5 sm:gap-2">
-            {hero.pills.map((pill) => (
-              <span
-                key={pill}
-                className="inline-flex items-center rounded-full border border-rose/25 bg-white/80 px-3.5 py-1 text-[12px] font-medium text-ink shadow-xs sm:text-[12.5px]"
-              >
-                {pill}
-              </span>
-            ))}
           </div>
         </div>
 

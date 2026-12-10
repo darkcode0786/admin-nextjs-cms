@@ -185,6 +185,21 @@ export async function getHomepageBlogCards(limit = 3) {
   }));
 }
 
+function withHeroPills(content: LocationPageData): LocationPageData {
+  const hero = content?.hero;
+  if (!hero) return content;
+  const stored = hero.pills as unknown;
+  const chips = (hero as { chips?: unknown }).chips;
+  const pills = Array.isArray(stored)
+    ? stored.map((pill) => String(pill).trim()).filter(Boolean)
+    : typeof stored === "string"
+      ? stored.split(",").map((pill) => pill.trim()).filter(Boolean)
+      : Array.isArray(chips)
+        ? chips.map((pill) => String(pill).trim()).filter(Boolean)
+        : [];
+  return { ...content, hero: { ...hero, pills } };
+}
+
 export async function getPublicLocation(slug: string): Promise<LocationRecord | null> {
   try {
     await connection();
@@ -199,7 +214,7 @@ export async function getPublicLocation(slug: string): Promise<LocationRecord | 
       status: doc.status,
       city: doc.city || "",
       region: doc.region || "",
-      content: doc.content as LocationPageData,
+      content: withHeroPills(doc.content as LocationPageData),
       seo: asSeo(doc.seo),
     };
   } catch {

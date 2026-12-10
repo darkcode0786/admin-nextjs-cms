@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import type { LocationPageData } from "@/data/locations";
 import { requireAdmin } from "@/lib/auth";
@@ -71,6 +72,8 @@ export async function PUT(request: Request, context: Ctx) {
       { new: true },
     );
     if (!doc) return NextResponse.json({ error: "Not found" }, { status: 404 });
+    revalidatePath(`/location/${slug}`);
+    revalidatePath("/location");
     return NextResponse.json({ id: String(doc._id) });
   } catch (error) {
     return jsonError(error);

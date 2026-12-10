@@ -6,11 +6,17 @@ import siteData from "@/data/site.json";
 import { AREA_DETAIL_HREF_MAP } from "@/data/locationAreaMap";
 import { Reveal } from "@/components/ui/Reveal";
 
-type Props = {
-  query?: string;
+export type LocationCategoryPill = {
+  region: string;
+  group: string;
+  label: string;
+  href: string;
 };
 
-const areaDetailHrefMap: Record<string, string> = AREA_DETAIL_HREF_MAP;
+type Props = {
+  query?: string;
+  extraAreas?: LocationCategoryPill[];
+};
 
 function compact(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -35,13 +41,41 @@ function renderAreaLabel(area: string) {
   );
 }
 
-export default function LocationsDirectory({ query = "" }: Props) {
+export default function LocationsDirectory({ query = "", extraAreas = [] }: Props) {
   const { cities, phone, supportText, supportBookLabel, supportBookHref } =
     siteData.locationsPage;
+  const areaDetailHrefMap: Record<string, string> = { ...AREA_DETAIL_HREF_MAP };
+  const directory = cities.map((city) => {
+    const groups = city.groups.map((group) => ({
+      label: group.label,
+      areas: [...group.areas],
+    }));
+    const extras = extraAreas.filter((area) => {
+      const region = area.region.toLowerCase();
+      const name = city.name.toLowerCase();
+      return region === name || (region === "greater noida" && name === "noida");
+    });
+    for (const area of extras) {
+      const label = area.label.trim();
+      const needle = compact(label);
+      if (!needle) continue;
+      const existing = groups.some((group) => group.areas.some((item) => compact(item) === needle));
+      if (existing) continue;
+      const groupLabel = area.group.trim();
+      let group = groups.find((item) => item.label.toLowerCase() === groupLabel.toLowerCase());
+      if (!group) {
+        group = { label: groupLabel, areas: [] };
+        groups.push(group);
+      }
+      group.areas.push(label);
+      areaDetailHrefMap[label] = area.href;
+    }
+    return { ...city, groups };
+  });
 
   const q = query.trim();
 
-  const visibleCities = cities
+  const visibleCities = directory
     .map((city) => {
       const groupsToShow = city.groups
         .map((group) => ({

@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { LOCATION_PAGES, type LocationPageData } from "@/data/locations";
 import { requireAdmin } from "@/lib/auth";
@@ -113,6 +114,8 @@ export async function POST(request: Request) {
       content,
       seo,
     });
+    revalidatePath(`/location/${slug}`);
+    revalidatePath("/location");
     return NextResponse.json({ id: String(doc._id) }, { status: 201 });
   } catch (error) {
     return jsonError(error);

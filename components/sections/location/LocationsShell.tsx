@@ -4,9 +4,15 @@ import { useState } from "react";
 import LocationsHero from "@/components/sections/location/LocationsHero";
 import LocationsRegistration from "@/components/sections/location/LocationsRegistration";
 import LocationsCityCards from "@/components/sections/location/LocationsCityCards";
-import LocationsDirectory from "@/components/sections/location/LocationsDirectory";
+import LocationsDirectory, {
+  type LocationCategoryPill,
+} from "@/components/sections/location/LocationsDirectory";
 
-export default function LocationsShell() {
+export default function LocationsShell({
+  extraAreas = [],
+}: {
+  extraAreas?: LocationCategoryPill[];
+}) {
   const [query, setQuery] = useState("");
 
   return (
@@ -14,7 +20,7 @@ export default function LocationsShell() {
       <LocationsHero query={query} onQueryChange={setQuery} />
       <LocationsRegistration />
       <LocationsCityCards />
-      <LocationsDirectory query={query} />
+      <LocationsDirectory query={query} extraAreas={extraAreas} />
     </>
   );
 }
