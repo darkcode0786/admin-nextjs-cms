@@ -101,7 +101,14 @@ export default function FAQ() {
   const leftFaqs = cmsItems ? cmsItems.slice(0, mid) : siteLeft;
   const rightFaqs = cmsItems ? cmsItems.slice(mid) : siteRight;
 
-  const [openId, setOpenId] = useState<string | null>("faq-01");
+  const firstFaqId = leftFaqs[0]?.id ?? null;
+  const faqKey = [...leftFaqs, ...rightFaqs].map((item) => item.id).join("|");
+  const [openId, setOpenId] = useState<string | null>(firstFaqId);
+
+  useEffect(() => {
+    const ids = faqKey ? faqKey.split("|") : [];
+    setOpenId((current) => (current && ids.includes(current) ? current : ids[0] ?? null));
+  }, [faqKey]);
   const listRef = useRef<HTMLDivElement>(null);
   const [listMinHeight, setListMinHeight] = useState<number | undefined>();
 
