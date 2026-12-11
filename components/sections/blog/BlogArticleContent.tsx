@@ -255,7 +255,7 @@ function renderArticleBlock(block: ArticleBlock, idx: number): ReactNode {
             width={1200}
             height={800}
             sizes="(max-width: 1024px) 100vw, 760px"
-            className="h-auto w-full"
+            className="h-[580px] w-full object-cover object-top"
             unoptimized={isLocalUpload(block.src)}
           />
         </div>
@@ -401,7 +401,7 @@ export default function BlogArticleContent({
                   height={800}
                   priority
                   sizes="(max-width: 1024px) 100vw, 760px"
-                  className="h-auto w-full"
+                  className="h-[580px] w-full object-cover object-top"
                   unoptimized={isLocalUpload(post.meta.image.src)}
                 />
               </div>

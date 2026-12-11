@@ -24,7 +24,7 @@ export default function IuiDelhiRelated() {
     {
       title: "IUI doctor in Ghaziabad",
       desc: "Dr. Mona's IUI page for Ghaziabad.",
-      href: "#",
+      href: "/best-iui-doctor-in-ghaziabad",
     },
     {
       title: "About Dr. Mona Dahiya",

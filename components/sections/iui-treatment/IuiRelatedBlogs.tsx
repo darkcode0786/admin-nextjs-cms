@@ -27,19 +27,19 @@ export default function IuiRelatedBlogs() {
     {
       title: "What is the IUI Procedure?",
       desc: "",
-      href: "#",
+      href: "/blog/iui-treatment-procedure-step-by-step",
       isBlog: true,
     },
     {
       title: "Why did my IUI Fail?",
       desc: "",
-      href: "#",
+      href: "/blog/why-iui-fails-causes-signs-of-failed-iui-treatment",
       isBlog: true,
     },
     {
       title: "How much does IUI cost in Noida?",
       desc: "",
-      href: "#",
+      href: "/blog/iui-treatment-cost-in-noida",
       isBlog: true,
     },
   ];
