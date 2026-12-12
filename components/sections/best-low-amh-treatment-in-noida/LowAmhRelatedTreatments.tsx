@@ -7,18 +7,18 @@ import {
   RelatedTreatmentCompactCard
 } from "@/components/ui/treatment";
 const relatedTreatments = [
-  { title: "Frozen Embryo Transfer", href: "/treatments" },
-  { title: "Sperm DNA Fragmentation", href: "/treatments" },
-  { title: "Hysteroscopy", href: "/treatments" },
-  { title: "Endometriosis", href: "/treatments" },
-  { title: "Fallopian Tube Blockage", href: "/treatments" },
-  { title: "Recurrent Implantation Failure", href: "/treatments" },
-  { title: "Azoospermia", href: "/treatments" },
-  { title: "Low Sperm Count", href: "/treatments" },
-  { title: "Surgical Sperm Retrieval", href: "/treatments" },
-  { title: "Sperm Freezing", href: "/treatments" },
-  { title: "Embryo Freezing", href: "/treatments" },
-  { title: "Oncofertility", href: "/treatments" },
+  { title: "Frozen Embryo Transfer", href: "/frozen-embryo-transfer" },
+  { title: "Sperm DNA Fragmentation", href: "/sperm-dna-fragmentation-test" },
+  { title: "Hysteroscopy", href: "/hysteroscopy-treatment" },
+  { title: "Endometriosis", href: "/endometriosis-fertility-treatment" },
+  { title: "Fallopian Tube Blockage", href: "/fallopian-tube-blockage-treatment" },
+  { title: "Recurrent Implantation Failure", href: "/recurrent-implantation-failure-rif" },
+  { title: "Azoospermia", href: "/azoospermia-treatment" },
+  { title: "Low Sperm Count", href: "/low-sperm-count-oligospermia" },
+  { title: "Surgical Sperm Retrieval", href: "/surgical-sperm-retrieval-tesa-pesa" },
+  { title: "Sperm Freezing", href: "/semen-sperm-freezing" },
+  { title: "Embryo Freezing", href: "/embryo-cryopreservation" },
+  { title: "Oncofertility", href: "/oncofertility-cancer-fertility-preservation" },
 ];
 
 export default function LowAmhRelatedTreatments() {

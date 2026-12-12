@@ -21,7 +21,7 @@ const relatedPages = [
   {
     title: "IVF treatment",
     description: "How IVF works, step by step.",
-    href: "/treatments",
+    href: "/ivf-treatment",
   },
   {
     title: "About Dr. Mona Dahiya",

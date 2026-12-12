@@ -12,30 +12,37 @@ const areas = [
   {
     title: "Best IVF Doctor in Indirapuram Ghaziabad",
     subtitle: "Indirapuram, Ghaziabad",
+    href: "/location/best-ivf-doctor-in-indirapuram-ghaziabad",
   },
   {
     title: "Best IVF Doctor in Vaishali Ghaziabad",
     subtitle: "Vaishali, Ghaziabad",
+    href: "/location/best-ivf-doctor-in-vaishali-ghaziabad",
   },
   {
     title: "Best IVF Doctor in Vasundhara Ghaziabad",
     subtitle: "Vasundhara, Ghaziabad",
+    href: "/location/best-ivf-doctor-in-vasundhara-ghaziabad",
   },
   {
     title: "Best IVF Doctor in Kaushambi Ghaziabad",
     subtitle: "Kaushambi, Ghaziabad",
+    href: "/location/best-ivf-doctor-in-kaushambi-ghaziabad",
   },
   {
     title: "Best IVF Doctor in Raj Nagar Extension Ghaziabad",
     subtitle: "Raj Nagar Extension, Ghaziabad",
+    href: "/location/best-ivf-doctor-in-raj-nagar-extension-ghaziabad",
   },
   {
     title: "Best IVF Doctor in Crossings Republik Ghaziabad",
     subtitle: "Crossings Republik, Ghaziabad",
+    href: "/location/best-ivf-doctor-in-crossings-republik-ghaziabad",
   },
   {
     title: "Best IVF Doctor in Sahibabad Ghaziabad",
     subtitle: "Sahibabad, Ghaziabad",
+    href: "/location/best-ivf-doctor-in-sahibabad-ghaziabad",
   },
 ];
 
@@ -54,7 +61,7 @@ export default function BestIvfGhaziabadAreas() {
         {areas.map((area) => (
           <StaggerItem key={area.title}>
             <Link
-              href="/book-appointment"
+              href={area.href}
               className="card-highlight group relative flex min-h-[96px] flex-col justify-between rounded-2xl border border-[#fde2ec] bg-white/80 p-5 transition-all hover:border-rose/40 hover:bg-pink"
             >
               <div>

@@ -16,7 +16,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   };
 
   const hidden = new Set([
-    "/comprehensive-ivf-faqs",
     "/ivf-cost",
     "/ivf-cost-emi",
     "/refund-and-cancellation-policy",

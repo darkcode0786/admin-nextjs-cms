@@ -513,7 +513,7 @@ export default function FertilityAssessmentQuiz() {
 
           <div className="mt-5 flex flex-wrap gap-3">
             <a
-              href="/book-consultation"
+              href="/book-appointment"
               className="inline-flex items-center justify-center rounded-full bg-rose px-6 py-2.5 text-[13.5px] font-semibold text-white shadow-sm transition-all hover:bg-rose-dark"
             >
               Book Consultation with Dr. Mona

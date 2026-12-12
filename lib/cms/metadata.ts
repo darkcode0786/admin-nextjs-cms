@@ -31,10 +31,8 @@ export function withTrailingSlash(url: string) {
   return `${base}/${query}${hash}`;
 }
 
-function clip(text: string, max: number) {
-  const clean = text.replace(/\s+/g, " ").trim();
-  if (clean.length <= max) return clean;
-  return `${clean.slice(0, max - 1).trim()}…`;
+function cleanText(text: string) {
+  return text.replace(/\s+/g, " ").trim();
 }
 
 export function buildPageMetadata(input: {
@@ -47,9 +45,8 @@ export function buildPageMetadata(input: {
 }): Metadata {
   const seo = input.seo ?? {};
   const title = seo.metaTitle?.trim() || input.fallbackTitle || "Dr. Mona Dahiya";
-  const description = clip(
+  const description = cleanText(
     seo.metaDescription?.trim() || input.fallbackDescription || input.fallbackTitle || "",
-    160,
   );
   const storedCanonical = seo.canonicalUrl?.trim() || "";
   const canonical = withTrailingSlash(

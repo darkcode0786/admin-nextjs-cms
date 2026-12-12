@@ -92,10 +92,6 @@ const ROUTE_BREADCRUMBS: Record<string, BreadcrumbItem[]> = {
     { label: "Patient Resources", href: "/ivf-faqs" },
     { label: "Book Appointment" },
   ],
-  "/comprehensive-ivf-faqs": [
-    { label: "Patient Resources", href: "/ivf-faqs" },
-    { label: "Comprehensive IVF FAQs" },
-  ],
   "/contact-us": [
     { label: "Patient Resources", href: "/ivf-faqs" },
     { label: "Contact Dr. Mona Dahiya" },

@@ -104,7 +104,7 @@ const PAGES = new Set([
   "/sitemap",
 ]);
 
-const FAQ_PAGES = new Set(["/ivf-faqs", "/comprehensive-ivf-faqs"]);
+const FAQ_PAGES = new Set(["/ivf-faqs"]);
 
 function cityName(pagePath: string) {
   if (pagePath.includes("ghaziabad")) return "Ghaziabad";

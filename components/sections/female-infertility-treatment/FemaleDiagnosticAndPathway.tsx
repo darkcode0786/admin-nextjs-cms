@@ -29,7 +29,7 @@ const checklist: ChecklistItem[] = [
     prefix: "Uterine cavity: ",
     text: "3D saline sonography and ",
     linkText: "Hysteroscopy",
-    linkHref: "/treatments",
+    linkHref: "/hysteroscopy-treatment",
     suffix: " for polyps, fibroids or endometritis.",
   },
   {
@@ -83,7 +83,7 @@ const pathways: PathwayCard[] = [
       {
         text: "Lifestyle changes plus Letrozole, tracked by ",
         linkText: "Follicular Ultrasound",
-        linkHref: "/treatments",
+        linkHref: "/follicular-ultrasound",
       },
     ],
   },
@@ -94,7 +94,7 @@ const pathways: PathwayCard[] = [
       {
         text: "Unexplained or mild cervical factor treated with ",
         linkText: "IUI",
-        linkHref: "/treatments",
+        linkHref: "/iui-treatment",
         suffix: " for 3 to 4 cycles",
       },
     ],
@@ -107,7 +107,7 @@ const pathways: PathwayCard[] = [
       {
         text: "Keyhole surgery through ",
         linkText: "Laparoscopy & Hysteroscopy",
-        linkHref: "/treatments",
+        linkHref: "/best-laparoscopic-surgeon-in-noida",
       },
     ],
   },
@@ -119,7 +119,7 @@ const pathways: PathwayCard[] = [
       {
         text: "Blocked tubes, severe endometriosis or low reserve treated with ",
         linkText: "IVF",
-        linkHref: "/treatments",
+        linkHref: "/ivf-treatment",
         suffix: " and blastocyst culture",
       },
     ],
