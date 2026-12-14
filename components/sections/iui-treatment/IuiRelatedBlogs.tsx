@@ -9,7 +9,7 @@ export default function IuiRelatedBlogs() {
     {
       title: "IUI",
       desc: "Learn more about IUI. What to expect, timeline and costs.",
-      href: "/best-iui-doctor-in-noida",
+      href: "/iui-treatment",
       isBlog: false,
     },
     {

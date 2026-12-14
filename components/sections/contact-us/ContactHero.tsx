@@ -87,13 +87,13 @@ export default function ContactHero() {
             </div>
 
             <div className="mt-5 sm:mt-6">
-              <a
-                href="#patient-reviews"
+              <Link
+                href="/best-ivf-patient-reviews"
                 className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-rose transition hover:text-rose-dark hover:underline"
               >
                 <span>Read Dr Mona Dahiya&apos;s Reviews</span>
                 <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
-              </a>
+              </Link>
             </div>
           </Reveal>
         </div>

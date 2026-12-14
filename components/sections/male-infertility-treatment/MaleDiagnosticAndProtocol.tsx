@@ -99,7 +99,7 @@ export default function MaleDiagnosticAndProtocol() {
                   IUI can be done if your count is slightly low but after
                   processing you have greater than 5-10 million/ml good quality
                   sperm.{" "}
-                  <Link href="/best-iui-doctor-in-noida" className={linkClass}>
+                  <Link href="/iui-treatment" className={linkClass}>
                     Know more
                   </Link>{" "}
                   →

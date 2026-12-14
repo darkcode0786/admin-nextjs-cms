@@ -36,7 +36,7 @@ const protocols = [
     description: (
       <>
         If you are still not getting pregnant try our IUI program.{" "}
-        <Link href="/best-iui-doctor-in-noida" className={linkClass}>
+        <Link href="/iui-treatment" className={linkClass}>
           Click here to learn more about IUI.
         </Link>
       </>

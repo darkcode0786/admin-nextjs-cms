@@ -122,7 +122,7 @@ export default function AboutFAQ() {
           </Link>
           ,{" "}
           <Link
-            href="/best-iui-doctor-in-noida"
+            href="/iui-treatment"
             className="text-blue underline decoration-[var(--blue)]/40 underline-offset-2 hover:text-rose"
           >
             IUI

@@ -32,7 +32,7 @@ const indications: { number: string; title: string; description: ReactNode }[] =
           IUI is done 36 hours after triggering the follicle with HCG injection.
           Read about{" "}
           <Link
-            href="/best-iui-doctor-in-noida"
+            href="/iui-treatment"
             className="font-medium text-blue underline underline-offset-2 transition-colors hover:text-rose"
           >
             IUI

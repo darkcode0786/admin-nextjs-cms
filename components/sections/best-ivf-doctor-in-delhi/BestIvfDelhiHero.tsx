@@ -89,7 +89,7 @@ export default function BestIvfDelhiHero() {
           </Reveal>
 
           <Link
-            href="#reviews"
+            href="/best-ivf-patient-reviews"
             className="mt-5 sm:mt-6 inline-block text-[12.5px] font-medium text-rose underline decoration-rose/40 underline-offset-4 transition-colors hover:text-rose-dark sm:text-[13.5px]"
           >
             Read Dr. Mona Dahiya&apos;s Google reviews →

@@ -44,7 +44,7 @@ const steps: {
         In case of mild oligo asthenozoospermia, if your count after wash is
         more than 5 to 10 million live moving sperm.{" "}
         <Link
-          href="/best-iui-doctor-in-noida"
+          href="/iui-treatment"
           className="font-medium text-blue underline underline-offset-2 hover:text-rose"
         >
           Read More

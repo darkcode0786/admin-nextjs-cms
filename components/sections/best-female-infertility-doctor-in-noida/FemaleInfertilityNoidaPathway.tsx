@@ -38,7 +38,7 @@ const steps = [
       <>
         Perform{" "}
         <Link
-          href="/best-iui-doctor-in-noida"
+          href="/iui-treatment"
           className="font-medium text-blue underline underline-offset-2 hover:text-rose"
         >
           insemination

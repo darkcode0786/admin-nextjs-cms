@@ -61,7 +61,7 @@ export default function IuiAbout() {
 
             <Reveal variant="fadeUp" delay={0.2} className="mt-6">
               <Link
-                href="#iui-steps"
+                href="/iui-treatment"
                 className="inline-flex items-center justify-center rounded-full border border-blue/40 bg-white px-6 py-2.5 text-[13px] font-semibold text-blue shadow-sm transition-all duration-200 hover:border-blue hover:bg-blue hover:text-white active:scale-95 sm:text-[13.5px]"
               >
                 Learn more about IUI treatment

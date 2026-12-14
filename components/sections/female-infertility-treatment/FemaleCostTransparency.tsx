@@ -29,7 +29,7 @@ const costCards = [
     description: (
       <>
         Sperm Preparation &amp; Loading Into Uterus: 15k Per Cycle{" "}
-        <Link href="/best-iui-doctor-in-noida" className={linkClass}>
+        <Link href="/iui-treatment" className={linkClass}>
           Learn More About IUI
         </Link>
       </>

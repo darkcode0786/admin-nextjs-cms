@@ -25,7 +25,7 @@ const stories = [
   },
   {
     title: "IUI Treatment",
-    href: "/best-iui-doctor-in-noida",
+    href: "/iui-treatment",
     subtitle: "How IUI is done",
   },
 ];

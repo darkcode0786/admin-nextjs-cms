@@ -56,7 +56,7 @@ const leftFaqs: FaqItem[] = [
         stands for Intra Uterine Insemination, and many call it artificial
         insemination. IUI can help many women become pregnant.{" "}
         <Link
-          href="/best-iui-doctor-in-noida"
+          href="/iui-treatment"
           className="underline decoration-[var(--blue)]/50 underline-offset-2 text-blue"
         >
           Read about IUI and how it can get you pregnant

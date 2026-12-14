@@ -17,7 +17,7 @@ const laws: NumberedCardItem[] = [
     title: "The ART (Regulation) Act 2021",
     description: (
       <a
-        href="https://artsurrogacy.gov.in/"
+        href="https://prsindia.org/files/bills_acts/acts_parliament/2021/The%20Assisted%20Reproductive%20Technology%20%28Regulation%29%20Act,%202021.pdf"
         target="_blank"
         rel="noopener noreferrer"
         className="font-semibold text-rose underline underline-offset-2 transition-colors hover:text-rose-dark"
@@ -48,7 +48,7 @@ const laws: NumberedCardItem[] = [
         Pre-Conception and Pre-Natal Diagnostic Techniques (Prohibition of Sex
         Selection) Act.{" "}
         <a
-          href="https://www.indiacode.nic.in/handle/123456789/1928"
+          href="https://indiacode.gov.in/act/646d21a6-0e99-44ef-870d-fa54c6eda222/sections"
           target="_blank"
           rel="noopener noreferrer"
           className="font-semibold text-rose underline underline-offset-2 transition-colors hover:text-rose-dark"
@@ -65,7 +65,7 @@ const laws: NumberedCardItem[] = [
       <>
         Ethics to be followed by doctors as per NMC.{" "}
         <a
-          href="https://www.nmc.org.in/"
+          href="https://nmc.org.in/page/rules-regulations-rules-regulations-of-erstwhile-mci-code-of-medical-ethics-regulations-2002"
           target="_blank"
           rel="noopener noreferrer"
           className="font-semibold text-rose underline underline-offset-2 transition-colors hover:text-rose-dark"
@@ -82,7 +82,7 @@ const laws: NumberedCardItem[] = [
       <>
         Act to be followed while storing medical records.{" "}
         <a
-          href="https://www.indiacode.nic.in/handle/123456789/22037"
+          href="https://indiacode.gov.in/act/c058fa9f-eaf0-4ca3-98f1-3443b087bca9/sections"
           target="_blank"
           rel="noopener noreferrer"
           className="font-semibold text-rose underline underline-offset-2 transition-colors hover:text-rose-dark"

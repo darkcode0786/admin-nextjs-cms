@@ -80,7 +80,7 @@ export default function NewsMediaHero() {
 
             <div className="mt-5 sm:mt-6">
               <a
-                href="#reviews"
+                href="/best-ivf-patient-reviews"
                 className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink/90 underline underline-offset-4 transition-colors hover:text-rose sm:text-[14px]"
               >
                 <span>Read Dr. Mona&apos;s Google reviews</span>

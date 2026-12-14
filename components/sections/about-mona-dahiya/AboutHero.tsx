@@ -70,7 +70,7 @@ export default function AboutHero() {
 
             <div className="mt-5 sm:mt-6">
               <Link
-                href="#reviews"
+                href="/best-ivf-patient-reviews"
                 className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-rose transition-colors hover:text-rose hover:underline sm:text-[13.5px]"
               >
                 Read Dr. Mona Dahiya&apos;s Google reviews →

@@ -140,7 +140,7 @@ export default function PcosChecklistAndProtocol() {
                   <>
                     If natural conception does not happen do{" "}
                     <Link
-                      href="/best-iui-doctor-in-noida"
+                      href="/iui-treatment"
                       className="font-medium text-blue underline underline-offset-2 hover:text-blue-dark"
                     >
                       IUI
