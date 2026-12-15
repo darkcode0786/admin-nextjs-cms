@@ -64,7 +64,7 @@ function FaqCard({
         }`}
       >
         <div className="overflow-hidden">
-          <div className="border-t border-[#fde8ef] px-5 pt-3 pb-5 text-[13.5px] leading-relaxed text-black sm:px-5.5 sm:text-[14px]">
+          <div className="border-t border-[#fde8ef] px-5 pt-3 pb-5 text-[13.5px] leading-relaxed text-black sm:px-5.5 sm:text-[14px] [&_b]:font-bold [&_li]:mt-1.5 [&_ol]:mt-2.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_strong]:font-bold [&_ul]:mt-2.5 [&_ul]:list-disc [&_ul]:pl-5">
             {item.answer}
           </div>
         </div>

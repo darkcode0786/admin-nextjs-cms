@@ -13,5 +13,6 @@ export function faqAnswerHtml(value: string) {
           : "#";
       return `<a href="${safe}" class="font-semibold text-blue underline">`;
     })
-    .replace(/<(?!\/?a\b)[^>]*>/gi, "");
+    .replace(/<(\/?)(p|br|strong|b|em|i|ul|ol|li)\b[^>]*>/gi, (_match, slash: string, tag: string) => `<${slash}${tag.toLowerCase()}>`)
+    .replace(/<(?!\/?(?:a|p|br|strong|b|em|i|ul|ol|li)\b)[^>]*>/gi, "");
 }

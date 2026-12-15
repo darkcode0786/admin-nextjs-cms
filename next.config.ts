@@ -350,16 +350,6 @@ const nextConfig: NextConfig = {
         "permanent": true
       },
       {
-        "source": "/ivf-cost-emi",
-        "destination": "/ivf-cost-insurance-financing",
-        "permanent": true
-      },
-      {
-        "source": "/ivf-cost-emi/:path*",
-        "destination": "/ivf-cost-insurance-financing/:path*",
-        "permanent": true
-      },
-      {
         "source": "/news-media/:path*",
         "destination": "/news-and-media/:path*",
         "permanent": true
