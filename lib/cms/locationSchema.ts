@@ -10,14 +10,16 @@ const CLINIC = {
   pin: "201301",
 };
 
-export function buildLocationSchema(input: {
-  slug: string;
+function practiceGraph(input: {
+  pageUrl: string;
   title: string;
   description: string;
   area: string;
   city: string;
+  sectionName: string;
+  sectionUrl: string;
+  crumbName: string;
 }) {
-  const pageUrl = `${SITE}/location/${input.slug}`;
   const area = input.area.trim() || input.city.trim() || "Noida";
   const city = input.city.trim() || "Noida";
   return {
@@ -25,8 +27,8 @@ export function buildLocationSchema(input: {
     "@graph": [
       {
         "@type": "MedicalWebPage",
-        "@id": `${pageUrl}/#webpage`,
-        url: pageUrl,
+        "@id": `${input.pageUrl}/#webpage`,
+        url: input.pageUrl,
         name: input.title,
         description: input.description,
         about: {
@@ -67,15 +69,36 @@ export function buildLocationSchema(input: {
       },
       {
         "@type": "BreadcrumbList",
-        "@id": `${pageUrl}/#breadcrumb`,
+        "@id": `${input.pageUrl}/#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-          { "@type": "ListItem", position: 2, name: "Locations", item: `${SITE}/location` },
-          { "@type": "ListItem", position: 3, name: area, item: pageUrl },
+          { "@type": "ListItem", position: 2, name: input.sectionName, item: input.sectionUrl },
+          { "@type": "ListItem", position: 3, name: input.crumbName, item: input.pageUrl },
         ],
       },
     ],
   };
+}
+
+export function buildLocationSchema(input: {
+  slug: string;
+  title: string;
+  description: string;
+  area: string;
+  city: string;
+}) {
+  const area = input.area.trim() || input.city.trim() || "Noida";
+  const city = input.city.trim() || "Noida";
+  return practiceGraph({
+    pageUrl: `${SITE}/location/${input.slug}`,
+    title: input.title,
+    description: input.description,
+    area,
+    city,
+    sectionName: "Locations",
+    sectionUrl: `${SITE}/location`,
+    crumbName: area,
+  });
 }
 
 export function locationSchemaMarkup(input: {

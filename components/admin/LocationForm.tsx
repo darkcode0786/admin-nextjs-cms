@@ -151,6 +151,7 @@ export default function LocationForm({ id }: { id?: string }) {
         }
         if (data.areaGroup) setAreaGroup(data.areaGroup);
         setSeo({ ...emptySeo(), ...data.seo });
+        if (!String(data.seo?.schemaMarkup || "").trim()) setSchemaMode("auto");
       })
       .catch((err: Error) => setError(err.message))
       .finally(() => setLoading(false));
