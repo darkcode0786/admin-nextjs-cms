@@ -70,20 +70,14 @@ export default function IuiQuestionsFaq() {
   const mid = cmsRows ? Math.ceil(cmsRows.length / 2) : 0;
   const left = cmsRows ? cmsRows.slice(0, mid) : leftQuestions;
   const right = cmsRows ? cmsRows.slice(mid) : rightQuestions;
-  const [openIds, setOpenIds] = useState<Record<string, boolean>>({
-    "left-0": true,
-    "right-0": true,
-  });
+  const [openId, setOpenId] = useState<string | null>("left-0");
 
   const toggleFaq = (id: string) => {
-    setOpenIds((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
+    setOpenId((prev) => (prev === id ? null : id));
   };
 
   const renderCard = (faq: QuestionItem) => {
-    const isOpen = !!openIds[faq.id];
+    const isOpen = openId === faq.id;
     return (
       <div
         key={faq.id}

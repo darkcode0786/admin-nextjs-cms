@@ -6,16 +6,11 @@ import { FaChevronDown } from "react-icons/fa";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 
 export default function DisclaimerFaqs() {
-  const [openStates, setOpenStates] = useState<Record<number, boolean>>({
-    0: true,
-  });
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const cms = useCmsFaqs();
   const toggleFaq = (index: number) => {
-    setOpenStates((prev) => ({
-      ...prev,
-      [index]: !prev[index],
-    }));
+    setOpenIndex((prev) => (prev === index ? null : index));
   };
 
   const faqs = [
@@ -69,7 +64,7 @@ export default function DisclaimerFaqs() {
 
         <Stagger className="space-y-4">
           {(cms?.length ? cms.map((item) => ({ q: item.question, a: item.answer })) : faqs).map((faq, idx) => {
-            const isOpen = !!openStates[idx];
+            const isOpen = openIndex === idx;
             return (
               <StaggerItem key={idx}>
                 <div

@@ -7,16 +7,10 @@ import { FaChevronDown } from "react-icons/fa";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 
 export default function ContactFaqsSection() {
-  // Store open state for each FAQ so users can toggle them smoothly
-  const [openStates, setOpenStates] = useState<Record<number, boolean>>({
-    0: true, // First FAQ open by default
-  });
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggleFaq = (index: number) => {
-    setOpenStates((prev) => ({
-      ...prev,
-      [index]: !prev[index],
-    }));
+    setOpenIndex((prev) => (prev === index ? null : index));
   };
 
   const faqs = [
@@ -125,7 +119,7 @@ export default function ContactFaqsSection() {
   const rightColumn = source.filter((_, i) => i % 2 !== 0);
 
   const renderCard = (faq: (typeof faqs)[number], originalIdx: number) => {
-    const isOpen = !!openStates[originalIdx];
+    const isOpen = openIndex === originalIdx;
 
     return (
       <div

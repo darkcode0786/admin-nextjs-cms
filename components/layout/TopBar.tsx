@@ -45,14 +45,12 @@ export default function TopBar() {
       }}
     >
       <div className="page-container flex h-7 items-center gap-2 sm:h-8 sm:gap-4">
-        <div className="flex min-w-0 items-center justify-start gap-3 sm:gap-4 lg:gap-5">
-          {locations.map((location, index) => (
+        <div className="flex min-w-0 items-center justify-start gap-2 sm:gap-4 lg:gap-5">
+          {locations.map((location) => (
             <a
               key={location.label}
               href={location.href}
-              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap transition-colors hover:text-white ${
-                index === 2 ? "max-[390px]:hidden" : ""
-              }`}
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap transition-colors hover:text-white sm:gap-1.5"
             >
               <Pin className="size-3.5 shrink-0 opacity-80" />
               <span>{location.label}</span>

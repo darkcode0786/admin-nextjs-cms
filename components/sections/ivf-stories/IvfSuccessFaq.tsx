@@ -19,7 +19,7 @@ const linkClass =
   "font-semibold text-rose underline decoration-rose/40 underline-offset-2 hover:text-rose-dark transition-colors";
 
 export default function IvfSuccessFaq() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
   const { eyebrow, title, items } = siteData.ivfStoriesPage.faq;
   const cms = useCmsFaqs();
   const rows = cms?.length
@@ -104,7 +104,7 @@ export default function IvfSuccessFaq() {
             {leftCol.map((item, i) => renderFaqCard(item, i))}
           </div>
           <div className="flex flex-col gap-3.5 md:gap-4.5">
-            {rightCol.map((item, i) => renderFaqCard(item, i + 5))}
+            {rightCol.map((item, i) => renderFaqCard(item, i + leftCol.length))}
           </div>
         </div>
       </div>

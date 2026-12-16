@@ -85,7 +85,7 @@ export function FaqAccordion({
   rightItems?: FaqItem[];
   includeSchema?: boolean;
 }) {
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(leftItems || rightItems ? "left-0" : "faq-0");
   const cms = useCmsFaqs();
   const cmsItems: FaqItem[] | null = cms?.length
     ? cms.map((item) => ({
