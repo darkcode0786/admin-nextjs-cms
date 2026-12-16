@@ -17,7 +17,7 @@ const BIOS = [
   {
     tag: "Short bio",
     title: "Podcast intros and expert panels",
-    text: "Dr. Mona Dahiya is a Gold Medalist IVF Specialist with over 25 years of experience in reproductive medicine. An alumna of Lady Hardinge Medical College and Maulana Azad Medical College with an IVF Fellowship from Singapore General Hospital, she is the Founder of Little Angel IVF across Noida, Ghaziabad, and Delhi.",
+    text: "Dr. Mona Dahiya is a Gold Medallist IVF Specialist with over 25 years of experience in reproductive medicine. An alumna of Lady Hardinge Medical College and Maulana Azad Medical College with an IVF Fellowship from Singapore General Hospital, she is the Founder of Little Angel IVF across Noida, Ghaziabad, and Delhi.",
   },
   {
     tag: "Standard bio",
@@ -250,7 +250,7 @@ function MediaEnquiryForm() {
         <ConsentCheckbox checked={agreed} onChange={setAgreed} />
       </div>
       <span className={`block ${agreed ? "" : "cursor-not-allowed"}`} title={agreed ? undefined : "Agree to the Privacy Policy to continue"}>
-      <button type="submit" disabled={status === "sending" || !agreed} className="mt-4 w-full rounded-full bg-blue py-3 text-sm font-bold text-white hover:bg-blue-dark disabled:pointer-events-none disabled:opacity-70">
+      <button type="submit" disabled={status === "sending" || !agreed} className="mt-4 w-full rounded-full bg-rose py-3 text-sm font-bold text-white hover:bg-rose-dark disabled:pointer-events-none disabled:opacity-70">
         {status === "sending" ? "Sending…" : "Send to Media Desk"}
       </button>
       </span>
@@ -267,6 +267,7 @@ export default function PressKitView() {
         <HeroFullWidthBanner
           src="/images/press-kit/clinical-portrait.jpg"
           alt="Dr. Mona Dahiya, seated in a white coat with an orange scarf"
+          objectPosition="82% 78%"
         />
         <div className="page-container relative z-10 w-full pt-4 sm:pt-5 lg:py-10">
           <div className="lg:mt-0 lg:max-w-[46rem] xl:max-w-[50rem] 2xl:max-w-[52rem]">
@@ -286,7 +287,7 @@ export default function PressKitView() {
               <a href="#bios" className="inline-flex items-center justify-center rounded-full bg-blue px-6 py-2.5 text-[13.5px] font-semibold text-white shadow-[0_8px_20px_rgba(0,71,202,0.28)] hover:bg-blue-dark sm:px-7 sm:py-3 sm:text-[14px]">Copy an approved bio</a>
             </div>
             <ul className="mt-5 flex flex-wrap gap-2 sm:mt-6">
-              {["Gold Medalist", "MBBS, LHMC", "MD, MAMC", "Fellowship, Singapore General Hospital"].map((chip) => (
+              {["Gold Medallist", "MBBS, LHMC", "MD, MAMC", "Fellowship, Singapore General Hospital"].map((chip) => (
                 <li key={chip} className="rounded-full border border-rose/25 bg-white px-3 py-1 text-sm">{chip}</li>
               ))}
             </ul>
@@ -331,10 +332,10 @@ export default function PressKitView() {
         <Stagger className="mt-8 grid gap-4 lg:grid-cols-2">
           {BIOS.map((bio, index) => (
             <StaggerItem key={bio.tag} className={index === 0 ? "lg:col-span-2" : ""}>
-            <article className="flex h-full flex-col rounded-3xl border border-rose/20 bg-white p-6">
+            <article className={`flex h-full flex-col rounded-3xl border border-rose/20 bg-white p-6 ${index === 0 ? "border-t-4 border-t-rose" : ""}`}>
               <p className="text-xs font-bold tracking-wide text-rose uppercase">{bio.tag}</p>
               <h3 className="mt-1 text-xl">{bio.title}</h3>
-              <p className="mt-4 flex-1 rounded-2xl border border-rose/20 px-4 py-3 text-sm leading-7 text-ink/80">{bio.text}</p>
+              <p className={`mt-4 flex-1 rounded-2xl border border-rose/20 border-l-4 px-4 py-3 text-sm leading-7 text-ink/80 ${index % 2 === 0 ? "border-l-rose" : "border-l-navy"}`}>{bio.text}</p>
               <div className="mt-4 flex items-center justify-between gap-3">
                 <span className="text-xs text-ink/60">{bio.text.split(/\s+/).length} words</span>
                 <CopyButton text={bio.text} />
@@ -352,7 +353,7 @@ export default function PressKitView() {
           <h2 className="mt-2 text-3xl sm:text-4xl">Qualifications and registrations</h2>
           <p className="mt-3 max-w-3xl text-ink/70">Details journalists and medical editors can check before publishing.</p>
           <div className="mt-8 grid items-start gap-8 lg:grid-cols-2">
-            <div className="rounded-3xl border border-rose/20 bg-white p-6 text-ink">
+            <div className="rounded-3xl border border-rose/20 border-t-4 border-t-navy bg-white p-6 text-ink">
               <p className="text-xs font-bold tracking-wide text-rose uppercase">Qualifications</p>
               <h3 className="mt-2 text-2xl">Training and academic record</h3>
               <ul className="mt-4 divide-y divide-rose/15">
@@ -369,10 +370,10 @@ export default function PressKitView() {
               <ul className="mt-4 space-y-3">
                 {REGISTRATIONS.map(([code, name, number], index) => (
                   <li key={code} className="flex items-center gap-4 rounded-2xl border border-rose/20 bg-white px-4 py-3">
-                    <span className={`flex size-14 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white ${index === 1 ? "bg-rose" : "bg-blue"}`}>{code}</span>
+                    <span className={`flex size-14 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white ${index % 2 === 0 ? "bg-navy" : "bg-rose"}`}>{code}</span>
                     <span>
                       <b className="block">{name}</b>
-                      <b className={`block text-2xl ${index === 1 ? "text-rose" : "text-blue"}`}>{number}</b>
+                      <b className={`block text-2xl ${index % 2 === 0 ? "text-navy" : "text-rose"}`}>{number}</b>
                       <small className="text-ink/60">Registration number</small>
                     </span>
                   </li>
@@ -397,7 +398,7 @@ export default function PressKitView() {
         </Reveal>
         <div className="mt-8 grid items-start gap-6 lg:grid-cols-[260px_1fr]">
           <Reveal variant="slideLeft">
-          <div className="rounded-3xl border border-rose/20 bg-pink p-6 text-ink">
+          <div className="rounded-3xl border border-rose/20 border-l-4 border-l-rose bg-pink p-6 text-ink">
             <p className="text-6xl font-semibold leading-none text-rose">10</p>
             <h3 className="mt-4 text-xl leading-snug">Senior IVF Consultant at leading IVF and fertility centres</h3>
             <p className="mt-3 text-sm leading-6 text-ink/75">Clinical experience across India’s leading fertility chains, IVF centres, a teaching medical college and ECHS clinics.</p>
@@ -426,8 +427,8 @@ export default function PressKitView() {
           <Stagger className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {TOPICS.map(({ title, text, icon: Icon }, index) => (
               <StaggerItem key={title}>
-              <article className="h-full rounded-3xl border border-rose/15 bg-pink p-5">
-                <span className={`inline-flex size-11 items-center justify-center rounded-2xl text-white ${index % 2 === 0 ? "bg-rose" : "bg-blue"}`}>
+              <article className={`h-full rounded-3xl border border-rose/15 border-t-4 bg-white p-5 ${index % 2 === 0 ? "border-t-rose" : "border-t-navy"}`}>
+                <span className={`inline-flex size-11 items-center justify-center rounded-2xl text-white ${index % 2 === 0 ? "bg-rose" : "bg-navy"}`}>
                   <Icon aria-hidden />
                 </span>
                 <h3 className="mt-4 text-xl">{title}</h3>
@@ -445,37 +446,37 @@ export default function PressKitView() {
         <h2 className="mt-2 text-3xl sm:text-4xl">Photographs and citation guidelines</h2>
         <p className="mt-3 max-w-3xl text-ink/70">High-resolution images for editorial use.</p>
         <div className="mt-8 grid gap-4 lg:grid-cols-3">
-          <article className="rounded-3xl border border-rose/15 bg-white p-4">
+          <article className="rounded-3xl border border-rose/15 border-t-4 border-t-rose bg-white p-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/press-kit/clinical-portrait.jpg" alt="Formal clinical portrait of Dr. Mona Dahiya" className="aspect-[4/5] w-full rounded-2xl object-cover" />
             <h3 className="mt-4 text-xl">Clinical portraits</h3>
             <p className="mt-1 text-sm text-ink/70">Formal portraits in a white coat.</p>
           </article>
-          <article className="rounded-3xl border border-rose/15 bg-white p-4">
+          <article className="rounded-3xl border border-rose/15 border-t-4 border-t-navy bg-white p-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/press-kit/editorial-headshot.jpg" alt="Editorial headshot of Dr. Mona Dahiya" className="aspect-[4/5] w-full rounded-2xl object-cover" />
             <h3 className="mt-4 text-xl">Editorial headshots</h3>
             <p className="mt-1 text-sm text-ink/70">Relaxed, magazine-style headshots.</p>
           </article>
-          <article className="rounded-3xl border border-rose/15 bg-white p-4">
+          <article className="rounded-3xl border border-rose/15 border-t-4 border-t-rose bg-white p-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/press-kit/banner-photo.jpg" alt="Banner photo of Dr. Mona Dahiya" className="aspect-[3/2] w-full rounded-2xl object-cover object-[70%_30%]" />
             <h3 className="mt-4 text-xl">Banner photos</h3>
             <p className="mt-1 text-sm text-ink/70">Wide horizontal photos for headers and event pages.</p>
           </article>
         </div>
-        <a href="/downloads/dr-mona-dahiya-press-photos.zip" download className="mt-6 inline-flex items-center gap-2 rounded-full bg-blue px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-dark">
+        <a href="/downloads/dr-mona-dahiya-press-photos.zip" download className="mt-6 inline-flex items-center gap-2 rounded-full bg-navy px-5 py-2.5 text-sm font-bold text-white hover:bg-navy-mid">
           <FaDownload aria-hidden />
           Download high-res portraits (ZIP)
         </a>
         <div className="mt-8 grid gap-4 lg:grid-cols-2">
-          <article className="rounded-3xl border border-rose/30 bg-white p-6">
-            <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-blue text-white"><FaLink aria-hidden /></span>
+          <article className="rounded-3xl border border-rose/30 border-t-4 border-t-navy bg-white p-6">
+            <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-navy text-white"><FaLink aria-hidden /></span>
             <h3 className="mt-4 text-xl">How to link and cite</h3>
-            <p className="mt-3 text-sm leading-6"><b>Expert commentary or medical review:</b> please link to <a className="font-semibold text-blue" href="https://drmonadahiya.com">drmonadahiya.com</a>.</p>
-            <p className="mt-2 text-sm leading-6"><b>Clinic facilities or regional patient data:</b> please link to <a className="font-semibold text-blue" href="https://littleangelivf.com">littleangelivf.com</a>.</p>
+            <p className="mt-3 text-sm leading-6"><b>Expert commentary or medical review:</b> please link to <a className="font-semibold text-rose" href="https://drmonadahiya.com">drmonadahiya.com</a>.</p>
+            <p className="mt-2 text-sm leading-6"><b>Clinic facilities or regional patient data:</b> please link to <a className="font-semibold text-rose" href="https://littleangelivf.com">littleangelivf.com</a>.</p>
           </article>
-          <article className="rounded-3xl border border-rose/30 bg-white p-6">
+          <article className="rounded-3xl border border-rose/30 border-t-4 border-t-rose bg-white p-6">
             <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-rose text-white"><FaQuoteLeft aria-hidden /></span>
             <h3 className="mt-4 text-xl">Standard attribution</h3>
             <p className="mt-3 text-sm leading-6">{ATTRIBUTION}</p>
@@ -490,8 +491,8 @@ export default function PressKitView() {
           <p className="text-sm font-bold text-rose">More on drmonadahiya.com</p>
           <h2 className="mt-3 max-w-xl text-4xl leading-tight text-ink sm:text-5xl">Looking for more about Dr. Mona Dahiya?</h2>
           <div className="mt-8 grid items-stretch gap-4 lg:grid-cols-2">
-            <article className="flex flex-col rounded-3xl border border-rose/30 bg-white p-6 text-ink">
-              <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-blue text-white"><FaUser aria-hidden /></span>
+            <article className="flex flex-col rounded-3xl border border-rose/30 border-t-4 border-t-navy bg-white p-6 text-ink">
+              <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-navy text-white"><FaUser aria-hidden /></span>
               <h3 className="mt-4 text-xl">About Dr. Mona Dahiya</h3>
               <p className="mt-2 text-sm text-ink/70">The full profile of Dr. Mona Dahiya on the main website.</p>
               <div className="mt-5 flex items-center gap-3 rounded-2xl border border-rose/30 bg-pink px-4 py-3">
@@ -502,9 +503,9 @@ export default function PressKitView() {
                   <small className="text-ink/70">Senior IVF Specialist &amp; Founder of Little Angel IVF</small>
                 </span>
               </div>
-              <Link href="/about-mona-dahiya" className="mt-5 inline-flex w-fit rounded-full bg-blue px-4 py-2 text-sm font-bold text-white hover:bg-blue-dark">Open the About page</Link>
+              <Link href="/about-mona-dahiya" className="mt-5 inline-flex w-fit rounded-full bg-navy px-4 py-2 text-sm font-bold text-white hover:bg-navy-mid">Open the About page</Link>
             </article>
-            <article className="flex flex-col rounded-3xl border border-rose/30 bg-white p-6 text-ink">
+            <article className="flex flex-col rounded-3xl border border-rose/30 border-t-4 border-t-rose bg-white p-6 text-ink">
               <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-rose text-white"><FaNewspaper aria-hidden /></span>
               <h3 className="mt-4 text-xl">News &amp; Media</h3>
               <p className="mt-2 text-sm text-ink/70">News and media features about Dr. Mona Dahiya on the main website.</p>
@@ -537,7 +538,7 @@ export default function PressKitView() {
               <span><b className="block">Media &amp; Press Desk</b><span className="text-ink/75">info@drmonadahiya.com</span></span>
             </li>
             <li className="flex items-center gap-3">
-              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-blue text-white"><FaPhoneAlt /></span>
+              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-navy text-white"><FaPhoneAlt /></span>
               <span><b className="block">Urgent journalist deadline line (WhatsApp / call)</b><span className="text-ink/75">+91-8527077005</span></span>
             </li>
             <li className="flex items-center gap-3">

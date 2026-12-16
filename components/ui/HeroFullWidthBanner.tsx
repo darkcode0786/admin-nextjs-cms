@@ -89,6 +89,7 @@ const BANNER_SCALE_MAP: Record<string, number> = {
   "/pageBanner/M0500525.jpg": 1.103,
   "/pageBanner/M0500527.jpg": 1.073,
   "/pageBanner/M0500529.jpg": 1.06,
+  "/images/press-kit/clinical-portrait.jpg": 1.15,
 };
 
 const BANNER_MOBILE_POS_MAP: Record<string, string> = {
@@ -169,6 +170,7 @@ const BANNER_MOBILE_POS_MAP: Record<string, string> = {
   "/pageBanner/M0500525.jpg": "97%",
   "/pageBanner/M0500527.jpg": "94%",
   "/pageBanner/M0500529.jpg": "92%",
+  "/images/press-kit/clinical-portrait.jpg": "72%",
 };
 
 export function HeroFullWidthBanner({
@@ -180,6 +182,7 @@ export function HeroFullWidthBanner({
 }: HeroFullWidthBannerProps) {
   const scale = BANNER_SCALE_MAP[src] ?? 1;
   const mobilePosX = BANNER_MOBILE_POS_MAP[src] ?? "90%";
+  const customAlign = objectPosition.includes("%");
 
   return (
     <div className="hero-fullwidth-banner pointer-events-none relative h-[320px] w-full shrink-0 overflow-hidden bg-white min-[420px]:h-[360px] sm:h-[400px] md:h-[440px] lg:absolute lg:inset-0 lg:z-[2] lg:h-auto">
@@ -192,10 +195,10 @@ export function HeroFullWidthBanner({
           sizes="(max-width: 1440px) 100vw, 1440px"
           unoptimized={src.startsWith("/uploads/")}
           style={{
-            objectPosition: `${mobilePosX} 15%`,
+            objectPosition: customAlign ? objectPosition : `${mobilePosX} 15%`,
             ["--banner-scale" as string]: scale,
           }}
-          className={`object-cover lg:object-contain lg:!object-right-bottom lg:origin-bottom-right lg:scale-[var(--banner-scale)] ${objectPosition} ${imageClassName}`}
+          className={`object-cover lg:object-contain lg:origin-bottom-right lg:scale-[var(--banner-scale)] ${customAlign ? "" : "lg:!object-right-bottom"} ${imageClassName}`}
         />
       </div>
     </div>
