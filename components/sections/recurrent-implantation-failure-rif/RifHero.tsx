@@ -94,7 +94,7 @@ export default function RifHero() {
           items={[
             { target: 25000, suffix: "+", label: "families helped" },
             { target: 25, suffix: "+", label: "years experience" },
-            { target: 90, suffix: "%+", label: "success in IVF*" },
+            { target: 90, suffix: "%+", label: "success in IVF" },
             { target: 15000, suffix: "+", label: "IVF done" },
           ]}
         />

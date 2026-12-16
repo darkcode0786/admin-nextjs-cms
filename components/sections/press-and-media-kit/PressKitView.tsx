@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { HeroFullWidthBanner } from "@/components/ui/HeroFullWidthBanner";
+import HeroCounterBar from "@/components/ui/HeroCounterBar";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import ConsentCheckbox from "@/components/ui/ConsentCheckbox";
 import { useState } from "react";
@@ -273,9 +274,8 @@ export default function PressKitView() {
               <p className="text-[12px] font-bold tracking-[0.12em] text-rose uppercase sm:text-[13px]">
                 Top infertility specialist in India
               </p>
-              <h1 className="mt-2 text-[1.65rem] leading-[1.18] font-normal tracking-tight text-ink sm:text-[2.1rem] lg:text-[2.35rem] xl:text-[2.55rem]">
-                Press &amp; Media Kit
-                <span className="mt-1 block text-rose">Dr. Mona Dahiya</span>
+              <h1 className="mt-2 whitespace-nowrap text-[clamp(0.95rem,4.1vw,2.55rem)] leading-none font-normal tracking-tight text-ink">
+                Press &amp; Media Kit <span className="text-rose">Dr. Mona Dahiya</span>
               </h1>
               <p className="mt-5 max-w-2xl text-[13.5px] leading-relaxed text-ink/80 sm:mt-6.5 sm:text-[15px]">
                 The official media resource page for Dr. Mona Dahiya, Senior IVF Specialist, Reproductive Medicine Expert, and Founder &amp; Director of Little Angel IVF. Health journalists, editors, and event organizers may use the approved biographies, credentials, and high-resolution photographs below for editorial coverage and expert attribution.
@@ -294,20 +294,17 @@ export default function PressKitView() {
         </div>
       </section>
 
-      <section className="border-y border-rose/15 bg-white">
-        <ul className="page-container grid grid-cols-2 sm:grid-cols-4">
-          {[
-            ["25+", "Years of Experience"],
-            ["25,000+", "Happy Parents"],
-            ["100+", "Publications"],
-            ["50+", "Awards"],
-          ].map(([value, label]) => (
-            <li key={label} className="px-4 py-7 text-center">
-              <b className="block text-3xl text-rose">{value}</b>
-              <span className="text-sm text-ink/70">{label}</span>
-            </li>
-          ))}
-        </ul>
+      <section className="relative overflow-hidden border-y border-[#fde2ec]/70 bg-white py-7 sm:py-9">
+        <div className="page-container relative">
+          <HeroCounterBar
+            items={[
+              { target: 25, suffix: "+", label: "Years of Experience" },
+              { target: 25000, suffix: "+", label: "Happy Parents" },
+              { target: 100, suffix: "+", label: "Publications" },
+              { target: 50, suffix: "+", label: "Awards" },
+            ]}
+          />
+        </div>
       </section>
 
       <nav className="bg-white" aria-label="On this page">
