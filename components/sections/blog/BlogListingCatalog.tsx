@@ -190,7 +190,7 @@ export default function BlogListingCatalog({
                     {/* Top Topic Banner Strip */}
                     <div
                       className={`px-4 py-2 text-[10.5px] font-bold tracking-wide uppercase text-white ${
-                        isBlue ? "bg-blue" : "bg-rose"
+                        isBlue ? "bg-navy" : "bg-rose"
                       }`}
                     >
                       {article.topic}
@@ -208,7 +208,7 @@ export default function BlogListingCatalog({
                   <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-1 border-t border-rose/5">
                     <span
                       className={`text-[11.5px] font-semibold ${
-                        isBlue ? "text-blue" : "text-rose"
+                        isBlue ? "text-navy" : "text-rose"
                       }`}
                     >
                       {article.date} · Read article ↗
