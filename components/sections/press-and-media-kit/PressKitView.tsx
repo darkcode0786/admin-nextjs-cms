@@ -497,7 +497,7 @@ export default function PressKitView() {
               <p className="mt-2 text-sm text-ink/70">The full profile of Dr. Mona Dahiya on the main website.</p>
               <div className="mt-5 flex items-center gap-3 rounded-2xl border border-rose/30 bg-pink px-4 py-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/press-kit/clinical-portrait.jpg" alt="" className="size-14 rounded-full object-cover" />
+                <img src="/images/press-kit/clinical-portrait.jpg" alt="" className="size-14 rounded-full border-[3px] border-navy object-cover" />
                 <span>
                   <b className="block text-ink">Dr. Mona Dahiya</b>
                   <small className="text-ink/70">Senior IVF Specialist &amp; Founder of Little Angel IVF</small>
