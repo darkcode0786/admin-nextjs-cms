@@ -69,9 +69,11 @@ export default function BookAppointmentRegistrationAndSteps() {
             <h2 className="font-serif mt-1 text-[1.85rem] leading-[1.2] font-normal tracking-tight text-ink sm:text-[2.2rem] lg:text-[2.45rem]">
               {howToBook.title}
             </h2>
-            <p className="mx-auto mt-2.5 max-w-2xl text-[14px] leading-relaxed text-ink/75 sm:text-[14.5px]">
-              {howToBook.subtitle}
-            </p>
+            <div className="text-center">
+              <p className="mx-auto mt-2.5 max-w-2xl text-center text-[14px] leading-relaxed text-ink/75 sm:text-[14.5px]">
+                {howToBook.subtitle}
+              </p>
+            </div>
           </Reveal>
 
           <Stagger
